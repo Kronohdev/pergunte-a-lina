@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 96" width="960" height="192" fill="none" stroke="#2B211C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Rascunho dos ícones do componente <Icone>. Cada ícone: viewBox 0 0 24 24, stroke 2, pontas redondas, sem preenchimento (exceto "play").
+       Ordem (linha 1): enviar, calendario, check, documento, pessoa, escudo, alerta, x, seta-esquerda, menu
+       Ordem (linha 2): lupa, relogio, play, copiar, externo, info, cadeado, filtro, recarregar, sair -->
+  <g transform="translate(12 12)"><path d="M12 19V5M5 12l7-7 7 7"/></g>
+  <g transform="translate(60 12)"><path d="M7 3v4M17 3v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/></g>
+  <g transform="translate(108 12)"><path d="M5 12.5l4.5 4.5L19 7.5"/></g>
+  <g transform="translate(156 12)"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></g>
+  <g transform="translate(204 12)"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"/></g>
+  <g transform="translate(252 12)"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6zM9 12l2 2 4-4"/></g>
+  <g transform="translate(300 12)"><path d="M12 4l9 16H3zM12 10v4M12 17.5v.01"/></g>
+  <g transform="translate(348 12)"><path d="M6 6l12 12M18 6L6 18"/></g>
+  <g transform="translate(396 12)"><path d="M19 12H5M11 6l-6 6 6 6"/></g>
+  <g transform="translate(444 12)"><path d="M4 7h16M4 12h16M4 17h16"/></g>
+
+  <g transform="translate(12 60)"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4"/></g>
+  <g transform="translate(60 60)"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2"/></g>
+  <g transform="translate(108 60)"><path d="M8 5v14l11-7z" fill="#2B211C"/></g>
+  <g transform="translate(156 60)"><path d="M9 9h10v10H9zM5 15V5h10"/></g>
+  <g transform="translate(204 60)"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></g>
+  <g transform="translate(252 60)"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8v.01"/></g>
+  <g transform="translate(300 60)"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></g>
+  <g transform="translate(348 60)"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></g>
+  <g transform="translate(396 60)"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v4h-4"/></g>
+  <g transform="translate(444 60)"><path d="M10 4H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4M15 8l4 4-4 4M19 12H10"/></g>
+</svg>

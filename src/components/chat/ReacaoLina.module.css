@@ -1,0 +1,58 @@
+.reacao {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px 4px;
+}
+
+.balao {
+  min-width: 0;
+  padding: 8px 14px;
+  border-radius: 16px 16px 16px 4px;
+}
+
+.contornoLilas {
+  box-shadow: inset 0 0 0 2px var(--lilas), 0 3px 0 var(--cor-papel-borda);
+}
+
+.contornoFramboesa {
+  box-shadow: inset 0 0 0 2px var(--framboesa), 0 3px 0 var(--cor-papel-borda);
+}
+
+.frase {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+}
+
+.frase b {
+  font-weight: 700;
+}
+
+.seixo {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  vertical-align: 0;
+  border-radius: 50%;
+}
+
+.seixoManteiga {
+  background: var(--manteiga);
+  box-shadow: inset 0 -2px 0 var(--manteiga-lo);
+}
+
+.seixoLilas {
+  background: var(--lilas);
+}
+
+.seixoFramboesa {
+  background: var(--framboesa);
+}
+
+@media (min-width: 640px) {
+  .frase {
+    font-size: 1rem;
+  }
+}

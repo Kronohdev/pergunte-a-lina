@@ -1,0 +1,386 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-6);
+  padding-top: var(--esp-5);
+  padding-bottom: var(--esp-8);
+}
+
+/* ---- Cabeçalho ---- */
+.cabecalho {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  align-items: flex-start;
+}
+
+.cabecalhoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  min-width: 0;
+}
+
+.sobrelinha {
+  margin: 0;
+  color: var(--cor-tinta-2);
+}
+
+.meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-3);
+  color: var(--cor-tinta-2);
+}
+
+.seloTracejado {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 2px dashed var(--cor-tinta-2);
+  border-radius: 10px 12px 9px 13px;
+  font-size: 0.8125rem;
+  color: var(--cor-tinta);
+}
+
+.cabecalhoLina {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--esp-3);
+  align-self: flex-end;
+}
+
+.linaCabecalho {
+  zoom: 0.682;
+}
+
+.balao {
+  position: relative;
+  margin: 0 0 var(--esp-7);
+  max-width: 220px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+
+.balao::after {
+  content: "";
+  position: absolute;
+  right: -8px;
+  bottom: 18px;
+  width: 16px;
+  height: 16px;
+  background: var(--cor-papel);
+  transform: rotate(45deg);
+  border-radius: 3px;
+}
+
+@media (min-width: 1024px) {
+  .cabecalho {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--esp-6);
+  }
+  .cabecalhoTexto {
+    flex: 1 1 auto;
+    max-width: 62rem;
+  }
+  .cabecalhoLina {
+    align-self: auto;
+    flex: none;
+  }
+  .linaCabecalho {
+    zoom: 1;
+  }
+}
+
+/* ---- Bloco de resultado ---- */
+.sobrelinhaClara {
+  margin: 0;
+  color: var(--manteiga);
+}
+
+.resultado :global(.bloco-corpo) {
+  gap: var(--esp-4);
+}
+
+.resultadoCorpo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--esp-5);
+}
+
+.aneisCaixa {
+  zoom: 0.7273;
+  flex: none;
+}
+
+.centroNumero {
+  font-family: var(--fonte-display);
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-size: 3.75rem;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+
+.centroDe {
+  margin-top: 4px;
+  font-family: var(--fonte-mono);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--manteiga-hi);
+}
+
+.legendaAneis {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  width: 100%;
+}
+
+.legendaAneis li {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  align-items: center;
+  column-gap: var(--esp-3);
+}
+
+.legendaNumero {
+  color: #fff;
+  min-width: 3.4ch;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.legendaRotulo {
+  font-size: 1rem;
+  line-height: 1.3;
+  color: #fff;
+}
+
+@media (min-width: 1024px) {
+  .resultado {
+    grid-column: 1 / -1;
+  }
+  .resultadoCorpo {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--esp-6);
+  }
+  .aneisCaixa {
+    zoom: 1;
+  }
+  .legendaAneis {
+    flex: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  :global(.bento) > .resultado {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---- KPI ---- */
+.kpi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  height: 100%;
+}
+
+.kpiRotulo {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.kpiNumero {
+  font-family: var(--fonte-display);
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-size: clamp(3rem, 1.5rem + 3vw, 4.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  margin-top: auto;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.kpiBarra {
+  height: 8px;
+  border-radius: 4px;
+  background: rgb(28 42 48 / 0.12);
+  overflow: hidden;
+}
+
+.kpiPreenchimento {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--cor-tinta);
+  border-radius: 4px;
+  transform-origin: 0 50%;
+}
+
+.kpiPct {
+  margin: 0;
+  font-weight: 600;
+}
+
+/* ---- Blocos de papel ---- */
+.tituloBloco {
+  margin-bottom: var(--esp-3);
+}
+
+.vazio {
+  margin: 0;
+  font-size: var(--texto-corpo);
+  color: var(--cor-tinta-2);
+}
+
+.erros {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+}
+
+.erro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  padding: var(--esp-3) var(--esp-4);
+  border-left: 6px solid var(--coral);
+  background: var(--cor-creme);
+  border-radius: 6px 14px 14px 6px;
+}
+
+.erroTopo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--esp-2) var(--esp-3);
+}
+
+.etiquetaId {
+  display: inline-block;
+  padding: 2px 10px;
+  background: var(--cor-tinta);
+  color: var(--cor-creme);
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.erroCategoria {
+  font-weight: 700;
+}
+
+.erroTexto {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.linkFonte {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  min-height: 44px;
+  font-weight: 700;
+  color: var(--petroleo);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+/* ---- Rodar de novo ---- */
+.metaLista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-1);
+  font-size: 0.9375rem;
+}
+
+.rodarAcao {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-3);
+}
+
+.aviso {
+  margin: 0;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--cor-tinta-2);
+}
+
+/* ---- Sem avaliação ---- */
+.semAvaliacao :global(.bloco-corpo) {
+  padding: var(--esp-6) var(--esp-5);
+}
+
+.semCentro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: var(--esp-4);
+}
+
+.semCentro .rodarAcao {
+  align-items: center;
+  margin-top: 0;
+  max-width: 34rem;
+}
+
+.linaVazio {
+  zoom: 0.773;
+}
+
+@media (min-width: 1024px) {
+  .linaVazio {
+    zoom: 1;
+  }
+}
+
+/* ---- Ajustes: menos texto, uma vez só ---- */
+.seixoVazio {
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px dashed #fff;
+}
+
+.semErros {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--esp-2);
+  margin: 0;
+  font-weight: 700;
+  color: var(--cor-tinta);
+}
+
+.metaLista {
+  margin: 0;
+  font-size: 0.9375rem;
+}

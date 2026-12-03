@@ -1,0 +1,35 @@
+.bolha {
+  --raio-peca: 24px 22px 8px 24px / 22px 24px 8px 22px;
+  align-self: flex-end;
+  max-width: 92%;
+  padding: 12px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-wrap: anywhere;
+}
+
+.sobrelinha {
+  font-family: var(--fonte-mono);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--cor-tinta-2);
+}
+
+.texto {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.35;
+  white-space: pre-wrap;
+}
+
+@media (min-width: 640px) {
+  .bolha {
+    max-width: 80%;
+    padding: 12px 22px 14px;
+  }
+  .texto {
+    font-size: 1.1875rem;
+  }
+}

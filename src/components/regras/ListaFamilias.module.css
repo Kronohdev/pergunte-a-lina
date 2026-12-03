@@ -1,0 +1,93 @@
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.familia {
+  padding: 16px;
+  min-width: 0;
+}
+
+.destaque {
+  outline: 2px solid var(--coral-tinta);
+  outline-offset: 3px;
+}
+
+.nome {
+  margin: 0 0 var(--esp-3);
+  font-weight: 700;
+  font-size: 18px;
+  line-height: 1.25;
+}
+
+.versoes {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-2);
+  margin: 0;
+  padding: 0 0 0 14px;
+  list-style: none;
+}
+
+/* mini-trilho vertical */
+.versoes::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 8px;
+  bottom: 8px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--cor-papel-borda);
+}
+
+.pilula {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 16px;
+  text-decoration: none;
+  color: var(--cor-tinta);
+  box-sizing: border-box;
+}
+
+.pilula:focus-visible {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 2px;
+}
+
+.vigente {
+  --raio-peca: 16px;
+}
+
+.antiga {
+  background: var(--cor-papel);
+  border: 2px dashed var(--cor-tinta-2);
+}
+
+.futura {
+  background: repeating-linear-gradient(135deg, rgb(15 95 107 / 0.16) 0 6px, transparent 6px 12px), var(--cor-papel);
+  border: 2px solid var(--petroleo);
+}
+
+.periodo {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.situacao {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--cor-tinta-2);
+}
+
+.vigente .situacao {
+  color: var(--manteiga-tinta);
+}

@@ -1,0 +1,68 @@
+.folha {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  color: var(--cor-tinta);
+}
+
+.cabecalho {
+  margin: 0;
+}
+
+.linha {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.alvo {
+  background: var(--manteiga-hi);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.numero {
+  flex: none;
+  min-width: 2.4em;
+  font-family: var(--fonte-mono, ui-monospace, monospace);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--cor-tinta-2);
+}
+
+.numeroAlvo {
+  color: var(--tijolo);
+}
+
+.corpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0 0 2px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.texto {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.esqueleto {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.barra {
+  display: block;
+  height: 10px;
+  border-radius: 5px;
+  background: var(--cor-papel-linha);
+}

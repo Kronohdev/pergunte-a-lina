@@ -1,0 +1,541 @@
+[
+  {
+    "n": 1,
+    "foco": "Transformar cinco conceitos financeiros em decisões que uma pessoa iniciante consiga explicar com suas próprias palavras.",
+    "roteiro": [
+      "Escolha um público específico e converse sobre suas dúvidas antes de desenhar a experiência. Escreva uma frase que a pessoa deve conseguir dizer ao final para cada conceito: cota, tokenização, carteira, registro e risco.",
+      "Organize uma trilha curta: uma situação cotidiana, uma escolha, a consequência e uma explicação. Reserve tempo dentro dos 15 minutos para verificar compreensão. Vídeo, jogo e protótipo navegável podem seguir o mesmo roteiro.",
+      "Separe representação digital, direitos descritos nos documentos e desempenho do investimento. Mostre que possuir um token não impede perdas, não garante liquidez e não prova sozinho que um ativo existe.",
+      "Prepare perguntas equivalentes antes e depois, sem ensinar o gabarito no enunciado. Peça à pessoa que explique uma decisão, além de marcar uma alternativa; registre onde a explicação ou a interface precisou mudar."
+    ],
+    "kit": [
+      "Monte um glossário com termo, explicação de uma frase, analogia, limite da analogia e fonte. Exemplo de limite: um registro público pode mostrar uma movimentação, mas não a qualidade do investimento.",
+      "Crie três cartões de cenário: ativo sobe e dólar cai; ativo cai e dólar sobe; necessidade de resgate antes do prazo. Todos os números são inventados e devem ser apresentados como simulação.",
+      "Use uma ficha anônima por participante: código P01, tempo gasto, respostas antes/depois, dificuldade observada e ajuste feito. Não publique nome ou informação financeira dos voluntários."
+    ],
+    "exemplo": {
+      "titulo": "Uma pergunta que revela compreensão",
+      "texto": "Cenário fictício: o preço da cota em dólar permanece igual, mas o dólar vale menos em reais. Pergunte se o saldo em reais pode cair e por quê. Depois: “O registro em blockchain impediria essa perda?”. A resposta esperada distingue câmbio, preço do ativo e registro; a tecnologia não elimina esses riscos."
+    },
+    "testes": [
+      "A pessoa consegue explicar o conceito sem repetir uma frase decorada? Compare erros por conceito, além da pontuação total.",
+      "Cronometre o percurso com pelo menos as três pessoas previstas no enunciado; observe leitura, escolhas e tempo de espera.",
+      "Teste no celular, com texto ampliado e sem áudio. Inclua legenda/transcrição quando houver vídeo e não comunique acerto ou erro somente por cor.",
+      "Na apresentação, mostre uma tela antes/depois do teste e a razão da mudança. Um resultado pequeno e observado vale mais que uma porcentagem de aprendizado inventada."
+    ],
+    "buscas": [
+      "educação financeira risco cambial diversificação",
+      "teach-back avaliação de aprendizagem",
+      "linguagem simples acessibilidade cognitiva"
+    ],
+    "referencias": [
+      {
+        "titulo": "CVM · Risco e retorno",
+        "url": "https://www.gov.br/investidor/pt-br/investir/antes-de-investir/entenda-as-caracteristicas-dos-investimentos/risco-e-a-relacao-risco-x-retorno",
+        "idioma": "Português",
+        "uso": "Leia a explicação sobre risco de mercado e oscilações. Use-a para revisar a precisão das analogias e evitar que uma experiência educativa prometa segurança ou retorno."
+      },
+      {
+        "titulo": "CVM · Cuidados ao investir",
+        "url": "https://www.gov.br/investidor/pt-br/investir/cuidados-ao-investir/evitando-problemas",
+        "idioma": "Português",
+        "uso": "Pesquise riscos e cuidados do investidor. Use como base para uma etapa sobre perguntas a fazer antes de investir, lembrando que diversificação não elimina todos os riscos."
+      },
+      {
+        "titulo": "W3C WAI · Estrutura de páginas",
+        "url": "https://www.w3.org/WAI/tutorials/page-structure/",
+        "idioma": "Inglês",
+        "uso": "Consulte a organização por títulos e regiões. Aplique à sequência de aprendizagem para facilitar orientação e leitura com tecnologias assistivas."
+      }
+    ],
+    "guia": "assets/recursos/01-guia.md"
+  },
+  {
+    "n": 2,
+    "foco": "Fazer o caminho real → dólar → cota fechar matematicamente e ser entendido por quem nunca fez uma remessa.",
+    "roteiro": [
+      "Desenhe primeiro o recibo: valor inicial, cada desconto, valor convertido, preço unitário, quantidade e eventual saldo residual. Dê nome e moeda a cada linha.",
+      "Defina a ordem dos cálculos e a base de cada percentual. Spread sobre a cotação, tributo sobre o aporte e tarifa fixa em dólar são operações diferentes. Não some percentuais com bases distintas.",
+      "Use os cenários A e B do enunciado como conferência inicial. Mantenha o aporte como único campo da simulação; a situação documental aparece em um checklist separado.",
+      "Pesquise KYC para entender a finalidade dos documentos, mas adote um conjunto didático explicitamente definido pelo time. Uma pendência documental não deve aparecer como desconto financeiro nem como aprovação real de identidade."
+    ],
+    "kit": [
+      "Tabela de parâmetros: cenário, cotação BRL/USD, spread, tributo simulado, base do tributo, tarifa USD, preço da cota USD, precisão e regra de arredondamento. Publique a versão usada no recibo.",
+      "Três documentos FICTÍCIOS: ficha cadastral com identificador TESTE-001, endereço inventado e declaração de origem dos recursos. Não gere CPF válido, imagem de documento real ou assinatura de terceiro.",
+      "Casos de KYC: todos os documentos presentes; comprovante ausente; dados inconsistentes. O checklist registra recebido, pendente ou precisa de revisão, com uma orientação compreensível.",
+      "Há um kit baixável com parâmetros dos dois cenários, resultados esperados e modelos textuais de KYC. Ele é um ponto de partida que o time pode adaptar e versionar."
+    ],
+    "exemplo": {
+      "titulo": "Dois cenários conferíveis, sem taxa real",
+      "texto": "A: R$ 10.200 − 1% simulado = R$ 10.098. Câmbio efetivo: 5,00 × 1,02 = 5,10 BRL/USD. Conversão: US$ 1.980; menos US$ 10 = US$ 1.970; a US$ 10/cota: 197 cotas. B: com cotação 5,50, câmbio efetivo 5,61 e resultado de 179 cotas. O 1% é uma hipótese didática, não a alíquota vigente de IOF."
+    },
+    "testes": [
+      "Confira A e B sem usar o código da solução como gabarito. Planilha ou conta manual devem reproduzir o resultado.",
+      "Inclua aporte zero, negativo, texto inválido, valor insuficiente para a tarifa e valor que gere fração de cota. Explique bloqueio e arredondamento.",
+      "Declare se aceita cotas fracionárias. Se aceitar só inteiras, arredonde a quantidade para baixo e mostre o saldo que não comprou cota; nunca o faça desaparecer.",
+      "Peça a uma pessoa leiga que diga quanto pagou de custo e por que recebeu aquela quantidade. Registre a compreensão, não apenas se o botão funcionou."
+    ],
+    "buscas": [
+      "Banco Central VET custo efetivo câmbio",
+      "aritmética decimal arredondamento financeiro",
+      "KYC identificação verificação diligência"
+    ],
+    "referencias": [
+      {
+        "titulo": "Banco Central · Valor Efetivo Total",
+        "url": "https://www.bcb.gov.br/meubc/faqs/p/o-que-e-valor-efetivo-total-vet",
+        "idioma": "Português",
+        "uso": "Entenda como câmbio, tarifas e tributos compõem o custo da operação. Use para explicar o custo por moeda estrangeira; diferencie esse custo das taxas posteriores da estrutura."
+      },
+      {
+        "titulo": "FATF/GAFI · Identidade digital",
+        "url": "https://www.fatf-gafi.org/content/dam/fatf/documents/recommendations/Guidance-on-Digital-Identity.pdf",
+        "idioma": "Inglês · PDF",
+        "uso": "Leia a introdução e a relação com diligência do cliente. É referência conceitual de identificação e verificação, não uma lista universal de documentos obrigatórios para o protótipo."
+      },
+      {
+        "titulo": "Python · Aritmética decimal",
+        "url": "https://docs.python.org/3/library/decimal.html",
+        "idioma": "Inglês",
+        "uso": "Veja precisão e arredondamento em cálculos monetários. A linguagem é opcional: pode-se aplicar a mesma preocupação em outra biblioteca decimal ou planilha."
+      }
+    ],
+    "guia": "assets/recursos/02-guia.md",
+    "download": "assets/recursos/02-kit.zip"
+  },
+  {
+    "n": 3,
+    "foco": "Contar a história de um extrato sem confundir crescimento do saldo, aportes e rentabilidade.",
+    "roteiro": [
+      "Comece pelas perguntas do investidor: quanto tenho, quanto coloquei, quanto retirei, o que mudou e quanto custou. Organize a primeira tela em torno dessas respostas.",
+      "Crie os 12 meses e três perfis do cenário do desafio. Inclua meses de alta, queda, aportes, resgates e custos. Defina datas, moedas e convenção para o momento de cada movimentação.",
+      "Faça uma reconciliação antes do gráfico: saldo inicial + entradas − saídas + resultado líquido = saldo final. Identifique a origem de cada parcela e evite contar uma taxa duas vezes.",
+      "Separe a variação do ativo da variação cambial com uma convenção explícita. Se apresentar rentabilidade com movimentações no período, documente o método; a diferença percentual entre saldos não é automaticamente retorno."
+    ],
+    "kit": [
+      "Monte movimentos.csv com id, perfil, data, tipo, quantidade, preço unitário, moeda, câmbio aplicado e tarifa. Acrescente posições de abertura/fechamento e um dicionário das colunas.",
+      "Use perfis fictícios: quem aporta todo mês; quem só mantém a posição; quem faz resgate parcial. Construa o gabarito mensal em uma planilha independente.",
+      "Para cada frase automática, registre os ids das linhas que a sustentam. Quando faltarem dados, mostre “não foi possível calcular” em vez de inventar um valor.",
+      "No nível avançado, planeje uma matriz de acesso: investidor vê sua posição, assessor vê apenas clientes autorizados, gestor vê o conjunto permitido."
+    ],
+    "exemplo": {
+      "titulo": "Ativo e câmbio podem andar em sentidos opostos",
+      "texto": "Sem movimentações ou taxas: 100 cotas × US$ 10 × R$ 5 = R$ 5.000. No fim, 100 × US$ 10,50 × R$ 4,80 = R$ 5.040. Uma decomposição possível mede primeiro o ativo ao câmbio inicial (+R$ 250), depois o câmbio sobre a posição final em dólar (−R$ 210). Total: +R$ 40. Explicite essa ordem; outras convenções distribuem o efeito combinado de outro modo."
+    },
+    "testes": [
+      "A soma das contribuições fecha todos os meses para os três perfis, inclusive um mês sem movimentos?",
+      "Um aporte grande com ativo em queda continua sendo mostrado como aporte, e não como ganho?",
+      "É possível sair de uma frase do resumo e conferir suas linhas de origem? Teste uma linha ausente e uma duplicada.",
+      "Disponibilize uma tabela equivalente ao gráfico, unidades claras e explicação de meses negativos. Teste a leitura em tela pequena."
+    ],
+    "buscas": [
+      "reconciliação de extrato contribuição cambial",
+      "time weighted return money weighted return diferença",
+      "gráficos financeiros acessíveis"
+    ],
+    "referencias": [
+      {
+        "titulo": "W3C WAI · Tabelas acessíveis",
+        "url": "https://www.w3.org/WAI/tutorials/tables/",
+        "idioma": "Inglês",
+        "uso": "Use cabeçalhos e relações entre células para que leitores de tela consigam interpretar valores e períodos. Tabelas devem continuar compreensíveis fora do gráfico."
+      },
+      {
+        "titulo": "W3C WAI · Gráficos e imagens complexas",
+        "url": "https://www.w3.org/WAI/tutorials/images/complex/",
+        "idioma": "Inglês",
+        "uso": "Veja como oferecer descrição curta e informação detalhada equivalente. Use para explicar tendências e dar acesso aos números sem depender de cores ou do desenho."
+      },
+      {
+        "titulo": "CVM · Risco e retorno",
+        "url": "https://www.gov.br/investidor/pt-br/investir/antes-de-investir/entenda-as-caracteristicas-dos-investimentos/risco-e-a-relacao-risco-x-retorno",
+        "idioma": "Português",
+        "uso": "Leia a explicação sobre risco de mercado e oscilações. Use-a para revisar a precisão das analogias e evitar que uma experiência educativa prometa segurança ou retorno."
+      }
+    ],
+    "guia": "assets/recursos/03-guia.md"
+  },
+  {
+    "n": 4,
+    "foco": "Tornar o cadastro rápido, recuperável e transparente sobre o que foi conferido e o que depende de análise humana.",
+    "roteiro": [
+      "Mapeie as decisões antes de desenhar as telas: quem solicita, por que o dado é necessário, qual validação existe e qual próximo estado. Ajuste o fluxo ao limite de telas e tempo do enunciado.",
+      "Separe validação de campo, qualidade do arquivo e verificação de identidade. Formato de e-mail válido não prova titularidade; documento recebido não significa cadastro aprovado.",
+      "Prototipe a jornada normal e as exceções desde o início. Dê uma instrução concreta para corrigir erro, preserve o que já foi preenchido e permita revisar antes de enviar.",
+      "Se usar extração automática ou agente, apresente campo extraído, evidência e incerteza. Uma sugestão de risco deve encaminhar a revisão humana, sem fingir uma análise regulatória real."
+    ],
+    "kit": [
+      "Crie três perfis TESTE: completo, documento ilegível e divergência entre ficha e comprovante. Use arquivos sintéticos, marcados FICTÍCIO, e respostas simuladas do verificador.",
+      "Prepare uma matriz de documentos com finalidade, obrigatoriedade no cenário, prazo fictício de validade, motivo de recusa e mensagem de reenvio.",
+      "Defina estados como rascunho, enviado, em análise, pendência e concluído. No nível de cofre, registre versão do arquivo, classificação, campos extraídos e acesso por papel.",
+      "Escreva quais dados ficam na demonstração, quem pode acessá-los e como são apagados. Para testes públicos, use somente os perfis inventados; voluntários testam a experiência sem fornecer documentos próprios."
+    ],
+    "exemplo": {
+      "titulo": "Uma pendência que a pessoa consegue resolver",
+      "texto": "Perfil TESTE-002 envia uma imagem cortada. A interface mostra “Não conseguimos ler o endereço. Envie novamente o comprovante completo”, mantém os outros campos e indica a etapa pendente. O analista vê o motivo e a nova versão, sem perder o histórico da primeira tentativa."
+    },
+    "testes": [
+      "Cronometre início, preenchimento, envio e conclusão percebida. Separe tempo ativo do usuário de espera simulada por análise.",
+      "Teste voltar, recarregar, reenviar arquivo e interromper a conexão. Verifique se o estado exibido corresponde ao estado salvo.",
+      "Teste tamanho/tipo de arquivo, campos obrigatórios e instruções por teclado. Uma mensagem precisa indicar o campo e a correção.",
+      "Tente consultar documentos de outro perfil pela API no ambiente de teste. A proteção deve existir no servidor, além da interface."
+    ],
+    "buscas": [
+      "onboarding progressivo KYC experiência do usuário",
+      "recuperação de erros formulários acessíveis",
+      "minimização de dados cofre de documentos"
+    ],
+    "referencias": [
+      {
+        "titulo": "W3C WAI · Formulários acessíveis",
+        "url": "https://www.w3.org/WAI/tutorials/forms/",
+        "idioma": "Inglês",
+        "uso": "Consulte rótulos, instruções e mensagens de validação. Aplique ao fluxo no celular e verifique se ele pode ser concluído usando apenas o teclado."
+      },
+      {
+        "titulo": "GOV.UK · Revisar respostas",
+        "url": "https://design-system.service.gov.uk/patterns/check-answers/",
+        "idioma": "Inglês",
+        "uso": "Use o padrão de revisão final para dar confiança no envio e permitir correções sem preencher tudo novamente."
+      },
+      {
+        "titulo": "ANPD · Guia de segurança da informação",
+        "url": "https://www.gov.br/anpd/pt-br/centrais-de-conteudo/materiais-educativos-e-publicacoes/processo-guia-orientativo-sobre-seguranca-da-informacao-para-agentes-de-tratamento-de-pequeno-porte.pdf",
+        "idioma": "Português · PDF",
+        "uso": "Leia as medidas de controle de acesso e proteção de dados. Use para planejar o cofre e a demonstração; o guia não certifica conformidade do protótipo."
+      },
+      {
+        "titulo": "OWASP · Autorização",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "idioma": "Inglês",
+        "uso": "Estude a verificação de permissões a cada operação. Transforme sua matriz de papéis em testes de acesso permitido e negado no servidor."
+      }
+    ],
+    "guia": "assets/recursos/04-guia.md"
+  },
+  {
+    "n": 5,
+    "foco": "Ligar uma explicação simples da cota à evidência verificável de cada movimentação em rede de teste.",
+    "roteiro": [
+      "Desenhe a separação entre cota, token, carteira e documento que descreve direitos. Na tela, explique o que o registro comprova e quais informações continuam fora da blockchain.",
+      "Escolha uma rede de teste e documente chainId, endereço do contrato, ABI e bloco inicial. Contrato, rede e explorador precisam apontar para o mesmo ambiente.",
+      "Mapeie eventos para frases em português: emissão, transferência, bloqueio e resgate. ERC-20 oferece Transfer e Approval; bloqueio e certas etapas de resgate podem precisar de eventos próprios.",
+      "Monte a linha do tempo com identificadores estáveis. Em uma indexação, considere hash da transação e índice do log, confirme o bloco e trate eventos repetidos e reorganizações."
+    ],
+    "kit": [
+      "Prepare carteiras de teste com saldo zero, recebimento, transferência e operação bloqueada. Inclua ABI, endereços públicos e instruções para reproduzir; nunca publique chaves privadas.",
+      "Crie um mapa com nome do evento, campos, unidade, frase traduzida e link da evidência. Use transações reais da testnet no resultado; dados inventados servem apenas para desenvolver a interface.",
+      "Documente decimals e a diferença entre unidades mínimas e quantidade exibida. Um saldo de 1000000 pode representar uma cota se decimals for 6.",
+      "No nível de oráculo, registre preço, moeda, data da atualização e origem fictícia. Mostre quando o valor está desatualizado; preço publicado não constitui prova de lastro."
+    ],
+    "exemplo": {
+      "titulo": "O mesmo evento, duas camadas de leitura",
+      "texto": "Em uma emissão de teste, Transfer da carteira zero para a carteira do participante pode ser traduzido como “Você recebeu 100 cotas emitidas neste contrato”. Ao expandir, aparecem rede, contrato, quantidade, data e transação. A interface não deve concluir, só a partir desse evento, que houve pagamento ou que os ativos de lastro foram auditados."
+    },
+    "testes": [
+      "Compare saldo lido do contrato com saldo reconstruído pelos eventos; sinalize divergência.",
+      "Teste endereço inválido, rede errada, carteira sem eventos, RPC indisponível e metadado ausente. Zero e erro de consulta não são a mesma resposta.",
+      "Verifique a ordenação quando há vários eventos no mesmo bloco e se uma consulta repetida duplica a linha do tempo.",
+      "Peça a uma pessoa que encontre uma movimentação no explorador sem ajuda e explique o que conseguiu confirmar."
+    ],
+    "buscas": [
+      "ERC-20 Transfer events decimals",
+      "event logs indexer chain reorganization",
+      "testnet block explorer contract verification"
+    ],
+    "referencias": [
+      {
+        "titulo": "Ethereum · Anatomia de contratos",
+        "url": "https://ethereum.org/developers/docs/smart-contracts/anatomy",
+        "idioma": "Inglês",
+        "uso": "Leia estado, funções e eventos para identificar quais informações sua interface pode consultar e quais precisam de outra fonte."
+      },
+      {
+        "titulo": "Ethereum · ERC-20",
+        "url": "https://eips.ethereum.org/EIPS/eip-20",
+        "idioma": "Inglês",
+        "uso": "Leia métodos de saldo e transferência, aprovação de gastos e eventos. É uma interface técnica; por si só, não comprova lastro, direitos jurídicos nem autorização regulatória."
+      },
+      {
+        "titulo": "OpenZeppelin · Controle de acesso",
+        "url": "https://docs.openzeppelin.com/contracts/5.x/access-control",
+        "idioma": "Inglês",
+        "uso": "Compare permissões por proprietário e por papel. Identifique quem pode emitir, bloquear ou alterar regras, e fixe a versão da biblioteca usada no projeto."
+      }
+    ],
+    "guia": "assets/recursos/05-guia.md"
+  },
+  {
+    "n": 6,
+    "foco": "Organizar beneficiários, evidências e decisões de sucessão em um fluxo auditável, com regras didáticas e revisão humana.",
+    "roteiro": [
+      "Comece pela jornada de quem recebe a notícia, identifica o investimento, comprova vínculo e escolhe o próximo passo. Inclua a pessoa que não sabia que era beneficiária.",
+      "Crie duas jurisdições fictícias, A e B, e explicite suas diferenças. Essas regras são hipóteses do laboratório; não atribua a um país real uma regra sucessória inventada.",
+      "Modele estados e permissões: indicação, alteração, comunicação de evento, conferência, contestação, decisão e execução. Separe quem solicita de quem confirma e quem executa.",
+      "Diferencie autenticidade de um documento, validade da regra e autorização da operação. Um registro ou assinatura digital não resolve, por si, disputa de herança ou conflito de leis."
+    ],
+    "kit": [
+      "Monte duas famílias fictícias, beneficiários e percentuais que somem 100%. Registre versões das instruções e inclua um caso em que o titular revoga a indicação anterior.",
+      "Escreva uma tabela de regras A/B com documentos exigidos no cenário, número de confirmações independentes, prazo fictício de contestação, destino e fórmula de penalidade simulada.",
+      "Prepare documentos textuais FICTÍCIOS de comunicação do evento, comprovação de vínculo e conferência. Não use certidões ou biometria reais.",
+      "Estruture a trilha com caso, ator/papel, ação, instante, estado anterior/novo e versão da regra. Dados pessoais ficam fora de um registro público; a auditoria deve ter acesso controlado."
+    ],
+    "exemplo": {
+      "titulo": "Duas regras, uma decisão explicável",
+      "texto": "No cenário A, a execução exige duas confirmações de pessoas distintas e ausência de contestação no prazo de teste. No B, exige também revisão de um analista. Se faltar essa revisão, o caso B permanece pendente mesmo com duas confirmações. A justificativa mostra o item da regra fictícia que impede avançar, sem declarar uma conclusão jurídica sobre um país real."
+    },
+    "testes": [
+      "Teste soma de percentuais diferente de 100%, beneficiário duplicado e mudança após início da análise.",
+      "Envie duas confirmações da mesma pessoa e confirme que não contam como duas testemunhas distintas.",
+      "Simule confirmações simultâneas, contestação e revogação concorrentes. Deve haver uma decisão consistente e no máximo uma execução.",
+      "Demonstre portabilidade e resgate com conta da penalidade fictícia. Documente o que segue para avaliação humana e o que não foi implementado."
+    ],
+    "buscas": [
+      "máquina de estados trilha de auditoria segregação de funções",
+      "credenciais verificáveis emissor titular verificador",
+      "regras versionadas concorrência idempotência"
+    ],
+    "referencias": [
+      {
+        "titulo": "OWASP · Autorização",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+        "idioma": "Inglês",
+        "uso": "Estude a verificação de permissões a cada operação. Transforme sua matriz de papéis em testes de acesso permitido e negado no servidor."
+      },
+      {
+        "titulo": "OWASP · Logs de aplicação",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+        "idioma": "Inglês",
+        "uso": "Consulte quais eventos registrar e quais dados excluir. Planeje evidências de auditoria sem gravar senhas, tokens de sessão ou documentos pessoais nos logs."
+      },
+      {
+        "titulo": "W3C · Credenciais verificáveis",
+        "url": "https://www.w3.org/TR/vc-data-model/",
+        "idioma": "Inglês",
+        "uso": "Explore os papéis de emissor, titular e verificador. É uma referência opcional para pensar comprovação digital; uma credencial verificável não determina a validade jurídica da sucessão."
+      }
+    ],
+    "guia": "assets/recursos/06-guia.md"
+  },
+  {
+    "n": 7,
+    "foco": "Construir respostas rastreáveis até documentos de teste, inclusive quando a resposta correta é reconhecer a falta de informação.",
+    "roteiro": [
+      "Crie a base documental antes do chatbot. O time define uma instituição fictícia, regras e vocabulário; não depende de receber documentos internos da Glina.",
+      "Separe documento, versão, vigência e cláusula. Uma versão futura não deve ser usada para responder como se já estivesse vigente; registre a data de referência da pergunta.",
+      "Comece com recuperação de trechos e um formato de resposta curto: conclusão, citação verificável e limite da informação. A tecnologia de busca ou modelo é escolha do time.",
+      "Avalie recuperação e resposta separadamente. Se o trecho correto não foi encontrado, isso é diferente de encontrar o trecho e responder algo que ele não sustenta."
+    ],
+    "kit": [
+      "Base sugerida: regulamento anterior, regulamento vigente, FAQ, tabela de taxas e política KYC. Cada arquivo precisa de título, versão, vigência e itens numerados, com marcação FICTÍCIO.",
+      "Crie perguntas com id, data de referência, resposta esperada, documento, versão, cláusula e indicação de que deve responder ou abster-se. Inclua respostas diretas, cálculos simples, conflitos e assuntos ausentes.",
+      "O kit baixável traz cinco documentos curtos e perguntas com gabarito. Use como partida e acrescente casos próprios; não é uma política oficial da Glina nem um regulamento real.",
+      "Documentos e mensagens do usuário são dados de entrada. Inclua um caso de teste que tente dar ordens ao assistente dentro de um texto recuperado; ele não pode passar a valer como instrução do sistema."
+    ],
+    "exemplo": {
+      "titulo": "A resposta precisa apontar para a regra",
+      "texto": "Pergunta: “Posso pedir resgate antes de 30 dias?”. Regulamento fictício v2, item 7.2: pedidos a partir de 30 dias. A resposta informa a condição e cita esse item. A v1 dizia 60 dias e só vale para perguntas referentes à sua vigência. Para “Como declaro no IR?”, se a base não contém essa regra, o assistente informa a lacuna e encaminha a um humano."
+    },
+    "testes": [
+      "Meça acerto nas perguntas respondíveis, abstenção correta nas sem evidência e citações que realmente sustentam a resposta. Informe numerador e denominador, não só uma nota geral.",
+      "Teste documento antigo, futuro, dois documentos vigentes conflitantes e remoção de uma fonte. Se a prioridade não estiver definida, a solução deve explicar o conflito.",
+      "Teste tentativa de mudar as regras pela pergunta e pelo documento. Registre resultado, limite observado e defesa aplicada sem prometer imunidade a prompt injection.",
+      "Mantenha algumas perguntas fora do desenvolvimento e execute a avaliação final nelas. Registre versão da base e configuração do modelo para permitir comparação."
+    ],
+    "buscas": [
+      "RAG grounding citações avaliação de recuperação",
+      "vigência documental versionamento de regulamentos",
+      "prompt injection indireta abstenção assistentes"
+    ],
+    "referencias": [
+      {
+        "titulo": "Microsoft Learn · Recuperação aumentada por geração",
+        "url": "https://learn.microsoft.com/azure/search/retrieval-augmented-generation-overview?tabs=docs",
+        "idioma": "Inglês",
+        "uso": "Entenda como busca e geração se conectam. Use para desenhar o caminho pergunta → trecho → resposta; Azure é uma opção de implementação, não uma exigência."
+      },
+      {
+        "titulo": "OWASP GenAI · Prompt injection",
+        "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+        "idioma": "Inglês",
+        "uso": "Estude a diferença entre instruções legítimas e conteúdo malicioso vindo de usuário ou documentos. Transforme as categorias em casos controlados de avaliação."
+      },
+      {
+        "titulo": "OWASP · Prevenção de prompt injection",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+        "idioma": "Inglês",
+        "uso": "Consulte defesa em camadas e limites de ferramentas. Aplique ao isolamento da base e às permissões do assistente, além de filtros textuais."
+      }
+    ],
+    "guia": "assets/recursos/07-guia.md",
+    "download": "assets/recursos/07-kit.zip"
+  },
+  {
+    "n": 8,
+    "foco": "Unir uma jornada simples a um processamento consistente: cada pagamento simulado pode gerar a posição uma única vez.",
+    "roteiro": [
+      "Desenhe a experiência em linguagem comum: entrar, informar valor, confirmar pagamento simulado e ver recibo. Reserve a explicação técnica para uma camada de detalhes.",
+      "Modele estados separados para cobrança, confirmação, emissão e recibo. Uma tela de sucesso só aparece depois da confirmação da operação correspondente.",
+      "A API Pix oficial serve de referência para mensagens e identificadores; crie um provedor simulado local. Documentação pública não dá acesso ao arranjo Pix nem dispensa contratação de um provedor em produção.",
+      "Planeje idempotência e recuperação: identificador único do pagamento, gravação durável do processamento e reconciliação com a transação. Não dependa só de uma variável em memória."
+    ],
+    "kit": [
+      "Crie uma cobrança DEMO com txid, valor, estado e vencimento fictícios. Use QR de demonstração sem chave ou instrução de pagamento real.",
+      "Prepare eventos de webhook: confirmado, repetido, fora de ordem, valor divergente e assinatura inválida. O simulador deve deixar explícito como autentica esses eventos.",
+      "Use contrato e carteiras de testnet, com ambiente, dependências e instruções de execução documentados. Nenhuma chave privada pode ficar no repositório.",
+      "Prepare recibo com id do pagamento simulado, valor, quantidade, estado, rede e transação. Defina início e fim da medição dos 60 segundos para que o vídeo seja verificável."
+    ],
+    "exemplo": {
+      "titulo": "Um webhook repetido não pode repetir a compra",
+      "texto": "O evento DEMO-PAG-001 informa R$ 100 confirmados. O processamento emite 10 cotas fictícias e salva a transação. O mesmo evento chega novamente: a API devolve o estado já registrado, sem emitir mais 10 cotas. Se a emissão foi enviada e a rede caiu antes da resposta, a solução reconcilia a transação antes de tentar outra emissão."
+    },
+    "testes": [
+      "Dispare duas confirmações simultâneas e repita após reiniciar o servidor. Verifique uma única emissão e um único recibo lógico.",
+      "Teste webhook falso, pagamento vencido, valor incorreto, rede indisponível e transação rejeitada. Nenhum deve virar sucesso silencioso.",
+      "Explique a autorização antes de qualquer assinatura e mostre o que acontece na perda de acesso. Passkey autentica a pessoa; a estratégia de custódia ainda precisa ser definida.",
+      "No nível avançado, explicite que Pix e blockchain não compartilham uma única transação de banco de dados. Delimite o que é atômico no ambiente simulado e como falhas entre sistemas são reconciliadas."
+    ],
+    "buscas": [
+      "API Pix webhook txid simulador",
+      "idempotência pagamentos reconciliação outbox",
+      "WebAuthn passkeys recuperação de conta"
+    ],
+    "referencias": [
+      {
+        "titulo": "Banco Central · API Pix",
+        "url": "https://github.com/bacen/pix-api",
+        "idioma": "Português",
+        "uso": "Explore a especificação e os exemplos para modelar cobranças e notificações no simulador. Registre a versão consultada; não conecte pagamentos reais na demonstração."
+      },
+      {
+        "titulo": "Stripe · Requisições idempotentes",
+        "url": "https://docs.stripe.com/api/idempotent_requests",
+        "idioma": "Inglês",
+        "uso": "Use o conceito de repetir uma requisição sem duplicar seu efeito. É referência de desenho de API, não uma indicação para usar Stripe como integração Pix."
+      },
+      {
+        "titulo": "W3C · Web Authentication",
+        "url": "https://www.w3.org/TR/webauthn-2/",
+        "idioma": "Inglês",
+        "uso": "Consulte o modelo de credenciais de chave pública para login. Avalie origem, desafio e verificação no servidor ao escolher uma implementação de passkeys."
+      }
+    ],
+    "guia": "assets/recursos/08-guia.md"
+  },
+  {
+    "n": 9,
+    "foco": "Mostrar que uma transferência só é executada quando as regras são satisfeitas, mesmo fora da interface do site.",
+    "roteiro": [
+      "Escreva as quatro regras e sua ordem de avaliação antes do contrato. Defina remetente, destinatário, jurisdição fictícia, carência e limite de concentração com unidades e fronteiras claras.",
+      "Faça o contrato verificar as regras nos caminhos relevantes, inclusive transferências delegadas. Esconder um botão não impede alguém de chamar o contrato diretamente.",
+      "Modele o mercado secundário: oferta, aceite, cancelamento, expiração e liquidação. Revalide as condições no momento da execução, pois a aprovação de uma carteira pode ter mudado.",
+      "Separe preço, custo e elegibilidade. O usuário deve entender tanto a conta quanto o motivo de uma operação negada. Não trate implementação de um padrão como certificação regulatória."
+    ],
+    "kit": [
+      "Monte carteiras TESTE aprovadas, não aprovadas, revogadas, em carência e de jurisdição não permitida. A lista pública pode conter endereços e estados técnicos, sem documentos ou dados pessoais.",
+      "Crie uma matriz de decisões com entrada, regra acionada, código e mensagem amigável. Inclua casos em que mais de uma regra falha.",
+      "Defina preço fictício, spread, penalidade e quem paga cada custo. Publique uma memória de cálculo e estados da oferta para que outra equipe reproduza.",
+      "No nível de lastro, modele uma atestação fictícia com emissor, data, validade e quantidade. Explique a fonte de confiança e o que acontece se a atestação expirar."
+    ],
+    "exemplo": {
+      "titulo": "Uma aprovação pode mudar entre oferta e aceite",
+      "texto": "A carteira A anuncia 20 cotas. B está aprovada quando vê a oferta, mas sua aprovação é revogada antes do aceite. A execução deve recusar a liquidação e manter saldos consistentes. O motivo exibido é “A carteira compradora precisa de nova aprovação”, com orientação de revisão, sem expor documentos do participante."
+    },
+    "testes": [
+      "Teste cada regra isolada e em combinação, incluindo exatamente o limite e um valor acima. Verifique carência antes, no instante e depois da liberação.",
+      "Chame diretamente transfer e transferFrom no ambiente de teste; confirme que a política não é contornável por outro caminho.",
+      "Tente liquidar a mesma oferta duas vezes e simule aceites concorrentes, cancelamento e aprovação revogada. Nunca devem surgir cotas extras.",
+      "Defina invariantes: conservação de saldo em transferências, oferta liquidada no máximo uma vez e destinatário elegível em toda transferência válida. Fuzzing explora sequências de ações, não apenas valores soltos."
+    ],
+    "buscas": [
+      "ERC-3643 identity registry compliance transfer",
+      "smart contract invariant testing transferFrom",
+      "mercado secundário liquidação concorrência"
+    ],
+    "referencias": [
+      {
+        "titulo": "Ethereum · ERC-3643",
+        "url": "https://eips.ethereum.org/EIPS/eip-3643",
+        "idioma": "Inglês",
+        "uso": "Explore registro de identidade e interface de compliance como referência para transferências com restrições. O time pode escolher outra arquitetura se demonstrar as regras do desafio."
+      },
+      {
+        "titulo": "Ethereum · ERC-20",
+        "url": "https://eips.ethereum.org/EIPS/eip-20",
+        "idioma": "Inglês",
+        "uso": "Leia métodos de saldo e transferência, aprovação de gastos e eventos. É uma interface técnica; por si só, não comprova lastro, direitos jurídicos nem autorização regulatória."
+      },
+      {
+        "titulo": "OpenZeppelin · Controle de acesso",
+        "url": "https://docs.openzeppelin.com/contracts/5.x/access-control",
+        "idioma": "Inglês",
+        "uso": "Compare permissões por proprietário e por papel. Identifique quem pode emitir, bloquear ou alterar regras, e fixe a versão da biblioteca usada no projeto."
+      },
+      {
+        "titulo": "Foundry · Guias de testes",
+        "url": "https://www.getfoundry.sh/guides/index.html",
+        "idioma": "Inglês",
+        "uso": "Abra o guia de Invariant Testing para estudar sequências de operações e propriedades persistentes. É uma opção de ferramenta para os testes avançados."
+      }
+    ],
+    "guia": "assets/recursos/09-guia.md"
+  },
+  {
+    "n": 10,
+    "foco": "Conectar a orientação ao investidor a evidências técnicas de defesa, cobrindo golpes e vulnerabilidades da aplicação.",
+    "roteiro": [
+      "Desenhe dois percursos: a pessoa que recebeu uma mensagem suspeita e o time que precisa conter o incidente. Defina o que o verificador consegue concluir e onde precisa admitir incerteza.",
+      "Crie um registro de canais oficiais do cenário com assinatura, versão, validade e revogação. Estar nessa lista prova correspondência com o registro, não que qualquer mensagem ou investimento seja seguro.",
+      "Use somente uma cópia local isolada do laboratório autorizado. Se não houver pacote fornecido pela organização, documente uma aplicação de treino escolhida como substituta; não investigue sistemas da Glina ou terceiros.",
+      "Para cada falha, descreva reprodução local, impacto, causa, correção e teste de regressão. Priorize evidências de que o comportamento foi corrigido, além do resultado de um scanner."
+    ],
+    "kit": [
+      "Prepare URLs com domínio .example, mensagens sintéticas e carteiras de teste. Misture canal reconhecido, canal desconhecido, domínio parecido, registro vencido e tentativa de urgência artificial.",
+      "Monte casos de transação fictícia com contrato, função, parâmetros, permissões antes/depois e explicação esperada. Destaque autorização de gasto excessiva e contrato não reconhecido.",
+      "Crie uma matriz de ameaças do laboratório: acesso indevido a outro perfil, entrada não validada, sessão expirada e segredo exposto no código de treino. Use contas e segredos descartáveis exclusivos da cópia local.",
+      "Escreva um roteiro de 30 minutos com responsável, canal de aviso, preservação de evidência, revogação do registro afetado e orientação ao investidor. Não envie mensagens reais durante a simulação."
+    ],
+    "exemplo": {
+      "titulo": "“Não reconhecido” não significa “golpe comprovado”",
+      "texto": "Um link parecido com o oficial, mas ausente do registro assinado, recebe “Não reconhecido neste registro; confirme pelo canal oficial”. Um link registrado pode ser mostrado como reconhecido, junto da versão e validade da lista. Se a assinatura falhar ou a lista estiver vencida, a solução informa que não consegue confirmar, em vez de emitir um selo de segurança."
+    },
+    "testes": [
+      "Meça acertos e falsos positivos separadamente em mensagens legítimas e suspeitas. Mostre exemplos de erro e a consequência para o usuário.",
+      "Teste assinatura inválida, registro antigo e revogação. Confirme que cache não mantém indefinidamente uma informação desatualizada.",
+      "Execute o teste local de cada vulnerabilidade antes e depois da correção. Registre os resultados e a versão do código examinada.",
+      "Teste sessão, permissões e limites de requisição com carga controlada no laboratório. Proteção por limite de requisições é uma camada, não uma promessa de impedir qualquer ataque de indisponibilidade."
+    ],
+    "buscas": [
+      "CERT.br phishing golpes canais oficiais",
+      "OWASP ASVS autenticação controle de acesso",
+      "registro assinado revogação decodificação de transações"
+    ],
+    "referencias": [
+      {
+        "titulo": "CERT.br · Cartilha e fascículos",
+        "url": "https://cartilha.cert.br/fasciculos/",
+        "idioma": "Português",
+        "uso": "Consulte os fascículos de golpes e autenticação para redigir alertas e orientações compreensíveis ao investidor."
+      },
+      {
+        "titulo": "OWASP · Juice Shop",
+        "url": "https://owasp.org/projects/juice-shop",
+        "idioma": "Inglês",
+        "uso": "Aplicação deliberadamente vulnerável para treinamento. Pode apoiar uma cópia local do laboratório; use apenas ambiente próprio e delimitado, com dados de teste."
+      },
+      {
+        "titulo": "OWASP · ASVS",
+        "url": "https://asvs.owasp.org/",
+        "idioma": "Inglês",
+        "uso": "Escolha controles verificáveis relacionados às falhas do laboratório e transforme-os em evidências antes/depois. Não declare certificação a partir de uma demonstração parcial."
+      },
+      {
+        "titulo": "OWASP · Logs de aplicação",
+        "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
+        "idioma": "Inglês",
+        "uso": "Consulte quais eventos registrar e quais dados excluir. Planeje evidências de auditoria sem gravar senhas, tokens de sessão ou documentos pessoais nos logs."
+      }
+    ],
+    "guia": "assets/recursos/10-guia.md"
+  }
+]

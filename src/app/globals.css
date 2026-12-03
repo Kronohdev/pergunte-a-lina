@@ -1,0 +1,239 @@
+@import "../styles/tokens.css";
+@import "../styles/massa.css";
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  /* Fraunces macia em todo título (fontes sem esses eixos ignoram). */
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  margin: 0;
+  background: var(--cor-creme);
+  color: var(--cor-tinta);
+  font-family: var(--fonte-texto);
+  font-size: var(--texto-corpo);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100dvh;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+}
+
+a {
+  color: var(--petroleo);
+}
+
+/* Grão de massinha: um único pseudo-elemento fixo para a página inteira */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: var(--grao);
+  opacity: 0.07;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+  z-index: var(--z-grao);
+}
+
+/* Lavagem por capítulo (brief 2.3) */
+body:has(main[data-capitulo="capa"]) {
+  background: var(--cor-creme);
+  --lavagem-atual: #ffd866;
+}
+
+body:has(main[data-capitulo="coral"]) {
+  background: radial-gradient(40% 35% at 85% 10%, #ffd9c4, transparent 70%),
+    radial-gradient(35% 30% at 5% 80%, #ffd9c4, transparent 70%), var(--lavagem-pessego);
+  background-attachment: fixed;
+  --lavagem-atual: var(--lavagem-pessego);
+}
+
+body:has(main[data-capitulo="manteiga"]) {
+  background: var(--lavagem-manteiga);
+  --lavagem-atual: var(--lavagem-manteiga);
+}
+
+body:has(main[data-capitulo="ceu"]) {
+  background: var(--lavagem-ceu);
+  --lavagem-atual: var(--lavagem-ceu);
+}
+
+body:has(main[data-capitulo="menta"]) {
+  background: var(--lavagem-menta);
+  --lavagem-atual: var(--lavagem-menta);
+}
+
+body:has(main[data-capitulo="lilas"]) {
+  background: var(--lavagem-lilas);
+  --lavagem-atual: var(--lavagem-lilas);
+}
+
+body:has(main[data-capitulo="noite"]) {
+  background: var(--noite);
+  color: var(--noite-texto);
+  --lavagem-atual: var(--lavagem-lilas);
+}
+
+body:has(main[data-capitulo="noite"])::before {
+  opacity: 0.05;
+  mix-blend-mode: screen;
+}
+
+/* Foco */
+:focus-visible {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 3px;
+}
+
+main[data-capitulo="noite"] :focus-visible {
+  outline-color: var(--manteiga);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* Pular para o conteúdo */
+.pular {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.pular:focus {
+  left: 12px;
+  top: 12px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  z-index: calc(var(--z-grao) + 1);
+  padding: 12px 18px;
+  background: var(--cor-creme);
+  color: var(--cor-tinta);
+  font-weight: 700;
+  border-radius: var(--raio-peca);
+  box-shadow: 0 0 0 3px var(--cor-tinta), 0 6px 0 -1px var(--creme-massa-lo);
+}
+
+/* Transições de página (brief 6.3) */
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+
+::view-transition-old(.nav-frente) {
+  --slide-offset: -60px;
+  animation:
+    150ms ease-in both fade reverse,
+    400ms ease-in-out both slide reverse;
+}
+::view-transition-new(.nav-frente) {
+  --slide-offset: 60px;
+  animation:
+    210ms ease-out 150ms both fade,
+    400ms ease-in-out both slide;
+}
+
+::view-transition-old(.nav-volta) {
+  --slide-offset: 60px;
+  animation:
+    150ms ease-in both fade reverse,
+    400ms ease-in-out both slide reverse;
+}
+::view-transition-new(.nav-volta) {
+  --slide-offset: -60px;
+  animation:
+    210ms ease-out 150ms both fade,
+    400ms ease-in-out both slide;
+}
+
+@keyframes subir-leve {
+  from {
+    translate: 0 8px;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+::view-transition-old(.nav-lado) {
+  animation: 150ms ease-in both fade reverse;
+}
+::view-transition-new(.nav-lado) {
+  animation:
+    210ms ease-out 150ms both fade,
+    210ms ease-out 150ms both subir-leve;
+}
+
+/* Cabeçalho ancorado */
+::view-transition-group(cabecalho) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(cabecalho) {
+  display: none;
+}
+::view-transition-new(cabecalho) {
+  animation: none;
+}
+
+::view-transition-group(.morph) {
+  animation-duration: 420ms;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+/* Movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}

@@ -1,0 +1,24 @@
+# Segredos: nunca vão para o GitHub
+.env
+.env.*
+!.env.example
+
+# Dependências e build
+node_modules/
+.vercel/
+dist/
+.next/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Next.js / TypeScript / testes
+next-env.d.ts
+*.tsbuildinfo
+/out/
+/build/
+coverage/
+npm-debug.log*
+__pycache__/

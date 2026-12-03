@@ -1,0 +1,43 @@
+.chip {
+  --raio-peca: 16px 14px 17px 13px / 14px 17px 13px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 14px 0 12px;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+  transition: transform 180ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.chip:hover {
+  transform: translateY(-2px);
+}
+
+.chip:focus-visible {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 3px;
+}
+
+.chip svg {
+  flex: none;
+}
+
+.data {
+  display: inline-block;
+  font-family: var(--fonte-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 399px) {
+  .chip {
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 0.875rem;
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 600" width="1800" height="600">
+  <!-- Três formas orgânicas para o FundoMassinha. Cada path usa viewBox próprio 0 0 600 600 (aqui deslocados só para visualizar). -->
+  <g id="blob-a" fill="#D3E6EB">
+    <path d="M421 75c62 33 113 98 119 172 6 75-33 158-95 211-62 53-147 76-224 58C144 498 75 440 52 365 29 290 52 199 104 139 156 79 237 50 305 50c41 0 81 8 116 25z"/>
+  </g>
+  <g id="blob-b" fill="#FADCC8" transform="translate(600 0)">
+    <path d="M300 40c88 0 190 40 230 118 40 78 18 196-48 270-66 74-176 104-262 82C134 488 72 414 52 330 32 246 54 152 112 98 170 44 232 40 300 40z"/>
+  </g>
+  <g id="blob-c" fill="#EFE4D4" transform="translate(1200 0)">
+    <path d="M455 120c55 60 85 150 60 230-25 80-105 150-195 165-90 15-190-25-235-100C40 340 50 240 105 175 160 110 260 70 340 75c45 3 85 15 115 45z"/>
+  </g>
+</svg>

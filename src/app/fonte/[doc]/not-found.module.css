@@ -1,0 +1,42 @@
+.pagina {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--esp-5);
+  min-height: 60dvh;
+  padding-top: var(--esp-6);
+  padding-bottom: var(--esp-7);
+  text-align: center;
+}
+
+.linaCelular {
+  display: inline-flex;
+}
+
+.linaGrande {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .linaCelular {
+    display: none;
+  }
+
+  .linaGrande {
+    display: inline-flex;
+  }
+}
+
+.titulo {
+  margin: 0;
+  max-width: 16ch;
+  text-wrap: balance;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--esp-3);
+}

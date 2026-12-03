@@ -1,0 +1,86 @@
+.carimbo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 10px;
+  font-family: var(--fonte-mono);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  line-height: 1.25;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  border-radius: 10px 12px 9px 13px;
+  rotate: -2deg;
+  --raio-peca: 10px 12px 9px 13px;
+}
+
+.grande {
+  font-size: 1rem;
+  padding: 8px 16px 8px 12px;
+}
+
+.ok {
+  --c: var(--menta);
+  --hi: var(--menta-hi);
+  --fim: var(--menta-fim);
+  --lo: var(--menta-lo);
+  color: var(--menta-tinta);
+}
+
+.pessoa {
+  --c: var(--lilas-hi);
+  --hi: #fff;
+  --fim: var(--lilas-hi);
+  --lo: var(--lilas);
+  color: var(--lilas-tinta);
+}
+
+.limite {
+  --c: var(--lilas-hi);
+  --hi: #fff;
+  --fim: var(--lilas-hi);
+  --lo: var(--lilas);
+  color: var(--lilas-tinta);
+}
+
+.recusa {
+  background: var(--cor-papel);
+  color: var(--framboesa);
+  box-shadow: inset 0 0 0 2.5px var(--framboesa);
+  rotate: -4deg;
+}
+
+/* Com animação, o giro final vem do motion (transform); o CSS não pode somar o dele. */
+.carimbo.animado {
+  rotate: 0deg;
+}
+
+.fonte {
+  --c: var(--menta);
+  --hi: var(--menta-hi);
+  --fim: var(--menta-fim);
+  --lo: var(--menta-lo);
+  color: var(--menta-tinta);
+  rotate: 0deg;
+  width: 84px;
+  height: 84px;
+  padding: 0;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+  gap: 2px;
+  font-size: 0.75rem;
+  border-radius: 50%;
+  --raio-peca: 50%;
+}
+
+.duasLinhas {
+  display: block;
+  max-width: 64px;
+  text-wrap: balance;
+}
+
+.fonte.grande {
+  padding: 0;
+  font-size: 0.75rem;
+}

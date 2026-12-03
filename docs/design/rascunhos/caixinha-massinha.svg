@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Caixinha de massinha">
+  <!-- Rascunho original do ícone "caixinha de massinha" (onde mora a Glina). Grupos com id para animar a aba e as massinhas. -->
+  <g id="massinhas">
+    <ellipse cx="14" cy="16.5" rx="4.6" ry="7" fill="#883724"/>
+    <ellipse cx="20.6" cy="14.5" rx="4.6" ry="7.5" fill="#D1752E"/>
+    <ellipse cx="27.4" cy="15" rx="4.6" ry="7.5" fill="#D0A98E"/>
+    <ellipse cx="34" cy="16.5" rx="4.6" ry="7" fill="#DE6F42"/>
+  </g>
+  <g id="corpo">
+    <rect x="8" y="22" width="32" height="20" rx="4" fill="#F4EDE4" stroke="#2A505C" stroke-width="2"/>
+    <path d="M33 34.5l1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3z" fill="#2A505C"/>
+  </g>
+  <g id="aba">
+    <path d="M8 24a4 4 0 0 1 4-4h24a4 4 0 0 1 4 4v3q-4 6-8 0q-4 6-8 0q-4 6-8 0q-4 6-8 0z" fill="#D9703C" stroke="#2A505C" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+</svg>

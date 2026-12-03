@@ -1,0 +1,108 @@
+/* Pergunte à Lina · tokens v2 ("revista de massinha"). Fonte: docs/design/direcao-visual-v2.md, seção 2. */
+:root {
+  /* Neutros */
+  --cor-tinta: #1c2a30;
+  --cor-tinta-2: #3d4a50;
+  --cor-creme: #fff6e3;
+  --cor-papel: #fffcf5;
+  --cor-papel-borda: #e9dcc0;
+  --cor-papel-linha: #efe4cc;
+
+  /* Massinha: c (corpo), hi (luz), fim (parada mais escura com texto), lo (espessura e sombra) */
+  --petroleo: #0f5f6b; --petroleo-hi: #2b7681; --petroleo-fim: #0b4e58; --petroleo-lo: #073a43;
+  --coral: #ff7a4d; --coral-hi: #ffb08f; --coral-fim: #f26b41; --coral-lo: #d9502a;
+  --manteiga: #ffd45c; --manteiga-hi: #ffefb0; --manteiga-fim: #f1bd3f; --manteiga-lo: #e3a522;
+  --lilas: #b8a1f5; --lilas-hi: #e1d7ff; --lilas-fim: #a68aea; --lilas-lo: #8466db;
+  --menta: #7edbb8; --menta-hi: #c2f5e1; --menta-fim: #5bc59f; --menta-lo: #38ae85;
+  --ceu: #a9dcdd; --ceu-hi: #ddf3f2; --ceu-fim: #93d0d2; --ceu-lo: #5ea9ac;
+  --pessego: #ffcfb6; --pessego-hi: #ffeadf; --pessego-fim: #ffc2a3; --pessego-lo: #e9967a;
+  --creme-massa: #fff3d1; --creme-massa-hi: #fffdf6; --creme-massa-fim: #fff3d1; --creme-massa-lo: #ebcb8a;
+  --framboesa-claro: #ffe3ec; --framboesa-claro-hi: #fff4f7; --framboesa-claro-fim: #ffd6e3; --framboesa-claro-lo: #e9a3bb;
+  --framboesa: #c7245b; --framboesa-hi: #ff8fb1; --framboesa-lo: #8f1640;
+
+  /* Tintas de destaque sobre claro */
+  --coral-tinta: #b23a16;
+  --manteiga-tinta: #5a3510;
+  --tijolo: #962a0c;
+  --lilas-tinta: #4b3b7a;
+  --menta-tinta: #0b4a53;
+
+  /* Lavagens de capítulo */
+  --lavagem-manteiga: #fff0c2;
+  --lavagem-pessego: #ffe9dc;
+  --lavagem-ceu: #dcefef;
+  --lavagem-menta: #ddf7ec;
+  --lavagem-lilas: #eee8ff;
+  --lavagem-framboesa: #ffe3ec;
+
+  /* Console de segurança */
+  --noite: #0e2229;
+  --noite-2: #16323a;
+  --noite-texto: #e8f1ef;
+  --noite-texto-2: #a9c3c0;
+
+  /* Fontes (as variáveis --fonte-*-next vêm do next/font no <html>) */
+  --fonte-display: var(--fonte-display-next), Georgia, serif;
+  --fonte-texto: var(--fonte-texto-next), "Segoe UI", system-ui, sans-serif;
+  --fonte-mono: var(--fonte-mono-next), ui-monospace, Consolas, monospace;
+
+  /* Tipos */
+  --display-capa: clamp(3.75rem, 1.6rem + 8.4vw, 10rem);
+  --display-1: clamp(2.75rem, 1.5rem + 5vw, 6.5rem);
+  --display-2: clamp(2.125rem, 1.3rem + 3.1vw, 4.25rem);
+  --display-3: clamp(1.625rem, 1.25rem + 1.3vw, 2.5rem);
+  --numero-gigante: clamp(4rem, 2rem + 7vw, 9rem);
+  --texto-lide: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --texto-corpo: 1.125rem;
+  --texto-m: 1rem;
+  --texto-p: 0.875rem;
+
+  /* Raios (celular: variante menor do bloco) */
+  --raio-bloco: 24px 20px 26px 18px / 22px 26px 18px 24px;
+  --raio-peca: 24px 20px 26px 18px / 20px 26px 18px 24px;
+  --raio-botao: 22px 18px 24px 16px / 20px 24px 18px 22px;
+  --raio-seixo: 48% 52% 46% 54% / 52% 46% 54% 48%;
+
+  /* Espaços */
+  --esp-1: 4px;
+  --esp-2: 8px;
+  --esp-3: 12px;
+  --esp-4: 16px;
+  --esp-5: 24px;
+  --esp-6: 32px;
+  --esp-7: 48px;
+  --esp-8: 64px;
+  --esp-9: 88px;
+
+  /* Grid */
+  --largura-max: 1320px;
+  --margem: 16px;
+  --calha: 16px;
+  --altura-cabecalho: 64px;
+
+  /* Grão de massinha (um único body::before) */
+  --grao: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  /* Camadas */
+  --z-fio: 5;
+  --z-cabecalho: 20;
+  --z-menu: 40;
+  --z-toast: 50;
+  --z-grao: 100;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --raio-bloco: 30px 26px 32px 24px / 28px 32px 24px 30px;
+    --margem: 28px;
+    --calha: 20px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --margem: 40px;
+    --calha: 24px;
+    --altura-cabecalho: 76px;
+  }
+}

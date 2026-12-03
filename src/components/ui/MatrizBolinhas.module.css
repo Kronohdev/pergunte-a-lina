@@ -1,0 +1,182 @@
+.matriz {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.legenda {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.legenda li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.miniatura {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+}
+
+.linha {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.rotulo {
+  flex: 0 0 150px;
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.formas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 639px) {
+  .linha {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .rotulo {
+    flex: none;
+  }
+}
+
+.celula {
+  position: relative;
+  display: inline-flex;
+}
+
+.botao {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--tam);
+  height: var(--tam);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50%;
+  color: inherit;
+}
+
+/* alvo de toque de 44 px sem mudar o tamanho visual */
+.botao::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100%, 44px);
+  height: max(100%, 44px);
+  transform: translate(-50%, -50%);
+}
+
+.botao:focus-visible {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .botao {
+    width: var(--tam-m);
+    height: var(--tam-m);
+  }
+}
+
+.brotar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+/* formas */
+.bolinha,
+.quadrado,
+.losango {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.quadrado.quadrado {
+  border-radius: 6px;
+}
+
+.losango.losango {
+  width: 80%;
+  height: 80%;
+  border-radius: 5px;
+  transform: rotate(45deg);
+}
+
+.erro {
+  background: var(--coral);
+  outline: 2px dashed var(--coral-tinta);
+  outline-offset: 1px;
+}
+
+.bolinha.erro {
+  border-radius: 50%;
+}
+
+.xis {
+  width: 60%;
+  height: 60%;
+}
+
+.losango .xis {
+  transform: rotate(-45deg);
+}
+
+/* balão */
+.balao {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 260px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.linhaBalao {
+  display: block;
+}
+
+.linhaBalao:first-child {
+  font-weight: 700;
+}

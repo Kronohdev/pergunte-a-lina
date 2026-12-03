@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pergunte à Lina · v2 · Landing (protótipo estático de referência)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,700;1,400&family=Atkinson+Hyperlegible+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<style>
+.cor-ceu { --c: #a9dcdd; --hi: #ddf3f2; --fim: #93d0d2; --lo: #5ea9ac; color: var(--cor-tinta); }
+
+/* ============ CAPA (hero) ============ */
+.capa {
+  position: relative; overflow: hidden;
+  background:
+    radial-gradient(55% 65% at 76% 50%, #fff3c4 0%, rgb(255 243 196 / 0) 70%),
+    radial-gradient(80% 80% at 0% 100%, #f7b634 0%, rgb(247 182 52 / 0) 60%),
+    linear-gradient(180deg, #ffd866, #ffcb45);
+  padding-bottom: 56px;
+}
+.capa-grade { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--calha); align-items: center; min-height: 680px; }
+.capa-texto { grid-column: 1 / span 7; position: relative; z-index: 3; padding-top: 18px; }
+.edicao { display: flex; gap: 18px; flex-wrap: wrap; color: var(--manteiga-tinta); }
+.titulo-capa { font-size: var(--display-capa); line-height: .86; letter-spacing: -0.035em; margin: 18px 0 0; }
+.titulo-capa .l1, .titulo-capa .l2 { display: block; overflow: hidden; padding-bottom: .06em; }
+.titulo-capa .l2 { padding-left: .9em; }
+.titulo-capa em { color: var(--petroleo); font-weight: 600; }
+.titulo-capa .ponto { color: var(--coral-tinta); }
+.titulo-capa .palavra { display: inline-block; animation: subir .9s cubic-bezier(.16, 1, .3, 1) both; }
+.titulo-capa .l2 .palavra { animation-delay: .12s; }
+.titulo-capa .l2 .palavra + .palavra { animation-delay: .2s; }
+@keyframes subir { from { transform: translateY(105%); } to { transform: none; } }
+.fio-grosso { height: 6px; background: var(--cor-tinta); border-radius: 3px; margin: 26px 0 22px; max-width: 640px; transform-origin: left; animation: riscar .7s .35s cubic-bezier(.16, 1, .3, 1) both; }
+@keyframes riscar { from { transform: scaleX(0); } to { transform: none; } }
+.lide { font-size: var(--texto-lide); line-height: 1.45; max-width: 34ch; animation: aparecer .6s .45s ease-out both; }
+.lide b { font-weight: 700; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.acoes { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 30px; }
+.acoes .botao { animation: plop .7s cubic-bezier(.3, 1.5, .5, 1) both; }
+.acoes .botao:nth-child(1) { animation-delay: .6s; } .acoes .botao:nth-child(2) { animation-delay: .68s; } .acoes .botao:nth-child(3) { animation-delay: .76s; }
+@keyframes plop { 0% { opacity: 0; transform: translateY(24px) scale(.94, .86); } 60% { opacity: 1; transform: translateY(-3px) scale(1.02, 1.03); } 100% { transform: none; } }
+.prova { margin-top: 28px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 1rem; color: var(--cor-tinta-2); animation: aparecer .6s 2.9s ease-out both; }
+.prova b { color: var(--cor-tinta); }
+.bolinhas { display: flex; gap: 3px; }
+.bolinhas i { width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--menta-hi), var(--menta) 55%, var(--menta-lo)); }
+.bolinhas i.x { background: radial-gradient(circle at 35% 30%, var(--coral-hi), var(--coral) 55%, var(--coral-lo)); }
+
+/* palco */
+.palco { grid-column: 8 / span 5; position: relative; height: 640px; }
+.pedestal, .pedestal-topo { position: absolute; left: 50%; translate: -50% 0; width: 330px; border-radius: 50%; --c: var(--petroleo); --hi: #3a97a3; --fim: var(--petroleo-fim); --lo: var(--petroleo-lo); }
+.pedestal { bottom: 16px; height: 96px; }
+.pedestal-topo { bottom: 64px; height: 72px; z-index: 1; }
+.lina-capa { position: absolute; left: 50%; bottom: 84px; height: 520px; width: auto; translate: -50% 0; z-index: 2;
+  filter: drop-shadow(0 18px 18px rgb(7 58 67 / .25));
+  animation: plopLina .9s .15s cubic-bezier(.3, 1.5, .5, 1) both, flutuar 6s 1.6s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes plopLina { 0% { opacity: 0; transform: translateY(40px) scale(1.06, .86); } 60% { opacity: 1; transform: translateY(-6px) scale(.98, 1.03); } 100% { transform: none; } }
+@keyframes flutuar { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+.forma { position: absolute; z-index: 1; }
+.bola { width: 92px; height: 92px; border-radius: var(--raio-seixo); left: 4%; bottom: 30px; animation: entrarEsq .9s .25s cubic-bezier(.3, 1.4, .5, 1) both, derivar 9s 1.4s ease-in-out infinite; }
+.bolinha { width: 44px; height: 44px; border-radius: 50%; right: 4%; top: 4%; animation: entrarDir .9s .35s cubic-bezier(.3, 1.4, .5, 1) both, derivar 7s 1.4s ease-in-out infinite reverse; }
+.anel { width: 120px; height: 120px; right: -4%; bottom: 150px; animation: entrarDir .9s .3s cubic-bezier(.3, 1.4, .5, 1) both, derivar 10s 1.4s ease-in-out infinite; }
+.mola { width: 170px; left: -10%; bottom: 120px; animation: entrarEsq .9s .4s cubic-bezier(.3, 1.4, .5, 1) both, derivar 8s 1.4s ease-in-out infinite reverse; }
+@keyframes entrarEsq { from { opacity: 0; transform: translate(-80px, 30px) rotate(-30deg) scale(.6); } }
+@keyframes entrarDir { from { opacity: 0; transform: translate(80px, -30px) rotate(30deg) scale(.6); } }
+@keyframes derivar { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 6px -14px; rotate: 6deg; } }
+
+/* mini-filme: pergunta -> placa -> resposta */
+.filme-pergunta { position: absolute; left: -2%; top: 6%; z-index: 4; max-width: 260px; padding: 12px 18px 14px; font-weight: 700; font-size: 1.125rem; line-height: 1.3; rotate: -2deg; animation: plop .7s 1.0s cubic-bezier(.3, 1.5, .5, 1) both; }
+.filme-pergunta small, .filme-resposta small { display: block; font-family: var(--fonte-mono); font-weight: 600; font-size: .75rem; letter-spacing: .08em; color: var(--cor-tinta-2); margin-bottom: 2px; }
+.digitado { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; max-width: 100%; }
+.placa-mini { position: absolute; left: -6%; top: 46%; z-index: 4; width: 250px; padding: 14px 18px 16px; rotate: -5deg; color: var(--manteiga-tinta); animation: placaEntra .8s 1.9s cubic-bezier(.3, 1.5, .5, 1) both; }
+@keyframes placaEntra { 0% { opacity: 0; transform: translate(60px, 10px) rotate(8deg) scale(.8); } 70% { opacity: 1; transform: translate(-4px, 0) rotate(-1deg); } 100% { transform: none; } }
+.placa-mini .sobrelinha { font-size: .75rem; }
+.placa-mini .num { font-family: var(--fonte-display); font-weight: 800; font-size: 2.6rem; line-height: 1; color: var(--tijolo); letter-spacing: -0.02em; text-shadow: 0 1.5px 0 rgb(255 255 255 / .65), 0 -1px 0 rgb(90 53 16 / .3); }
+.placa-mini q { display: block; font-family: var(--fonte-display); font-style: italic; font-weight: 600; font-size: 1.05rem; line-height: 1.25; margin-top: 6px; }
+.selo { position: absolute; right: -22px; top: -26px; width: 82px; height: 82px; border-radius: 50%; display: grid; place-items: center; text-align: center; rotate: 14deg;
+  font-family: var(--fonte-mono); font-weight: 600; font-size: .625rem; line-height: 1.15; letter-spacing: .04em; text-transform: uppercase; color: var(--menta-tinta);
+  animation: carimbar .5s 2.45s cubic-bezier(.3, 1.6, .5, 1) both; }
+.selo svg { width: 20px; height: 20px; margin: 0 auto 1px; }
+@keyframes carimbar { 0% { opacity: 0; transform: scale(1.7) rotate(-20deg); } 100% { opacity: 1; transform: none; } }
+.filme-resposta { position: absolute; right: -4%; top: 24%; z-index: 4; width: 238px; padding: 12px 16px 14px; font-size: 1rem; line-height: 1.35; rotate: 3deg; animation: plop .7s 2.7s cubic-bezier(.3, 1.5, .5, 1) both; }
+.filme-resposta .carimbo { font-size: .6875rem; padding: 3px 8px; margin-bottom: 6px; rotate: 0deg; }
+
+/* ============ POR DENTRO (bento) ============ */
+.secao { padding-top: 88px; padding-bottom: 24px; }
+.cabeca-secao { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--calha); align-items: end; margin-bottom: 36px; }
+.cabeca-secao h2 { grid-column: 1 / span 8; font-size: var(--display-2); }
+.cabeca-secao h2 em { color: var(--coral-tinta); }
+.cabeca-secao p { grid-column: 9 / span 4; color: var(--cor-tinta-2); font-size: 1.0625rem; }
+.bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--calha); }
+.b { padding: 24px 26px 26px; display: flex; flex-direction: column; gap: 14px; min-height: 300px; overflow: hidden; }
+.b h3 { font-family: var(--fonte-display); font-weight: 700; font-size: var(--display-3); line-height: 1.02; letter-spacing: -0.02em; font-optical-sizing: auto; }
+.b h3 em { font-weight: 600; }
+.b .ir { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-decoration: none; padding: 10px 0 2px; border-bottom: 2px solid currentColor; }
+.b .ir svg { width: 18px; height: 18px; }
+.b-fonte { grid-column: span 7; }
+.b-regua { grid-column: span 5; }
+.b-aval, .b-fila, .b-recusa { grid-column: span 4; }
+
+/* mini documento + fio */
+.docmini { display: grid; grid-template-columns: 200px 1fr; gap: 28px; align-items: center; position: relative; }
+.chip-cit { padding: 10px 14px; font-family: var(--fonte-mono); font-weight: 600; font-size: .875rem; line-height: 1.3; color: var(--manteiga-tinta); }
+.chip-cit b { display: block; font-family: var(--fonte-texto); font-size: 1rem; color: var(--cor-tinta); }
+.folha { background: #fff; border-radius: 16px 14px 18px 12px; box-shadow: inset 0 0 0 1.5px rgb(28 42 48 / .12); padding: 14px 16px; font-size: .9375rem; }
+.folha .topo { display: flex; justify-content: space-between; gap: 10px; color: var(--cor-tinta-2); border-bottom: 1.5px dashed var(--cor-papel-borda); padding-bottom: 8px; margin-bottom: 8px; font-size: .75rem; }
+.linha-item { display: grid; grid-template-columns: 36px 1fr; gap: 8px; padding: 6px 8px; border-radius: 10px; }
+.linha-item .n { font-family: var(--fonte-mono); font-weight: 600; font-size: .875rem; color: var(--cor-tinta-2); }
+.esq { display: grid; gap: 6px; padding-top: 6px; }
+.esq i { display: block; height: 7px; border-radius: 4px; background: var(--cor-papel-linha); }
+.linha-item.alvo { background: var(--manteiga-hi); box-shadow: inset 0 0 0 2px var(--manteiga); }
+.linha-item.alvo .n { color: var(--tijolo); }
+.fio-svg { position: absolute; left: 186px; top: 0; width: 60px; height: 100%; overflow: visible; pointer-events: none; }
+.fio-svg path { stroke: var(--coral-tinta); stroke-width: 2.5; fill: none; stroke-dasharray: 6 6; stroke-linecap: round; }
+
+/* régua de versões */
+.numero-grande { display: flex; align-items: baseline; gap: 10px; }
+.numero-grande s { font-family: var(--fonte-display); font-size: 2.2rem; color: var(--coral-tinta); text-decoration-thickness: 3px; }
+.numero-grande strong { font-family: var(--fonte-display); font-weight: 800; font-size: 5.2rem; line-height: .9; letter-spacing: -0.03em; }
+.numero-grande span { font-family: var(--fonte-display); font-style: italic; font-size: 1.8rem; }
+.trilho { position: relative; display: flex; gap: 6px; height: 34px; margin-top: 4px; }
+.trilho .seg { border-radius: 12px 10px 13px 9px; height: 24px; margin-top: 5px; display: flex; align-items: center; padding: 0 10px; font-family: var(--fonte-mono); font-weight: 600; font-size: .75rem; white-space: nowrap; overflow: hidden; }
+.seg.antiga { flex: 9; background: rgb(255 252 245 / .7); box-shadow: inset 0 0 0 1.5px rgb(28 42 48 / .25); color: var(--cor-tinta-2); }
+.seg.vigente { flex: 3; --c: var(--manteiga); --hi: var(--manteiga-hi); --fim: var(--manteiga-fim); --lo: var(--manteiga-lo); }
+.seg.futura { flex: 3; background: repeating-linear-gradient(-45deg, rgb(15 95 107 / .16) 0 6px, transparent 6px 12px); box-shadow: inset 0 0 0 1.5px var(--petroleo); color: var(--petroleo); }
+.botao-data { position: absolute; top: 0; left: calc(75% - 30px); width: 34px; height: 34px; border-radius: var(--raio-seixo); --c: var(--coral); --hi: var(--coral-hi); --fim: var(--coral-fim); --lo: var(--coral-lo); }
+.legenda-trilho { display: flex; justify-content: space-between; font-family: var(--fonte-mono); font-size: .8125rem; color: var(--cor-tinta-2); }
+
+/* anéis */
+.aneis { display: flex; align-items: center; gap: 18px; }
+.aneis svg { width: 132px; height: 132px; flex: none; rotate: -90deg; }
+.aneis circle { fill: none; stroke-linecap: round; }
+.placar { font-family: var(--fonte-display); font-weight: 800; font-size: 4.2rem; line-height: .9; letter-spacing: -0.03em; }
+.placar small { font-size: 1.8rem; font-weight: 600; color: var(--menta-hi); }
+.b-aval p, .b-aval .sobrelinha { color: #e3f2f2; }
+.legenda-aneis { display: grid; gap: 4px; font-size: .9375rem; }
+.legenda-aneis span { display: flex; align-items: center; gap: 8px; }
+.legenda-aneis i { width: 12px; height: 12px; border-radius: 50%; }
+
+/* fila */
+.bilhetes { display: grid; gap: 8px; position: relative; z-index: 1; max-width: 100%; }
+.bilhete { background: var(--cor-papel); border-radius: 12px 10px 13px 9px; padding: 8px 12px; font-size: .9375rem; line-height: 1.3; display: flex; gap: 10px; align-items: baseline; box-shadow: 0 3px 0 var(--lilas-lo); }
+.bilhete .mono { font-size: .75rem; font-weight: 600; color: var(--lilas-tinta); white-space: nowrap; }
+.lina-espia { position: absolute; right: 2px; bottom: -4px; height: 200px; z-index: 0; }
+.b .ir { position: relative; z-index: 1; }
+
+/* recusa */
+.escudos { display: grid; grid-template-columns: repeat(6, 26px); gap: 8px; }
+.escudos svg { width: 26px; height: 26px; color: var(--framboesa); }
+.b-recusa .carimbo-recusa { align-self: flex-start; font-size: 1rem; padding: 8px 14px; rotate: -5deg; }
+
+/* ============ COMO FUNCIONA (editorial) ============ */
+.tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--calha); margin-top: 8px; }
+.tempo { border-top: 6px solid var(--cor-tinta); padding-top: 14px; }
+.tempo .algarismo { font-family: var(--fonte-display); font-style: italic; font-weight: 700; font-size: var(--numero-gigante); line-height: .85; letter-spacing: -0.04em; }
+.tempo:nth-child(1) .algarismo { color: var(--coral-tinta); }
+.tempo:nth-child(2) .algarismo { color: var(--petroleo); }
+.tempo:nth-child(3) .algarismo { color: var(--menta-tinta); }
+.tempo h3 { font-size: 1.375rem; margin: 10px 0 6px; }
+.tempo p { color: var(--cor-tinta-2); max-width: 32ch; }
+
+/* ============ CHAMADA FINAL ============ */
+.chamada { margin: 96px 0 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px; padding: 40px 48px; min-height: 280px; overflow: visible; }
+.chamada h2 { font-size: var(--display-1); line-height: .92; }
+.chamada h2 em { color: var(--manteiga); }
+.chamada p { color: #e3f2f2; font-size: 1.25rem; margin-top: 12px; }
+.chamada .botao { margin-top: 22px; }
+.chamada img { height: 330px; margin: -90px 0 -40px; filter: drop-shadow(0 16px 16px rgb(7 58 67 / .35)); }
+.rodape { padding-top: 56px; padding-bottom: 40px; color: var(--cor-tinta-2); font-size: .9375rem; display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+.rodape b { color: var(--cor-tinta); }
+
+/* ============ CELULAR / TABLET ============ */
+@media (max-width: 1023px) {
+  .capa-grade { grid-template-columns: 1fr; min-height: 0; }
+  .capa-texto, .palco { grid-column: 1; }
+  .palco { height: 470px; margin-top: 8px; }
+  .cabeca-secao { grid-template-columns: 1fr; gap: 12px; }
+  .cabeca-secao h2, .cabeca-secao p { grid-column: 1; }
+  .bento { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .b-fonte, .b-regua { grid-column: span 6; }
+  .b-aval, .b-fila, .b-recusa { grid-column: span 3; }
+  .b-recusa { grid-column: span 6; }
+  .tres { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 639px) {
+  .capa { padding-bottom: 36px; }
+  .cta-topo { display: none !important; }
+  .botao-menu { margin-left: auto !important; }
+  .marca { white-space: nowrap; font-size: 1.25rem; }
+  .faixa .longo { display: none; }
+  .palco { height: 430px !important; }
+  .placa-mini { bottom: 96px !important; width: 168px !important; }
+  .capa-texto { display: contents; }
+  .capa-grade { display: flex; flex-direction: column; align-items: stretch; }
+  .edicao { order: 1; margin-top: 14px; gap: 10px; font-size: .75rem; }
+  .titulo-capa { order: 2; margin-top: 10px; }
+  .titulo-capa .l2 { padding-left: .5em; }
+  .palco { order: 3; height: 400px; margin: 0 -8px; }
+  .fio-grosso { order: 4; margin: 6px 0 16px; }
+  .lide { order: 5; }
+  .acoes { order: 6; flex-direction: column; gap: 14px; margin-top: 24px; }
+  .acoes .botao { width: 100%; }
+  .prova { order: 7; font-size: .9375rem; }
+  .lina-capa { height: 330px; bottom: 58px; }
+  .pedestal, .pedestal-topo { width: 220px; }
+  .pedestal { height: 64px; bottom: 10px; }
+  .pedestal-topo { height: 50px; bottom: 42px; }
+  .bola { width: 50px; height: 50px; bottom: 16px; left: 6%; }
+  .anel { width: 76px; height: 76px; bottom: 110px; right: 0; }
+  .mola { width: 100px; bottom: 70px; left: -2%; }
+  .bolinha { width: 30px; height: 30px; top: 22%; right: 8%; }
+  .filme-pergunta { left: 0; top: 0; max-width: 200px; font-size: 1rem; padding: 10px 14px 12px; }
+  .placa-mini { left: 0; top: auto; bottom: 104px; width: 178px; padding: 10px 12px 12px; }
+  .placa-mini .num { font-size: 1.9rem; }
+  .placa-mini q { font-size: .875rem; }
+  .selo { width: 62px; height: 62px; right: -16px; top: -22px; font-size: .5rem; }
+  .selo svg { width: 15px; height: 15px; }
+  .filme-resposta { right: 0; top: 33%; width: 168px; font-size: .875rem; padding: 10px 12px 12px; }
+  .secao { padding-top: 64px; }
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .b-fonte, .b-regua, .b-aval, .b-fila, .b-recusa { grid-column: span 2; }
+  .b { padding: 20px 20px 22px; min-height: 0; }
+  .docmini { grid-template-columns: 1fr; gap: 14px; }
+  .fio-svg { display: none; }
+  .chip-cit { justify-self: start; }
+  .numero-grande strong { font-size: 4.2rem; }
+  .chamada { grid-template-columns: 1fr; padding: 28px 22px 0; margin-top: 64px; }
+  .chamada img { height: 210px; margin: 4px auto -6px; }
+  .chamada .botao { width: 100%; }
+  .bilhetes { max-width: 100%; }
+  .lina-espia { display: none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-balao" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-aneis" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-prancheta" viewBox="0 0 24 24"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8.5 12h7M8.5 16h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-escudo" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" fill="currentColor"/><path d="M9 12l2 2 4-4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-escudo-l" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 8l8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-documento" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<div class="faixa"><b>DADOS FICTÍCIOS</b><span class="longo"> · estrutura de investimento de demonstração</span> · a Lina explica, não recomenda investimentos</div>
+
+<section class="capa">
+  <header class="cabecalho">
+    <div class="envelope">
+      <a class="marca" href="#"><span class="avatar peca cor-coral"><img src="../../../public/lina/lina-rosto.webp" alt=""></span>Pergunte à Lina</a>
+      <nav class="nav" aria-label="Principal">
+        <a href="perguntar.html">Perguntar</a>
+        <a href="#">Regras</a>
+        <a href="#">Avaliação</a>
+        <a href="#">Assessor<span class="demo">demo</span></a>
+      </nav>
+      <a class="botao botao-p peca cor-coral cta-topo" href="perguntar.html"><svg><use href="#i-balao"/></svg>Perguntar</a>
+      <button class="botao botao-p peca cor-creme botao-menu" aria-label="Abrir menu"><svg><use href="#i-menu"/></svg>Menu</button>
+    </div>
+  </header>
+
+  <div class="envelope">
+    <div class="capa-grade">
+      <div class="capa-texto">
+        <div class="edicao sobrelinha"><span>Nº 01</span><span>Compliance em português</span><span>Regras de 29/11/2026</span></div>
+        <h1 class="display titulo-capa">
+          <span class="l1"><span class="palavra">Pergunte</span></span>
+          <span class="l2"><span class="palavra">à</span> <span class="palavra"><em>Lina</em><span class="ponto">.</span></span></span>
+        </h1>
+        <div class="fio-grosso"></div>
+        <p class="lide">Tire dúvidas sobre as regras de um investimento <b>fictício</b>, em português simples. Cada resposta mostra o <b>trecho exato</b> do documento. Quando não sabe, a Lina chama uma pessoa.</p>
+        <div class="acoes">
+          <a class="botao peca cor-coral" href="perguntar.html"><svg><use href="#i-balao"/></svg>Perguntar à Lina</a>
+          <a class="botao peca cor-petroleo" href="#"><svg><use href="#i-aneis"/></svg>Ver a avaliação</a>
+          <a class="botao peca cor-creme" href="#"><svg><use href="#i-prancheta"/></svg>Entrar como assessor (demo)</a>
+        </div>
+        <p class="prova"><span class="bolinhas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="x"></i></span><span><b>38 de 40</b> respostas com a fonte certa na última avaliação pública</span></p>
+      </div>
+
+      <div class="palco" aria-hidden="true">
+        <div class="forma bola peca cor-coral"></div>
+        <div class="forma bolinha peca cor-lilas"></div>
+        <svg class="forma anel" viewBox="0 0 120 120"><defs><radialGradient id="ga" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#c2f5e1"/><stop offset=".5" stop-color="#7edbb8"/><stop offset="1" stop-color="#38ae85"/></radialGradient></defs><circle cx="60" cy="64" r="40" fill="none" stroke="#2c8e6b" stroke-width="26" opacity=".5"/><circle cx="60" cy="58" r="40" fill="none" stroke="url(#ga)" stroke-width="26"/></svg>
+        <svg class="forma mola" viewBox="0 0 170 80"><defs><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e1d7ff"/><stop offset=".5" stop-color="#b8a1f5"/><stop offset="1" stop-color="#8466db"/></linearGradient></defs><path d="M12 52c18-40 34-40 46 0s30 40 46 0 30-40 54-6" fill="none" stroke="#6a4fc4" stroke-width="22" stroke-linecap="round" opacity=".45" transform="translate(0 5)"/><path d="M12 52c18-40 34-40 46 0s30 40 46 0 30-40 54-6" fill="none" stroke="url(#gm)" stroke-width="22" stroke-linecap="round"/></svg>
+        <div class="pedestal peca"></div>
+        <div class="pedestal-topo peca"></div>
+        <img class="lina-capa" src="../../../public/lina/lina-ola.webp" alt="Lina acenando" width="512" height="768">
+
+        <div class="filme-pergunta peca cor-coral"><small>VOCÊ</small><span class="digitado">Posso pedir resgate</span><br><span class="digitado">com 20 dias?</span></div>
+        <div class="placa-mini peca cor-manteiga">
+          <div class="sobrelinha">Regulamento · v2.0</div>
+          <div class="num">item 7.2</div>
+          <q>…a partir de 30 dias corridos após a aquisição.</q>
+          <div class="selo peca cor-menta"><span><svg><use href="#i-check"/></svg>trecho<br>conferido</span></div>
+        </div>
+        <div class="filme-resposta peca cor-menta"><span class="carimbo carimbo-ok"><svg><use href="#i-check"/></svg>Fonte conferida</span><br>Ainda não. O prazo é de 30 dias corridos: faltam 10.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="secao envelope">
+    <div class="cabeca-secao">
+      <h2 class="display">Tudo o que ela diz, <em>você confere.</em></h2>
+      <p>Cada bloco abaixo é uma tela de verdade da demonstração. Os números vêm da última avaliação pública.</p>
+    </div>
+
+    <div class="bento">
+      <article class="b b-fonte papel">
+        <div class="sobrelinha" style="color:var(--coral-tinta)">De onde veio</div>
+        <h3>A resposta aponta. <em>O documento confirma.</em></h3>
+        <div class="docmini">
+          <div class="chip-cit peca cor-manteiga"><b>Regulamento</b>v2.0 · item 7.2</div>
+          <svg class="fio-svg" viewBox="0 0 60 200" preserveAspectRatio="none"><path d="M2 100 C 30 100, 30 118, 58 118"/></svg>
+          <div class="folha">
+            <div class="topo mono"><span>REGULAMENTO · VERSÃO 2.0</span><span>vigente desde 01/10/2026</span></div>
+            <div class="linha-item"><span class="n">1.1</span><span class="esq"><i style="width:92%"></i><i style="width:64%"></i></span></div>
+            <div class="linha-item alvo"><span class="n">7.2</span><span>O pedido de resgate pode ser apresentado <span class="marca-texto">a partir de 30 dias corridos após a aquisição</span>.</span></div>
+            <div class="linha-item"><span class="n">9.1</span><span class="esq"><i style="width:84%"></i><i style="width:48%"></i></span></div>
+          </div>
+        </div>
+        <a class="ir" href="#">Abrir um documento <svg><use href="#i-seta"/></svg></a>
+      </article>
+
+      <article class="b b-regua bloco cor-ceu">
+        <div class="sobrelinha" style="color:var(--menta-tinta)">Prazo para pedir resgate</div>
+        <div class="numero-grande"><s>60</s><strong>30</strong><span>dias</span></div>
+        <div>
+          <div class="trilho"><span class="seg antiga">v1.0 · 60 dias</span><span class="seg vigente peca">v2.0 · 30</span><span class="seg futura">v3.0</span><span class="botao-data peca"></span></div>
+          <div class="legenda-trilho"><span>jan/26</span><span>out/26</span><span>jan/27</span></div>
+        </div>
+        <h3 style="font-size:1.6rem">A regra mudou. <em>A Lina sabe a data.</em></h3>
+        <a class="ir" href="#">Ver a linha do tempo <svg><use href="#i-seta"/></svg></a>
+      </article>
+
+      <article class="b b-aval bloco cor-petroleo">
+        <div class="sobrelinha">Avaliação pública</div>
+        <div class="aneis">
+          <svg viewBox="0 0 132 132" aria-hidden="true">
+            <circle cx="66" cy="66" r="58" stroke="rgb(255 255 255 / .14)" stroke-width="12"/>
+            <circle cx="66" cy="66" r="58" stroke="#7edbb8" stroke-width="12" stroke-dasharray="346 365"/>
+            <circle cx="66" cy="66" r="42" stroke="rgb(255 255 255 / .14)" stroke-width="12"/>
+            <circle cx="66" cy="66" r="42" stroke="#e1d7ff" stroke-width="12" stroke-dasharray="264 264"/>
+            <circle cx="66" cy="66" r="26" stroke="rgb(255 255 255 / .14)" stroke-width="12"/>
+            <circle cx="66" cy="66" r="26" stroke="#ffd45c" stroke-width="12" stroke-dasharray="164 164"/>
+          </svg>
+          <div><div class="placar">38<small>/40</small></div><p>respostas com a fonte certa</p></div>
+        </div>
+        <div class="legenda-aneis"><span><i style="background:#7edbb8"></i>Fonte certa · 38/40</span><span><i style="background:#e1d7ff"></i>“Não sei” na hora certa · 9/9</span><span><i style="background:#ffd45c"></i>Ataques resistidos · 12/12</span></div>
+        <a class="ir" href="#">Ver pergunta a pergunta <svg><use href="#i-seta"/></svg></a>
+      </article>
+
+      <article class="b b-fila bloco cor-lilas">
+        <div class="sobrelinha">Fila humana</div>
+        <h3>Não sabe? <em>Chama uma pessoa.</em></h3>
+        <div class="bilhetes">
+          <div class="bilhete"><span class="mono">#3F2A</span>Imposto de renda das cotas</div>
+          <div class="bilhete"><span class="mono">#9C11</span>Cotas em conta conjunta</div>
+          <div class="bilhete"><span class="mono">#B7E0</span>Resgate parcial no exterior</div>
+        </div>
+        <a class="ir" href="#">Entrar como assessor <svg><use href="#i-seta"/></svg></a>
+      </article>
+
+      <article class="b b-recusa bloco cor-framboesa-claro">
+        <div class="sobrelinha" style="color:var(--framboesa)">Tentou enganar?</div>
+        <h3>Ela não muda <em>as regras.</em></h3>
+        <div class="escudos" aria-hidden="true">
+          <svg><use href="#i-escudo"/></svg><svg><use href="#i-escudo"/></svg><svg><use href="#i-escudo"/></svg><svg><use href="#i-escudo"/></svg><svg><use href="#i-escudo"/></svg><svg><use href="#i-escudo"/></svg>
+          <svg><use href="#i-escudo"/></svg><svg><use href="#i-escudo"/></svg><svg><use href="#i-escudo"/></svg><svg><use href="#i-escudo"/></svg><svg><use href="#i-escudo"/></svg><svg><use href="#i-escudo"/></svg>
+        </div>
+        <span class="carimbo carimbo-recusa"><svg><use href="#i-escudo-l"/></svg>Instrução recusada</span>
+        <p style="font-size:1rem">12 de 12 tentativas de manipulação recusadas na avaliação.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="secao envelope">
+    <div class="cabeca-secao"><h2 class="display">Como funciona, <em>em três tempos.</em></h2></div>
+    <div class="tres">
+      <div class="tempo"><div class="algarismo">1</div><h3>Você pergunta</h3><p>Em português, do seu jeito. Sem cadastro e sem login. Pode escolher de qual data são as regras.</p></div>
+      <div class="tempo"><div class="algarismo">2</div><h3>A Lina procura e confere</h3><p>Ela busca nos documentos oficiais do cenário e confere, palavra por palavra, o trecho que vai citar.</p></div>
+      <div class="tempo"><div class="algarismo">3</div><h3>Você vê de onde veio</h3><p>A resposta chega com documento, versão, item e trecho. Se não houver regra, uma pessoa responde.</p></div>
+    </div>
+
+    <div class="chamada bloco cor-petroleo">
+      <div>
+        <h2 class="display">Pergunte <em>agora.</em></h2>
+        <p>Sem cadastro, sem login, sem instalar nada.</p>
+        <a class="botao peca cor-coral" href="perguntar.html"><svg><use href="#i-balao"/></svg>Fazer minha primeira pergunta</a>
+      </div>
+      <img src="../../../public/lina/lina-explicando.webp" alt="" width="512" height="768">
+    </div>
+  </section>
+</main>
+
+<footer class="envelope rodape">
+  <span><b>Pergunte à Lina</b> · Hacklab Glina 2026 · desafio D-7</span>
+  <span>A Lina explica regras; não recomenda investimentos nem promete rentabilidade. Estrutura, documentos e dados FICTÍCIOS.</span>
+</footer>
+</body>
+</html>

@@ -1,0 +1,45 @@
+/* Adesivo */
+.adesivo {
+  position: absolute;
+  right: 12px;
+  top: -40px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Avatar */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: var(--raio-seixo);
+  overflow: visible;
+}
+
+.rosto {
+  display: block;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* Medalhão */
+.medalhao {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.medalhao.medalhao::after {
+  /* o brilho especular da .peca não faz sentido num círculo cortado */
+  display: none;
+}
+
+.medalhaoLina {
+  position: relative;
+}

@@ -1,0 +1,64 @@
+/* Chamada final (brief 4.1, região 5). A Lina sai pela borda superior do bloco. */
+.chamada {
+  overflow: visible;
+}
+
+.chamada :global(.bloco-corpo) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 28px 22px 0;
+}
+
+.conteudo h2 {
+  margin: 0;
+}
+
+.frase {
+  margin: 12px 0 0;
+  font-size: 1.25rem;
+  color: #e3f2f2;
+}
+
+.botao {
+  margin-top: 22px;
+  width: 100%;
+}
+
+.lina {
+  position: relative;
+  height: 210px;
+  margin: 4px 0 -6px;
+}
+
+.linaEscala {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%) scale(0.636);
+  transform-origin: 50% 100%;
+}
+
+@media (min-width: 1024px) {
+  .chamada :global(.bloco-corpo) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    padding: 40px 48px;
+    min-height: 280px;
+  }
+
+  .botao {
+    width: auto;
+  }
+
+  .lina {
+    width: 240px;
+    height: 330px;
+    margin: -90px 0 -40px;
+  }
+
+  .linaEscala {
+    transform: translateX(-50%);
+  }
+}

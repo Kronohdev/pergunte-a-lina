@@ -1,0 +1,24 @@
+.texto {
+  max-width: 62ch;
+  font-size: 1.1875rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.texto p {
+  margin: 0;
+}
+
+.texto p + p {
+  margin-top: 12px;
+}
+
+.texto b {
+  font-weight: 700;
+}
+
+@media (min-width: 640px) {
+  .texto {
+    font-size: 1.25rem;
+  }
+}

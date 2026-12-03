@@ -1,0 +1,34 @@
+.pagina {
+  padding-bottom: var(--esp-8);
+}
+
+.comBarra {
+  padding-bottom: calc(var(--esp-8) + 56px + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  .comBarra {
+    padding-bottom: var(--esp-8);
+  }
+}
+
+.lateral,
+.folha {
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .lateral {
+    grid-column: 1 / 4;
+    position: sticky;
+    top: calc(var(--altura-cabecalho) + 16px);
+  }
+
+  .folha {
+    grid-column: 4 / 13;
+  }
+
+  .folhaLarga {
+    grid-column: 2 / 12;
+  }
+}

@@ -1,0 +1,62 @@
+.ficha {
+  position: relative;
+  overflow: hidden;
+  padding-left: 10px;
+  max-width: 560px;
+}
+
+.ficha::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: var(--creme-massa-lo);
+}
+
+.corpo {
+  display: flex;
+  gap: var(--esp-3);
+  align-items: flex-start;
+  padding: 20px;
+}
+
+.icone {
+  flex: none;
+  color: var(--coral-tinta);
+  margin-top: 2px;
+}
+
+.textos {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--esp-2);
+}
+
+.titulo {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.25;
+}
+
+.texto {
+  margin: 0;
+  font-size: var(--texto-m);
+  color: var(--cor-tinta-2);
+}
+
+.textos > :last-child:not(p) {
+  margin-top: var(--esp-2);
+}
+
+@media (min-width: 640px) {
+  .ficha {
+    padding-left: 14px;
+  }
+  .ficha::before {
+    width: 14px;
+  }
+}

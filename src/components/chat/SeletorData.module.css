@@ -1,0 +1,116 @@
+.dialogo {
+  padding: 0;
+  border: 0;
+  color: var(--cor-tinta);
+  overflow: visible;
+  /* celular: folha inferior */
+  position: fixed;
+  inset: auto 0 0 0;
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -10px 40px -10px rgb(28 42 48 / 0.35);
+}
+
+.dialogo::backdrop {
+  background: rgb(28 42 48 / 0.15);
+}
+
+.corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 20px max(20px, env(safe-area-inset-bottom));
+}
+
+.titulo {
+  margin: 0;
+  font-family: var(--fonte-display);
+  font-optical-sizing: auto;
+  font-weight: 700;
+  font-size: 1.625rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.texto {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--cor-tinta-2);
+}
+
+.atalhos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.atalho {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 14px 12px 15px 11px;
+  font-family: var(--fonte-texto);
+  font-weight: 700;
+  font-size: 1rem;
+  text-align: left;
+  cursor: pointer;
+  color: var(--cor-tinta);
+  background: var(--cor-papel);
+  box-shadow: inset 0 0 0 1.5px rgb(28 42 48 / 0.25);
+  transition: background-color 160ms, color 160ms;
+}
+
+.atalho[aria-pressed="true"] {
+  background: var(--cor-tinta);
+  color: var(--cor-creme);
+  box-shadow: 0 3px 0 #000;
+}
+
+.rotulo {
+  margin-top: 4px;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.entrada {
+  min-height: 48px;
+  padding: 0 14px;
+  font: inherit;
+  font-size: 1.0625rem;
+  color: var(--cor-tinta);
+  background: #fff;
+  border: 0;
+  border-radius: 14px 12px 15px 11px;
+  box-shadow: inset 0 0 0 2px var(--cor-tinta);
+}
+
+.acoes {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-top: 6px;
+}
+
+@media (min-width: 1024px) {
+  .dialogo {
+    inset: auto;
+    top: var(--topo, 160px);
+    left: var(--esq, 40px);
+    bottom: var(--base, auto);
+    right: auto;
+    width: 360px;
+    max-width: calc(100vw - 24px);
+    border-radius: var(--raio-bloco);
+    box-shadow:
+      inset 0 0 0 1.5px rgb(28 42 48 / 0.1),
+      0 6px 0 var(--cor-papel-borda),
+      0 24px 40px -18px rgb(90 53 16 / 0.45);
+  }
+  .corpo {
+    padding: 22px 22px 22px;
+  }
+}

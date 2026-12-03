@@ -1,0 +1,114 @@
+.folha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-5);
+  padding: 20px 16px;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .folha {
+    padding: 28px 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .folha {
+    padding: 36px 36px;
+    gap: var(--esp-6);
+  }
+}
+
+.aviso {
+  padding: 16px 20px;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--esp-1);
+  scroll-margin-top: 120px;
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  .item {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: var(--esp-4);
+  }
+}
+
+.numero {
+  font-family: var(--fonte-display);
+  font-optical-sizing: auto;
+  font-weight: 800;
+  font-size: 36px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--cor-tinta-2);
+  display: inline-block;
+}
+
+@media (min-width: 640px) {
+  .numero {
+    font-size: 48px;
+    line-height: 0.95;
+  }
+}
+
+.numeroAlvo {
+  color: var(--tijolo);
+}
+
+.corpo {
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0 0 var(--esp-2);
+  font-weight: 700;
+  font-size: 20px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.paragrafo {
+  margin: 0 0 var(--esp-3);
+  font-size: 19px;
+  line-height: 1.6;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.paragrafo:last-child {
+  margin-bottom: 0;
+}
+
+.alvo {
+  padding: 20px 16px;
+  margin: 0 -8px;
+  outline: none;
+}
+
+@media (min-width: 640px) {
+  .alvo {
+    padding: 24px 24px;
+    margin: 0 -12px;
+  }
+}
+
+.alvo:focus-visible {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 4px;
+}
+
+.selo {
+  position: absolute;
+  top: -22px;
+  right: 14px;
+  z-index: 2;
+}

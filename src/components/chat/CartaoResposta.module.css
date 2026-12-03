@@ -1,0 +1,209 @@
+.cartao {
+  --tom: var(--menta);
+  --tom-hi: var(--menta-hi);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 22px 18px 18px;
+  scroll-margin-top: 96px;
+}
+
+/* Faixa fina de massinha no topo: a cor conta o estado. */
+.cartao::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 8px;
+  background: radial-gradient(120% 200% at 30% 0%, var(--tom-hi), var(--tom) 55%);
+}
+
+.ok {
+  --tom: var(--menta);
+  --tom-hi: var(--menta-hi);
+}
+
+.pessoa {
+  --tom: var(--lilas);
+  --tom-hi: var(--lilas-hi);
+}
+
+.recusa {
+  --tom: var(--framboesa-hi);
+  --tom-hi: var(--framboesa-claro-hi);
+}
+
+.destaque {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 3px var(--coral-tinta);
+  pointer-events: none;
+}
+
+.cabeca {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+/* Avatar redondo: mostra só a cabeça e os ombros da Lina na pose do estado. */
+.avatar {
+  --raio-peca: 50%;
+  display: inline-flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+}
+
+.avatar::after {
+  display: none;
+}
+
+.avatarLina {
+  margin-top: 2px;
+}
+
+.regras {
+  margin-left: auto;
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+  color: var(--cor-tinta-2);
+}
+
+.aviso {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  color: var(--cor-tinta-2);
+}
+
+.aviso svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--petroleo);
+}
+
+/* ---- Fonte compacta ---- */
+.fonte {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--cor-papel-linha);
+}
+
+.fonte + .fonte {
+  padding-top: 12px;
+}
+
+.meta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  color: var(--cor-tinta-2);
+}
+
+.meta svg {
+  flex: none;
+  color: var(--manteiga-tinta);
+}
+
+.meta b {
+  color: var(--cor-tinta);
+}
+
+.item {
+  font-family: var(--fonte-mono);
+  font-weight: 600;
+  color: var(--cor-tinta);
+}
+
+.trecho {
+  margin: 0;
+  max-width: 62ch;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.trechoCurto {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rodapeFonte {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+}
+
+.vigencia {
+  font-size: 0.8125rem;
+  color: var(--cor-tinta-2);
+}
+
+.abrir {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  margin-left: auto;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  color: var(--petroleo);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.abrir svg {
+  transition: transform 180ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.abrir:hover svg {
+  transform: translateX(3px);
+}
+
+.abrir:focus-visible {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.recusaFrase {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1.5px solid var(--cor-papel-linha);
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--cor-tinta-2);
+}
+
+@media (min-width: 640px) {
+  .cartao {
+    gap: 18px;
+    padding: 26px 28px 22px;
+  }
+  .avatar {
+    width: 56px;
+    height: 56px;
+  }
+}

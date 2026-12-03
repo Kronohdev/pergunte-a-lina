@@ -1,0 +1,192 @@
+.trilho {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  width: 100%;
+}
+
+.colunaRotulos {
+  flex: 0 0 180px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cabecaRotulos {
+  height: calc(var(--seixo) + 10px);
+}
+
+.rotuloRaia {
+  display: flex;
+  align-items: center;
+  height: var(--altura-raia);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+@media (max-width: 639px) {
+  .colunaRotulos {
+    flex-basis: 110px;
+  }
+  .rotuloRaia {
+    font-size: 14px;
+  }
+}
+
+.eixo {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding-top: calc(var(--seixo) + 10px);
+}
+
+.raias {
+  position: relative;
+}
+
+.raia {
+  position: relative;
+  height: var(--altura-raia);
+}
+
+.pilula {
+  position: absolute;
+  top: 50%;
+  height: var(--altura-pilula);
+  transform: translateY(-50%);
+  padding: 0 2px;
+  z-index: 2;
+  display: block;
+  text-decoration: none;
+  color: var(--cor-tinta);
+}
+
+.link:focus-visible {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 2px;
+  border-radius: 14px;
+}
+
+.visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.rotuloVersao {
+  font-family: var(--fonte-mono, ui-monospace, monospace);
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.vigente {
+  border-radius: 14px;
+}
+
+.antiga {
+  background: var(--cor-papel);
+  border: 2px dashed var(--cor-tinta-2);
+}
+
+.futura {
+  background: repeating-linear-gradient(135deg, rgb(15 95 107 / 0.16) 0 6px, transparent 6px 12px);
+  border: 2px solid var(--petroleo);
+}
+
+/* marcador da data */
+.marcador {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.linhaMarcador {
+  position: absolute;
+  top: calc(var(--seixo) / 2);
+  bottom: 0;
+  left: -1.5px;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--coral-tinta);
+}
+
+.seixo {
+  position: absolute;
+  top: 0;
+  left: calc(var(--seixo) / -2);
+  width: var(--seixo);
+  height: var(--seixo);
+  border-radius: var(--raio-seixo);
+}
+
+.etiqueta {
+  position: absolute;
+  top: calc(var(--seixo) / 2 - 11px);
+  left: calc(var(--seixo) / 2 + 6px);
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--cor-papel);
+  font-family: var(--fonte-mono, ui-monospace, monospace);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 18px;
+  white-space: nowrap;
+  color: var(--cor-tinta);
+}
+
+.etiquetaEsquerda {
+  left: auto;
+  right: calc(var(--seixo) / 2 + 6px);
+}
+
+/* controle arrastável */
+.controle {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+.controle:focus-visible ~ .marcador .seixo {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 3px;
+}
+
+/* marcas do eixo */
+.marcas {
+  position: relative;
+  height: 24px;
+  margin-top: 6px;
+}
+
+.marca {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  font-family: var(--fonte-mono, ui-monospace, monospace);
+  font-size: 13px;
+  color: var(--cor-tinta-2);
+  white-space: nowrap;
+}
+
+.marcaInicio {
+  transform: none;
+}
+
+.marcaFim {
+  transform: translateX(-100%);
+}

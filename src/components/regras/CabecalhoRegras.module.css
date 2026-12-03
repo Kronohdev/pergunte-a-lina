@@ -1,0 +1,85 @@
+.cabecalho {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--esp-3);
+  padding-top: var(--esp-5);
+  padding-bottom: var(--esp-4);
+}
+
+.textos {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  min-width: 0;
+}
+
+.titulo {
+  margin: 0;
+  max-width: 14ch;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.lide {
+  margin: 0;
+  max-width: 34ch;
+  color: var(--cor-tinta-2);
+}
+
+.linaBase {
+  grid-column: 2;
+  grid-row: 1;
+  display: inline-flex;
+  align-self: end;
+  justify-self: end;
+}
+
+.linaGrande {
+  display: none;
+}
+
+/* Base: a Lina fica ao lado do título, sem empurrar o texto para fora da tela. */
+@media (max-width: 639px) {
+  .textos {
+    grid-column: 1;
+    padding-right: 0;
+  }
+
+  .titulo {
+    font-size: 2.25rem;
+    max-width: 10ch;
+  }
+
+  .linaBase {
+    margin-right: -8px;
+  }
+}
+
+@media (min-width: 640px) {
+  .cabecalho {
+    padding-top: var(--esp-7);
+    padding-bottom: var(--esp-6);
+  }
+
+  .textos {
+    grid-column: 1;
+  }
+
+  .titulo {
+    max-width: 16ch;
+  }
+
+  .linaBase {
+    display: none;
+  }
+
+  .linaGrande {
+    grid-column: 2;
+    grid-row: 1;
+    display: inline-flex;
+    align-self: end;
+  }
+}

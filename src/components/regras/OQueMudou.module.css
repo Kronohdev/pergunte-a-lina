@@ -1,0 +1,48 @@
+.secao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-4);
+}
+
+.titulo {
+  margin: 0;
+}
+
+.sobrelinha {
+  margin: 0;
+  color: var(--menta-tinta);
+  overflow-wrap: anywhere;
+}
+
+.versoes {
+  margin: 0;
+}
+
+.versoes em {
+  color: var(--petroleo);
+}
+
+.resumo {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.45;
+}
+
+.botoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--esp-2);
+  margin-top: auto;
+}
+
+.etiqueta {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 8px;
+  border: 2px solid var(--petroleo);
+  background: repeating-linear-gradient(135deg, rgb(15 95 107 / 0.16) 0 6px, transparent 6px 12px), var(--cor-papel);
+  font-weight: 600;
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: var(--cor-tinta);
+}

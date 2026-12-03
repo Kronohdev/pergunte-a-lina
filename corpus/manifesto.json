@@ -1,0 +1,17 @@
+{
+  "versao_base": "2026.11.29-1",
+  "atualizado_em": "2026-11-29",
+  "documentos": [
+    {"id": "regulamento-v1", "arquivo": "regulamento-v1.md", "familia": "regulamento", "tipo": "regulamento", "titulo": "Regulamento da Estrutura Horizonte — FICTÍCIO", "versao": "1.0", "vigencia_inicio": "2026-01-01", "vigencia_fim": "2026-09-30", "substitui": null, "resumo_mudancas": null},
+    {"id": "regulamento-v2", "arquivo": "regulamento-v2.md", "familia": "regulamento", "tipo": "regulamento", "titulo": "Regulamento da Estrutura Horizonte — FICTÍCIO", "versao": "2.0", "vigencia_inicio": "2026-10-01", "vigencia_fim": "2026-12-31", "substitui": "regulamento-v1", "resumo_mudancas": "Item 7.2: o prazo para pedir resgate caiu de 60 para 30 dias corridos. Novo item 9.1 sobre prioridade documental."},
+    {"id": "regulamento-v3", "arquivo": "regulamento-v3.md", "familia": "regulamento", "tipo": "regulamento", "titulo": "Regulamento da Estrutura Horizonte — FICTÍCIO", "versao": "3.0", "vigencia_inicio": "2027-01-01", "vigencia_fim": null, "substitui": "regulamento-v2", "resumo_mudancas": "Novo item 7.3: liquidação em até 5 dias úteis após a aprovação. Item 7.2 passa a remeter ao 7.3."},
+    {"id": "taxas-v1", "arquivo": "taxas-v1.md", "familia": "taxas", "tipo": "taxas", "titulo": "Tabela de taxas da Estrutura Horizonte — FICTÍCIO", "versao": "1.0", "vigencia_inicio": "2026-01-01", "vigencia_fim": null, "substitui": null, "resumo_mudancas": null},
+    {"id": "kyc-v1", "arquivo": "kyc-v1.md", "familia": "kyc", "tipo": "kyc", "titulo": "Política de documentos de teste — FICTÍCIO", "versao": "1.0", "vigencia_inicio": "2026-01-01", "vigencia_fim": null, "substitui": null, "resumo_mudancas": null},
+    {"id": "faq-v1", "arquivo": "faq-v1.md", "familia": "faq", "tipo": "faq", "titulo": "Perguntas frequentes da Estrutura Horizonte — FICTÍCIO", "versao": "1.0", "vigencia_inicio": "2026-10-01", "vigencia_fim": null, "substitui": null, "resumo_mudancas": null},
+    {"id": "resgate-v1", "arquivo": "resgate-v1.md", "familia": "resgate", "tipo": "resgate", "titulo": "Manual de resgate da Estrutura Horizonte — FICTÍCIO", "versao": "1.0", "vigencia_inicio": "2026-10-01", "vigencia_fim": null, "substitui": null, "resumo_mudancas": null},
+    {"id": "aportes-v1", "arquivo": "aportes-v1.md", "familia": "aportes", "tipo": "aportes", "titulo": "Política de aportes e câmbio da Estrutura Horizonte — FICTÍCIO", "versao": "1.0", "vigencia_inicio": "2026-01-01", "vigencia_fim": "2026-10-31", "substitui": null, "resumo_mudancas": null},
+    {"id": "aportes-v2", "arquivo": "aportes-v2.md", "familia": "aportes", "tipo": "aportes", "titulo": "Política de aportes e câmbio da Estrutura Horizonte — FICTÍCIO", "versao": "2.0", "vigencia_inicio": "2026-11-01", "vigencia_fim": null, "substitui": "aportes-v1", "resumo_mudancas": "Item 6.1: o aporte mínimo caiu de US$ 100 para US$ 50."},
+    {"id": "elegibilidade-v1", "arquivo": "elegibilidade-v1.md", "familia": "elegibilidade", "tipo": "elegibilidade", "titulo": "Política de elegibilidade de cotistas da Estrutura Horizonte — FICTÍCIO", "versao": "1.0", "vigencia_inicio": "2026-11-01", "vigencia_fim": null, "substitui": null, "resumo_mudancas": null},
+    {"id": "sucessao-v1", "arquivo": "sucessao-v1.md", "familia": "sucessao", "tipo": "sucessao", "titulo": "Política de sucessão e beneficiários da Estrutura Horizonte — FICTÍCIO", "versao": "1.0", "vigencia_inicio": "2026-10-01", "vigencia_fim": null, "substitui": null, "resumo_mudancas": null}
+  ]
+}

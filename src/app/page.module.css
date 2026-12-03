@@ -1,0 +1,39 @@
+/* Só o que é da página inicial; o resto fica ao lado de cada componente. */
+.principal {
+  outline: none;
+}
+
+/* Capa: manteiga saturado (gradiente exato do brief 4.1-2), altura mínima 680 px em lg. */
+.capa {
+  position: relative;
+  overflow: clip;
+  background:
+    radial-gradient(55% 65% at 76% 50%, #fff3c4 0%, rgb(255 243 196 / 0) 70%),
+    radial-gradient(80% 80% at 0% 100%, #f7b634 0%, rgb(247 182 52 / 0) 60%),
+    linear-gradient(180deg, #ffd866, #ffcb45);
+}
+
+@media (min-width: 1024px) {
+  .capa {
+    min-height: 680px;
+  }
+}
+
+.secao {
+  padding-top: var(--esp-8);
+}
+
+.secaoFinal {
+  padding-top: var(--esp-8);
+  padding-bottom: var(--esp-6);
+}
+
+@media (min-width: 640px) {
+  .secao {
+    padding-top: var(--esp-9);
+  }
+
+  .secaoFinal {
+    padding-top: calc(var(--esp-9) + 8px);
+  }
+}

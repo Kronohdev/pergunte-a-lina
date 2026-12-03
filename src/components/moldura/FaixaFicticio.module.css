@@ -1,0 +1,27 @@
+.faixa {
+  background: var(--cor-tinta);
+  color: var(--cor-creme);
+  text-align: center;
+  font-family: var(--fonte-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.35;
+  padding: 7px 12px;
+}
+
+.faixa b {
+  color: var(--manteiga);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+.meio {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .meio {
+    display: inline;
+  }
+}
