@@ -109,6 +109,7 @@ function nucleo(p: Partial<ResultadoNucleo> = {}): ResultadoNucleo {
     motivo_encaminhamento: null,
     aviso: null,
     etapas: [],
+    equipe: [],
     verificacao,
     sinais: {
       pergunta: { suspeita: false, sinais: [] },

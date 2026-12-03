@@ -1,10 +1,12 @@
-import { NextResponse } from "next/server";
+import { NextResponse, after } from "next/server";
 import {
   LIMITES,
   MENSAGENS,
+  TIPO_FLUXO_PERGUNTA,
   MENSAGENS_ERRO,
   type CodigoErro,
   type ErroApi,
+  type EventoPergunta,
   type RespostaLina,
 } from "../../../lib/contratos";
 import { lerConfigDeepseek } from "../../../lib/env";
@@ -64,49 +66,97 @@ export async function POST(req: Request) {
       );
     }
 
-    const resultado = await executarNucleo(
-      { pergunta: v.pergunta, dataReferencia: v.data_referencia },
-      criarDependenciasPadrao(supabase, configDeepseek),
-    );
+    const supabaseCliente = supabase;
+    const dadosLog = { pergunta: v.pergunta, data_referencia: v.data_referencia, sessao: v.sessao, ip_hash: ipHash };
 
-    const perguntaId = await registrarPergunta(supabase, {
-      pergunta: v.pergunta,
-      data_referencia: v.data_referencia,
-      sessao: v.sessao,
-      ip_hash: ipHash,
-      resultado,
-    });
+    // Roda o núcleo e monta a RespostaLina. `aoEvento` recebe o progresso dos passos (fluxo NDJSON).
+    const responder = async (aoEvento?: (e: EventoPergunta) => void): Promise<RespostaLina> => {
+      const resultado = await executarNucleo(
+        { pergunta: v.pergunta, dataReferencia: v.data_referencia, aoEvento },
+        criarDependenciasPadrao(supabaseCliente, configDeepseek),
+      );
 
-    let encaminhamento: RespostaLina["encaminhamento"] = null;
-    if (resultado.acao === "abster_e_encaminhar") {
-      const motivo = resultado.motivo_encaminhamento ?? "sem_evidencia";
-      const fila = await criarEntradaFila(supabase, {
+      let perguntaId: string | null;
+      let encaminhamento: RespostaLina["encaminhamento"] = null;
+      if (resultado.acao === "abster_e_encaminhar") {
+        // A fila precisa do protocolo na resposta: gravação síncrona.
+        perguntaId = await registrarPergunta(supabaseCliente, { ...dadosLog, resultado });
+        const motivo = resultado.motivo_encaminhamento ?? "sem_evidencia";
+        const fila = await criarEntradaFila(supabaseCliente, {
+          pergunta_id: perguntaId,
+          pergunta: v.pergunta,
+          data_referencia: v.data_referencia,
+          motivo,
+        });
+        encaminhamento = { fila_id: fila?.id ?? null, protocolo: fila?.protocolo ?? null, motivo };
+      } else {
+        // Sem fila: o log é gravado depois da resposta, com id gerado aqui.
+        perguntaId = crypto.randomUUID();
+        const gravar = () =>
+          registrarPergunta(supabaseCliente, { ...dadosLog, id: perguntaId ?? undefined, resultado }).catch(() => null);
+        try {
+          after(gravar);
+        } catch {
+          void gravar();
+        }
+      }
+
+      return {
         pergunta_id: perguntaId,
-        pergunta: v.pergunta,
-        data_referencia: v.data_referencia,
-        motivo,
-      });
-      encaminhamento = { fila_id: fila?.id ?? null, protocolo: fila?.protocolo ?? null, motivo };
+        acao: resultado.acao,
+        texto: resultado.texto,
+        citacoes: resultado.citacoes,
+        data_referencia: resultado.data_referencia,
+        pose: resultado.pose,
+        encaminhamento,
+        aviso: resultado.aviso,
+        etapas: resultado.etapas,
+        equipe: resultado.equipe,
+        verificacao: {
+          status: resultado.verificacao.status,
+          conferidas: resultado.verificacao.validas,
+          bloqueadas: resultado.verificacao.invalidas,
+        },
+        manipulacao_detectada: resultado.manipulacao_detectada,
+      };
+    };
+
+    if (!(req.headers.get("accept") ?? "").includes(TIPO_FLUXO_PERGUNTA)) {
+      const resposta = await responder();
+      return NextResponse.json(resposta, { headers: { "Cache-Control": "no-store" } });
     }
 
-    const resposta: RespostaLina = {
-      pergunta_id: perguntaId,
-      acao: resultado.acao,
-      texto: resultado.texto,
-      citacoes: resultado.citacoes,
-      data_referencia: resultado.data_referencia,
-      pose: resultado.pose,
-      encaminhamento,
-      aviso: resultado.aviso,
-      etapas: resultado.etapas,
-      verificacao: {
-        status: resultado.verificacao.status,
-        conferidas: resultado.verificacao.validas,
-        bloqueadas: resultado.verificacao.invalidas,
+    // Fluxo NDJSON: uma linha JSON por evento; o texto só vem na linha final "resposta".
+    const codificador = new TextEncoder();
+    const fluxo = new ReadableStream<Uint8Array>({
+      async start(controle) {
+        const escrever = (e: EventoPergunta) => {
+          try {
+            controle.enqueue(codificador.encode(JSON.stringify(e) + "\n"));
+          } catch {
+            // cliente desconectou
+          }
+        };
+        try {
+          escrever({ tipo: "resposta", resposta: await responder(escrever) });
+        } catch (e) {
+          console.error("erro em /api/perguntar (fluxo): " + (e instanceof Error ? e.message : "desconhecido"));
+          escrever({ tipo: "erro", erro: MENSAGENS_ERRO.INTERNO, codigo: "erro_interno" });
+        }
+        try {
+          controle.close();
+        } catch {
+          // já fechado
+        }
       },
-      manipulacao_detectada: resultado.manipulacao_detectada,
-    };
-    return NextResponse.json(resposta, { headers: { "Cache-Control": "no-store" } });
+    });
+    return new Response(fluxo, {
+      headers: {
+        "Content-Type": `${TIPO_FLUXO_PERGUNTA}; charset=utf-8`,
+        "Cache-Control": "no-store",
+        "X-Accel-Buffering": "no",
+      },
+    });
   } catch (e) {
     console.error("erro em /api/perguntar: " + (e instanceof Error ? e.message : "desconhecido"));
     return erro(500, MENSAGENS_ERRO.INTERNO, "erro_interno");

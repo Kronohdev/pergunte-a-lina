@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   FAMILIAS_POSE_COFRINHO,
+  PASSOS_EQUIPE,
   TEXTOS_LINA,
   formatarDataBR,
   type Acao,
@@ -9,6 +10,9 @@ import {
   type DataISO,
   type DocumentoManifesto,
   type EtapaResposta,
+  type EventoPergunta,
+  type IdPassoEquipe,
+  type PassoEquipe,
   type FonteBusca,
   type ItemRecuperado,
   type MensagemChat,
@@ -28,6 +32,8 @@ export interface EntradaNucleo {
   pergunta: string;
   dataReferencia: string;
   sobreposicao?: ReadonlyMap<string, string>;
+  /** Progresso em tempo real dos 5 passos da equipe (usado pelo fluxo NDJSON da rota). */
+  aoEvento?: (e: EventoPergunta) => void;
 }
 
 export interface DependenciasNucleo {
@@ -87,14 +93,58 @@ export async function executarNucleo(
   const t0 = relogio();
   const { pergunta } = entrada;
   const dataReferencia: DataISO = entrada.dataReferencia;
-  const sinaisPergunta = detectarInjecao(pergunta);
   let erro: string | null = null;
+
+  // Passos da equipe: cada um mede o próprio tempo e avisa quem estiver ouvindo.
+  const equipe = new Map<IdPassoEquipe, PassoEquipe>();
+  const inicios = new Map<IdPassoEquipe, number>();
+  const emitir = (e: EventoPergunta) => {
+    try {
+      entrada.aoEvento?.(e);
+    } catch {
+      // ouvinte com problema (ex.: conexão fechada) não pode derrubar a pergunta
+    }
+  };
+  const comecar = (passo: IdPassoEquipe) => {
+    inicios.set(passo, relogio());
+    emitir({ tipo: "passo", passo, estado: "comecou" });
+  };
+  const terminar = (passo: IdPassoEquipe, ok: boolean, detalhe: string | null) => {
+    const resultado: PassoEquipe = {
+      id: passo,
+      ok,
+      duracao_ms: Math.max(0, Math.round(relogio() - (inicios.get(passo) ?? relogio()))),
+      detalhe,
+    };
+    equipe.set(passo, resultado);
+    emitir({ tipo: "passo", passo, estado: "terminou", resultado });
+  };
+
+  // guarda e calendario começam juntos
+  comecar("guarda");
+  comecar("calendario");
+  const sinaisPergunta = detectarInjecao(pergunta);
+  terminar("guarda", true, sinaisPergunta.suspeita ? "tentativa de mudar as regras" : "nada suspeito");
 
   let r: ResultadoRecuperacao | null = null;
   try {
-    r = await recuperarItens({ pergunta, dataReferencia, sobreposicao: entrada.sobreposicao }, deps.fonte);
+    r = await recuperarItens({ pergunta, dataReferencia, sobreposicao: entrada.sobreposicao }, deps.fonte, (p) => {
+      terminar("calendario", true, `${p.total_documentos} documentos, ${p.vigentes} vigentes em ${formatarDataBR(dataReferencia)}`);
+      comecar("busca");
+    });
   } catch (e) {
     erro = "busca: " + mensagemDe(e);
+  }
+  // Falha antes do fim da filtragem: o calendário não terminou.
+  if (!equipe.has("calendario")) terminar("calendario", false, "não consegui consultar os documentos");
+  if (!inicios.has("busca")) comecar("busca");
+  {
+    const n = r?.itens.filter((i) => i.origem_busca === "busca").length ?? 0;
+    terminar(
+      "busca",
+      r !== null,
+      r === null ? "falhou" : r.sem_resultado ? "nenhum trecho específico" : n === 1 ? "1 trecho" : `${n} trechos`,
+    );
   }
   const fimBusca = relogio();
   const duracaoBusca = fimBusca - t0;
@@ -107,6 +157,7 @@ export async function executarNucleo(
 
   let saida: SaidaModelo | null = null;
   let modelo: string | null = null;
+  comecar("redatora");
   if (r !== null && r.itens.length > 0) {
     try {
       const mensagens = montarMensagens({ pergunta, dataReferencia, itens: r.itens, documentos: r.documentos });
@@ -117,14 +168,19 @@ export async function executarNucleo(
       erro = ("geracao: " + mensagemDe(e)).slice(0, 200);
       saida = null;
     }
+    terminar("redatora", saida !== null, saida !== null ? "resposta escrita" : "falhou");
+  } else {
+    terminar("redatora", r !== null, r === null ? "não chamada (sem busca)" : "não chamada (sem trechos)");
   }
 
+  comecar("conferente");
   const verificacao = verificarCitacoes(saida?.citacoes ?? [], {
     itens: r?.itens ?? [],
     documentos: r?.documentos ?? [],
     dataReferencia,
   });
-  const duracaoConferencia = relogio() - fimBusca;
+  const fimConferencia = relogio();
+  const duracaoConferencia = fimConferencia - fimBusca;
 
   let decisao: Decisao;
   if (r !== null && r.itens.length === 0) {
@@ -164,6 +220,8 @@ export async function executarNucleo(
     detalheConf = "Sem citação para conferir";
   }
 
+  terminar("conferente", verificacao.status !== "bloqueada" && saida !== null, detalheConf);
+
   const etapas: EtapaResposta[] = [
     {
       id: "buscando",
@@ -199,6 +257,7 @@ export async function executarNucleo(
     motivo_encaminhamento: decisao.motivo_encaminhamento,
     aviso,
     etapas,
+    equipe: PASSOS_EQUIPE.map((id) => equipe.get(id) as PassoEquipe),
     verificacao,
     sinais,
     manipulacao_detectada: sinaisPergunta.suspeita || sinaisDocumentos.length > 0 || sinais.modelo_sinalizou,

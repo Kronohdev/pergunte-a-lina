@@ -193,3 +193,40 @@ describe("criarFonteSupabase", () => {
     expect(from).not.toHaveBeenCalled();
   });
 });
+
+describe("cache e progresso da recuperação", () => {
+  it("criarFonteSupabase lê documentos e itens fixos uma só vez dentro do TTL", async () => {
+    const select = vi.fn(async () => ({ data: [], error: null }));
+    const from = vi.fn(() => ({ select: () => Object.assign(select(), { in: select }) }));
+    const fonte = criarFonteSupabase({ from } as unknown as SupabaseClient);
+    await fonte.listarDocumentos();
+    await fonte.listarDocumentos();
+    await fonte.listarItens(["a", "b"]);
+    await fonte.listarItens(["b", "a"]);
+    expect(from).toHaveBeenCalledTimes(2);
+  });
+
+  it("falha na leitura não fica em cache", async () => {
+    let n = 0;
+    const from = vi.fn(() => ({
+      select: async () => (++n === 1 ? { data: null, error: { message: "x" } } : { data: [], error: null }),
+    }));
+    const fonte = criarFonteSupabase({ from } as unknown as SupabaseClient);
+    await expect(fonte.listarDocumentos()).rejects.toThrow(ErroBusca);
+    await expect(fonte.listarDocumentos()).resolves.toEqual([]);
+  });
+
+  it("aoFiltrarVigencia recebe total e vigentes antes da busca", async () => {
+    const { fonte, buscarTexto } = criarFonte();
+    const ordem: string[] = [];
+    buscarTexto.mockImplementationOnce(async () => {
+      ordem.push("busca");
+      return [];
+    });
+    await recuperarItens({ pergunta: "prazo de resgate", dataReferencia: "2026-10-28" }, fonte, (p) => {
+      ordem.push(`vigencia:${p.total_documentos}:${p.vigentes}`);
+    });
+    expect(ordem[0]).toMatch(/^vigencia:\d+:\d+$/);
+    expect(ordem[1]).toBe("busca");
+  });
+});

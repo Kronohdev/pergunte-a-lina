@@ -9,6 +9,8 @@ import {
   LIMITES,
   MENSAGENS_ERRO,
   POSES_LINA,
+  TIPO_FLUXO_PERGUNTA,
+  EQUIPE_LINA,
   TEXTOS_ERRO_UI,
   dataReferenciaValida,
   type CodigoErro,
@@ -28,7 +30,8 @@ import { ChipData } from "./ChipData";
 import { Compositor } from "./Compositor";
 import { EstadoVazio } from "./EstadoVazio";
 import { CartaoResposta } from "./CartaoResposta";
-import { IndicadorPensando, type EtapaPendente } from "./IndicadorPensando";
+import { IndicadorPensando, frasePasso, passosIniciais, type PassosVivos } from "./IndicadorPensando";
+import { lerFluxo } from "./fluxoPergunta";
 import { SeletorData } from "./SeletorData";
 import {
   adicionarTroca,
@@ -44,9 +47,8 @@ interface Pendente {
   id: string;
   pergunta: string;
   data: DataISO;
-  etapa: EtapaPendente;
+  passos: PassosVivos;
   demorando: boolean;
-  detalhes: (string | null)[];
 }
 
 interface EstadoResposta {
@@ -281,11 +283,10 @@ export function Conversa({ vigencias, dataUrl, hoje }: { vigencias: MapaVigencia
       }
       const dataDaPergunta = dataEnvio ?? dataRef.current;
       const id = novoIdLocal();
-      const inicio = performance.now();
 
       pendenteRef.current = true;
       setErroLocal(null);
-      setPendente({ id, pergunta: t, data: dataDaPergunta, etapa: "buscando", demorando: false, detalhes: [null, null] });
+      setPendente({ id, pergunta: t, data: dataDaPergunta, passos: passosIniciais(), demorando: false });
       setValor("");
       valorRef.current = "";
       setTema(null);
@@ -294,15 +295,11 @@ export function Conversa({ vigencias, dataUrl, hoje }: { vigencias: MapaVigencia
       limpar(poseTimerRef.current);
       setPose("pensando");
       ultimaPoseRef.current = Date.now();
-      setAnuncio("Procurando nos documentos…");
+      setAnuncio("A Lina passou sua pergunta para a equipe.");
       requestAnimationFrame(rolarAoFim);
 
       const controller = new AbortController();
       abortRef.current = controller;
-      agendar(() => {
-        setPendente((p) => (p && p.etapa === "buscando" ? { ...p, etapa: "conferindo" } : p));
-        setAnuncio("Conferindo o trecho na fonte…");
-      }, 1200);
       const tDemora = agendar(() => setPendente((p) => (p ? { ...p, demorando: true } : p)), 8000);
       const tAborta = agendar(() => controller.abort(), 30000);
 
@@ -311,11 +308,35 @@ export function Conversa({ vigencias, dataUrl, hoje }: { vigencias: MapaVigencia
       try {
         const res = await fetch("/api/perguntar", {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: { "Content-Type": "application/json", Accept: TIPO_FLUXO_PERGUNTA },
           body: JSON.stringify({ pergunta: t, data_referencia: dataDaPergunta, sessao: sessaoRef.current ?? undefined }),
           signal: controller.signal,
         });
-        if (res.ok) {
+        const tipo = res.headers.get("content-type") ?? "";
+        if (res.ok && tipo.includes(TIPO_FLUXO_PERGUNTA) && res.body) {
+          // Fluxo em tempo real: cada passo da equipe muda de estado quando o servidor avisa.
+          await lerFluxo(res.body, (ev) => {
+            if (!montadoRef.current) return;
+            if (ev.tipo === "passo" && ev.estado === "comecou") {
+              setPendente((p) => (p ? { ...p, passos: { ...p.passos, [ev.passo]: { estado: "trabalhando" } } } : p));
+              setAnuncio(frasePasso(ev.passo));
+            } else if (ev.tipo === "passo") {
+              const r = ev.resultado;
+              setPendente((p) =>
+                p
+                  ? { ...p, passos: { ...p.passos, [ev.passo]: { estado: r.ok ? "feito" : "falhou", duracao_ms: r.duracao_ms, detalhe: r.detalhe } } }
+                  : p,
+              );
+            } else if (ev.tipo === "resposta") {
+              if (respostaPlausivel(ev.resposta)) resposta = ev.resposta;
+              else falha = "erro_interno";
+            } else {
+              falha = (CODIGOS_ERRO as readonly unknown[]).includes(ev.codigo) ? (ev.codigo as CodigoErro) : "erro_interno";
+            }
+          });
+          if (!resposta && !falha) falha = "servico_indisponivel";
+        } else if (res.ok) {
+          // Servidor sem fluxo: resposta única; os passos vêm prontos em resposta.equipe.
           const json: unknown = await res.json();
           if (respostaPlausivel(json)) resposta = json;
           else falha = "erro_interno";
@@ -337,26 +358,22 @@ export function Conversa({ vigencias, dataUrl, hoje }: { vigencias: MapaVigencia
       }
       if (!montadoRef.current) return;
 
-      // Regra de tempo 5.4: a sequência mínima das etapas vale mesmo com resposta rápida.
-      const decorrido = performance.now() - inicio;
-      if (decorrido < 1700) await esperar(1700 - decorrido);
+      // Fecha o que ficou aberto: com resposta, os passos vêm de resposta.equipe (vale também sem fluxo).
+      setPendente((p) => {
+        if (!p) return p;
+        const passos = { ...p.passos };
+        for (const m of EQUIPE_LINA) {
+          const real = resposta?.equipe?.find((x) => x.id === m.id);
+          if (real) passos[m.id] = { estado: real.ok ? "feito" : "falhou", duracao_ms: real.duracao_ms, detalhe: real.detalhe };
+          else if (passos[m.id].estado === "trabalhando") passos[m.id] = { estado: "falhou" };
+        }
+        return { ...p, passos, demorando: false };
+      });
+      await esperar(resposta ? 450 : 0);
       if (!montadoRef.current) return;
 
-      setPendente((p) =>
-        p
-          ? {
-              ...p,
-              etapa: "concluido",
-              demorando: false,
-              detalhes: resposta ? [resposta.etapas?.[0]?.detalhe ?? null, resposta.etapas?.[1]?.detalhe ?? null] : p.detalhes,
-            }
-          : p,
-      );
-      await esperar(300);
-      if (!montadoRef.current) return;
-
-      const idTroca =
-        resposta?.pergunta_id && !trocasRef.current.some((x) => x.id === resposta.pergunta_id) ? resposta.pergunta_id : id;
+      const idResposta = resposta?.pergunta_id;
+      const idTroca = idResposta && !trocasRef.current.some((x) => x.id === idResposta) ? idResposta : id;
       const codigoFinal: CodigoFalha = falha ?? "erro_interno";
       const troca: TrocaConversa = {
         id: idTroca,
@@ -537,7 +554,7 @@ export function Conversa({ vigencias, dataUrl, hoje }: { vigencias: MapaVigencia
                 pendente ? (
                   <li key={pendente.id} className={estilos.item}>
                     <BolhaPergunta texto={pendente.pergunta} animar />
-                    <IndicadorPensando etapa={pendente.etapa} demorando={pendente.demorando} detalhes={pendente.detalhes} />
+                    <IndicadorPensando passos={pendente.passos} demorando={pendente.demorando} />
                   </li>
                 ) : null]}
               </ol>

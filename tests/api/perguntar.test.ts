@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { MENSAGENS_ERRO, type ResultadoNucleo } from "@/lib/contratos";
+import { EQUIPE_LINA, MENSAGENS_ERRO, TIPO_FLUXO_PERGUNTA, type EventoPergunta, type ResultadoNucleo } from "@/lib/contratos";
 
 const m = vi.hoisted(() => ({
   supabaseConfigurado: vi.fn(),
@@ -14,6 +14,11 @@ const m = vi.hoisted(() => ({
   hashIp: vi.fn(),
 }));
 
+// after() só existe dentro de uma requisição do Next: nos testes, executa na hora.
+vi.mock("next/server", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("next/server")>()),
+  after: (fn: () => unknown) => void fn(),
+}));
 vi.mock("@/lib/supabase/servidor", () => ({
   supabaseConfigurado: m.supabaseConfigurado,
   obterSupabase: m.obterSupabase,
@@ -60,6 +65,7 @@ function resultado(p: Partial<ResultadoNucleo> = {}): ResultadoNucleo {
       { id: "buscando", rotulo: "Buscando", detalhe: "3 trechos", ok: true, duracao_ms: 5 },
       { id: "conferindo_fonte", rotulo: "Conferindo", detalhe: "1 de 1", ok: true, duracao_ms: 1 },
     ],
+    equipe: EQUIPE_LINA.map((m, i) => ({ id: m.id, ok: true, duracao_ms: i, detalhe: "ok" })),
     verificacao,
     sinais: {
       pergunta: { suspeita: false, sinais: [] },
@@ -164,6 +170,7 @@ describe("POST /api/perguntar", () => {
         "citacoes",
         "data_referencia",
         "encaminhamento",
+        "equipe",
         "etapas",
         "manipulacao_detectada",
         "pergunta_id",
@@ -174,7 +181,11 @@ describe("POST /api/perguntar", () => {
     );
     expect(corpo.acao).toBe("responder");
     expect(corpo.encaminhamento).toBeNull();
-    expect(corpo.pergunta_id).toBe("11111111-1111-1111-1111-111111111111");
+    // Sem encaminhamento, o id é gerado na rota e o log é gravado depois, com esse id.
+    expect(corpo.pergunta_id).toMatch(/^[0-9a-f-]{36}$/);
+    expect(m.registrarPergunta).toHaveBeenCalledTimes(1);
+    expect(m.registrarPergunta.mock.calls[0][1]).toMatchObject({ id: corpo.pergunta_id });
+    expect(corpo.equipe.map((p: { id: string }) => p.id)).toEqual(EQUIPE_LINA.map((x) => x.id));
     expect(corpo.verificacao).toEqual({ status: "conferida", conferidas: 1, bloqueadas: 0 });
     for (const proibido of ["sinais", "erro", "modelo", "itens_recuperados"]) expect(corpo).not.toHaveProperty(proibido);
     expect(JSON.stringify(corpo)).not.toContain("modelo-secreto");
@@ -202,7 +213,7 @@ describe("POST /api/perguntar", () => {
     });
   });
 
-  it("registrarPergunta e criarEntradaFila devolvendo null: segue com 200 e campos nulos", async () => {
+  it("registrarPergunta e criarEntradaFila devolvendo null (encaminhamento): segue com 200 e campos nulos", async () => {
     m.registrarPergunta.mockResolvedValue(null);
     m.criarEntradaFila.mockResolvedValue(null);
     m.executarNucleo.mockResolvedValue(
@@ -223,5 +234,60 @@ describe("POST /api/perguntar", () => {
     expect(corpo.codigo).toBe("erro_interno");
     expect(corpo.erro).toBe(MENSAGENS_ERRO.INTERNO);
     expect(JSON.stringify(corpo)).not.toContain("segredo");
+  });
+
+  it("sem Accept NDJSON: resposta JSON única", async () => {
+    const res = await postar({ pergunta: "Qual o prazo de resgate?" });
+    expect(res.headers.get("content-type")).toContain("application/json");
+    expect(typeof (await res.json()).texto).toBe("string");
+  });
+
+  it("Accept NDJSON: linhas JSON válidas, passos em tempo real e linha final 'resposta' com equipe", async () => {
+    m.executarNucleo.mockImplementation(async (entrada: { aoEvento?: (e: EventoPergunta) => void }) => {
+      for (const membro of EQUIPE_LINA) {
+        entrada.aoEvento?.({ tipo: "passo", passo: membro.id, estado: "comecou" });
+        entrada.aoEvento?.({
+          tipo: "passo",
+          passo: membro.id,
+          estado: "terminou",
+          resultado: { id: membro.id, ok: true, duracao_ms: 1, detalhe: null },
+        });
+      }
+      return resultado();
+    });
+    const res = await postar({ pergunta: "Qual o prazo de resgate?" }, { Accept: TIPO_FLUXO_PERGUNTA });
+    expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("application/x-ndjson; charset=utf-8");
+    expect(res.headers.get("cache-control")).toContain("no-store");
+    expect(res.headers.get("x-accel-buffering")).toBe("no");
+    const linhas = (await res.text()).split("\n").filter(Boolean);
+    const eventos = linhas.map((l) => JSON.parse(l) as EventoPergunta);
+    expect(eventos).toHaveLength(11);
+    expect(eventos.slice(0, 10).every((e) => e.tipo === "passo")).toBe(true);
+    const ultimo = eventos[10];
+    expect(ultimo.tipo).toBe("resposta");
+    if (ultimo.tipo === "resposta") {
+      expect(ultimo.resposta.equipe).toHaveLength(5);
+      expect(ultimo.resposta.texto).toContain("30 dias");
+      expect(JSON.stringify(ultimo)).not.toContain("modelo-secreto");
+    }
+  });
+
+  it("Accept NDJSON: validação e rate limit continuam devolvendo JSON com status", async () => {
+    const h = { Accept: TIPO_FLUXO_PERGUNTA };
+    expect((await postar("não é json", h)).status).toBe(400);
+    m.verificarLimites.mockResolvedValue({ permitido: false, escopo: "ip", reinicia_em: new Date(Date.now() + 5000).toISOString() });
+    const res = await postar({ pergunta: "Qual o prazo de resgate?" }, h);
+    expect(res.status).toBe(429);
+    expect(res.headers.get("content-type")).toContain("application/json");
+  });
+
+  it("Accept NDJSON: falha do núcleo vira linha final de erro amigável", async () => {
+    m.executarNucleo.mockRejectedValue(new Error("explodiu com segredo"));
+    const res = await postar({ pergunta: "Qual o prazo de resgate?" }, { Accept: TIPO_FLUXO_PERGUNTA });
+    const texto = await res.text();
+    const ultimo = JSON.parse(texto.trim().split("\n").pop() as string) as EventoPergunta;
+    expect(ultimo).toEqual({ tipo: "erro", erro: MENSAGENS_ERRO.INTERNO, codigo: "erro_interno" });
+    expect(texto).not.toContain("segredo");
   });
 });

@@ -29,26 +29,43 @@ function tokens(t: string): string[] {
 // Fonte real (Supabase)
 // ---------------------------------------------------------------------------
 
+/** Cache em memória por instância do servidor (TTL curto): documentos e itens fixos não mudam a cada pergunta. */
+const TTL_CACHE_MS = 60_000;
+
+const caches = new WeakMap<object, Map<string, { expira: number; valor: Promise<unknown> }>>();
+
+function lembrar<T>(cliente: object, chave: string, carregar: () => Promise<T>): Promise<T> {
+  let mapa = caches.get(cliente);
+  if (!mapa) caches.set(cliente, (mapa = new Map()));
+  const atual = mapa.get(chave);
+  if (atual && atual.expira > Date.now()) return atual.valor as Promise<T>;
+  const valor = carregar();
+  mapa.set(chave, { expira: Date.now() + TTL_CACHE_MS, valor });
+  valor.catch(() => mapa.delete(chave)); // falha não fica em cache
+  return valor;
+}
+
 export function criarFonteSupabase(supabase: SupabaseClient): FonteBusca {
   return {
-    async listarDocumentos() {
-      const { data, error } = await supabase
-        .from("documentos")
-        .select("id, arquivo, familia, tipo, titulo, versao, vigencia_inicio, vigencia_fim, substitui, resumo_mudancas");
-      if (error) throw new ErroBusca("documentos: " + error.message);
-      return (data ?? []).map((linha): DocumentoManifesto => ({
-        id: linha.id,
-        arquivo: linha.arquivo ?? `${linha.id}.md`,
-        familia: linha.familia,
-        tipo: linha.tipo,
-        titulo: linha.titulo,
-        versao: linha.versao,
-        vigencia_inicio: linha.vigencia_inicio,
-        vigencia_fim: linha.vigencia_fim ?? null,
-        substitui: linha.substitui ?? null,
-        resumo_mudancas: linha.resumo_mudancas ?? null,
-      }));
-    },
+    listarDocumentos: () =>
+      lembrar(supabase, "documentos", async () => {
+        const { data, error } = await supabase
+          .from("documentos")
+          .select("id, arquivo, familia, tipo, titulo, versao, vigencia_inicio, vigencia_fim, substitui, resumo_mudancas");
+        if (error) throw new ErroBusca("documentos: " + error.message);
+        return (data ?? []).map((linha): DocumentoManifesto => ({
+          id: linha.id,
+          arquivo: linha.arquivo ?? `${linha.id}.md`,
+          familia: linha.familia,
+          tipo: linha.tipo,
+          titulo: linha.titulo,
+          versao: linha.versao,
+          vigencia_inicio: linha.vigencia_inicio,
+          vigencia_fim: linha.vigencia_fim ?? null,
+          substitui: linha.substitui ?? null,
+          resumo_mudancas: linha.resumo_mudancas ?? null,
+        }));
+      }),
 
     async buscarTexto(consulta, ids, limite) {
       const { data, error } = await supabase.rpc("buscar_itens", {
@@ -72,21 +89,23 @@ export function criarFonteSupabase(supabase: SupabaseClient): FonteBusca {
       }));
     },
 
-    async listarItens(ids) {
-      if (ids.length === 0) return [];
-      const { data, error } = await supabase
-        .from("itens")
-        .select("id, documento_id, numero, titulo, texto")
-        .in("documento_id", ids);
-      if (error) throw new ErroBusca("itens: " + error.message);
-      return (data ?? []).map((l): LinhaBusca => ({
-        item_id: Number(l.id),
-        documento_id: l.documento_id,
-        numero: l.numero,
-        titulo: l.titulo,
-        texto: l.texto,
-        relevancia: 0,
-      }));
+    listarItens: (ids) => {
+      if (ids.length === 0) return Promise.resolve([]);
+      return lembrar(supabase, "itens:" + [...ids].sort().join(","), async () => {
+        const { data, error } = await supabase
+          .from("itens")
+          .select("id, documento_id, numero, titulo, texto")
+          .in("documento_id", ids);
+        if (error) throw new ErroBusca("itens: " + error.message);
+        return (data ?? []).map((l): LinhaBusca => ({
+          item_id: Number(l.id),
+          documento_id: l.documento_id,
+          numero: l.numero,
+          titulo: l.titulo,
+          texto: l.texto,
+          relevancia: 0,
+        }));
+      });
     },
   };
 }
@@ -167,9 +186,16 @@ function comparar(a: string, b: string): number {
   return a < b ? -1 : a > b ? 1 : 0;
 }
 
+export interface ProgressoRecuperacao {
+  total_documentos: number;
+  vigentes: number;
+}
+
+/** `aoFiltrarVigencia` é chamado quando a filtragem por data termina (antes da busca textual). */
 export async function recuperarItens(
   entrada: EntradaRecuperacao,
   fonte: FonteBusca,
+  aoFiltrarVigencia?: (p: ProgressoRecuperacao) => void,
 ): Promise<ResultadoRecuperacao> {
   const { dataReferencia } = entrada;
   if (!REGEX_DATA_ISO.test(dataReferencia)) throw new ErroBusca("data inválida");
@@ -178,6 +204,7 @@ export async function recuperarItens(
   const vigentesDocs = documentos.filter((d) => estaVigente(d, dataReferencia));
   const idsVigentes = vigentesDocs.map((d) => d.id);
   const consulta = montarConsulta(entrada.pergunta);
+  aoFiltrarVigencia?.({ total_documentos: documentos.length, vigentes: idsVigentes.length });
 
   if (idsVigentes.length === 0) {
     return { itens: [], documentos, vigentes: [], modo: "rpc", sem_resultado: true, consulta };
@@ -188,7 +215,13 @@ export async function recuperarItens(
   let todos: LinhaBusca[] | null = null;
   let linhasDaBusca: LinhaBusca[];
 
-  const retorno = await fonte.buscarTexto(consulta, idsVigentes, LIMITES.ITENS_BUSCA);
+  // Itens fixos: documento vigente de cada família fixa. Lidos em paralelo com a busca (uma ida ao banco a menos).
+  const familiasFixas = new Set(ITENS_FIXOS_CONTEXTO.map((f) => f.familia));
+  const docsFixos = vigentesDocs.filter((d) => familiasFixas.has(d.familia));
+  const [retorno, itensFixosLidos] = await Promise.all([
+    fonte.buscarTexto(consulta, idsVigentes, LIMITES.ITENS_BUSCA),
+    fonte.listarItens(docsFixos.map((d) => d.id)),
+  ]);
   if (retorno === null) {
     modo = "local";
     const itensTodos = await fonte.listarItens(idsVigentes);
@@ -208,10 +241,8 @@ export async function recuperarItens(
   }
   linhasDaBusca = linhasDaBusca.filter((l) => permitidos.has(l.documento_id));
 
-  // Itens fixos: documento vigente de cada família fixa + item com o número indicado.
-  const familiasFixas = new Set(ITENS_FIXOS_CONTEXTO.map((f) => f.familia));
-  const docsFixos = vigentesDocs.filter((d) => familiasFixas.has(d.familia));
-  if (todos === null) todos = await fonte.listarItens(docsFixos.map((d) => d.id));
+  // Item com o número indicado em cada documento fixo.
+  if (todos === null) todos = itensFixosLidos;
 
   const jaPresentes = new Set(linhasDaBusca.map((l) => `${l.documento_id}#${l.numero}`));
   const linhasFixas: LinhaBusca[] = [];

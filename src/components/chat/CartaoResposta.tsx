@@ -17,6 +17,7 @@ import { Carimbo, type TipoCarimbo } from "@/components/ui/Carimbo";
 import { Icone } from "@/components/ui/Icone";
 import { MarcaTexto } from "@/components/ui/MarcaTexto";
 import { Lina } from "@/components/lina/Lina";
+import { ComoAEquipeTrabalhou } from "@/components/equipe/ComoAEquipeTrabalhou";
 import { rotaFonte } from "@/lib/ui/navegacao";
 import { BilheteEncaminhamento } from "./BilheteEncaminhamento";
 import { TextoResposta } from "./TextoResposta";
@@ -174,6 +175,8 @@ export function CartaoResposta({ troca, vigencias, nomes, ultima, animar, destac
       ) : null}
 
       {r.acao === "manter_fontes" ? <p className={estilos.recusaFrase}>{FRASE_RECUSA}</p> : null}
+
+      <ComoAEquipeTrabalhou equipe={r.equipe} />
     </motion.article>
   );
 }

@@ -1,73 +1,130 @@
 .cartao {
   display: flex;
-  align-items: center;
-  gap: 14px;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
   max-width: 520px;
-  padding: 12px 20px 12px 14px;
+  padding: 12px 10px 10px;
+}
+
+.topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px;
 }
 
 .lina {
   flex: none;
 }
 
-.texto {
+.fala {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 2px;
   min-width: 0;
 }
 
-.linha {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-height: 26px;
-}
-
-.etapa {
-  font-weight: 700;
-  font-size: 1.0625rem;
+.chamada {
+  font-size: 0.75rem;
   line-height: 1.3;
-}
-
-.bolinhas {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  flex: none;
-}
-
-.bolinha {
-  display: block;
-  width: 9px;
-  height: 9px;
-}
-
-.passos {
-  display: flex;
-  gap: 6px;
-}
-
-.passo {
-  width: 40px;
-  height: 6px;
-  border-radius: 99px;
-  background: var(--cor-papel-linha);
-  transition: background-color 300ms;
-}
-
-.passoFeito {
-  background: var(--manteiga-fim);
-}
-
-.detalhe,
-.demora {
-  margin: 0;
-  font-size: 0.875rem;
-  line-height: 1.35;
   color: var(--cor-tinta-2);
 }
 
-.detalhe {
+.frase {
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.3;
+  min-height: 2.6em;
+  display: flex;
+  align-items: center;
+}
+
+.equipe {
+  position: relative;
+}
+
+.pista {
+  position: relative;
+  height: 16px;
+  margin-bottom: 2px;
+}
+
+.pista::before {
+  content: "";
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 50%;
+  border-top: 2px dotted var(--cor-papel-borda);
+}
+
+.bastao {
+  position: absolute;
+  top: 1px;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  box-shadow: inset 0 -2px 0 var(--lo), 0 0 0 4px rgb(255 122 77 / 0.2);
+}
+
+.fila {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.membro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 4px 0 3px;
+  border-radius: 18px;
+  transition: background-color 250ms;
+}
+
+.naVez {
+  background: var(--lavagem-manteiga);
+}
+
+.nome {
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--cor-tinta-2);
+}
+
+.naVez .nome {
+  color: var(--cor-tinta);
+  font-weight: 800;
+}
+
+.tempo {
   font-family: var(--fonte-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  color: var(--cor-tinta-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.ia {
+  margin-top: 1px;
+  padding: 0 6px;
+  border-radius: 99px;
+  font-size: 0.625rem;
+  font-weight: 700;
+  line-height: 1.5;
+  background: var(--lavagem-pessego);
+  color: var(--coral-tinta);
+  box-shadow: inset 0 0 0 1px var(--coral-hi);
+}
+
+@media (min-width: 420px) {
+  .bicho {
+    width: 60px;
+    height: 60px;
+  }
 }

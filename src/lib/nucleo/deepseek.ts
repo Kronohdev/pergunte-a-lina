@@ -45,6 +45,10 @@ export async function chamarDeepseek(
     messages: mensagens,
     temperature: TEMPERATURA_MODELO,
     response_format: { type: "json_object" },
+    // Sem "thinking": JSON curto não precisa de raciocínio e fica ~2x mais rápido.
+    // "deepseek-chat" já é o modo sem raciocínio; o parâmetro mantém o mesmo
+    // comportamento quando o alias for aposentado e DEEPSEEK_MODEL for "deepseek-flash".
+    thinking: { type: "disabled" },
     max_tokens: opcoes.maxTokens ?? LIMITES.DEEPSEEK_MAX_TOKENS,
     stream: false,
   });

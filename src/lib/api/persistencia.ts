@@ -59,6 +59,8 @@ export async function verificarLimites(supabase: SupabaseClient, ipHash: string)
 export async function registrarPergunta(
   supabase: SupabaseClient,
   dados: {
+    /** Opcional: permite gerar o id antes (e gravar depois da resposta, com after()). */
+    id?: string;
     pergunta: string;
     data_referencia: string;
     sessao: string | null;
@@ -71,6 +73,7 @@ export async function registrarPergunta(
   const { data, error } = await supabase
     .from("perguntas_log")
     .insert({
+      ...(dados.id ? { id: dados.id } : {}),
       origem: "chat",
       sessao: dados.sessao,
       ip_hash: dados.ip_hash,

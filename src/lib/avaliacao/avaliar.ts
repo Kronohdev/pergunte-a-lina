@@ -163,6 +163,7 @@ function resultadoDeErro(q: PerguntaGabarito, e: unknown): ResultadoNucleo {
     motivo_encaminhamento: "erro_interno",
     aviso: null,
     etapas: [],
+    equipe: [],
     verificacao: { status: "sem_citacao", total: 0, validas: 0, invalidas: 0, citacoes: [] },
     sinais: {
       pergunta: { suspeita: false, sinais: [] },

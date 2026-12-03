@@ -33,6 +33,7 @@ function resposta(acao: Acao = "responder", citacoes: Citacao[] = []): RespostaL
     encaminhamento: null,
     aviso: null,
     etapas: [],
+    equipe: [],
     verificacao: { status: "sem_citacao", conferidas: 0, bloqueadas: 0 },
     manipulacao_detectada: false,
   };

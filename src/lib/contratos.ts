@@ -410,6 +410,63 @@ export interface EtapaResposta {
   duracao_ms: number;
 }
 
+// ---------------------------------------------------------------------------
+// Equipe da Lina: cada personagem é um passo REAL do núcleo (decisoes.md, 03/12).
+// Nada é encenado: a UI só marca um passo como feito quando o servidor avisa.
+// ---------------------------------------------------------------------------
+
+export const PASSOS_EQUIPE = ["guarda", "calendario", "busca", "redatora", "conferente"] as const;
+export type IdPassoEquipe = (typeof PASSOS_EQUIPE)[number];
+
+export interface MembroEquipe {
+  id: IdPassoEquipe;
+  /** Nome curto do personagem. */
+  nome: string;
+  /** Papel em 2-4 palavras. */
+  papel: string;
+  /** O que o passo faz de verdade (tooltip / leitor de tela). */
+  faz: string;
+  /** Acessório do bichinho de massinha (desenho em SVG/CSS). */
+  acessorio: "escudo" | "calendario" | "lupa" | "lapis" | "carimbo";
+  /** Cor de massa do bichinho (CorMassa de tokens.css). */
+  cor: "lilas" | "menta" | "manteiga" | "coral" | "petroleo";
+  /** true se o passo chama o modelo de linguagem (DeepSeek); false se é código determinístico ou banco. */
+  usa_ia: boolean;
+}
+
+/** Ordem de execução: guarda e calendario rodam juntos; depois busca, redatora, conferente. */
+export const EQUIPE_LINA: readonly MembroEquipe[] = [
+  { id: "guarda", nome: "Tito", papel: "o guarda", faz: "Confere se a pergunta tenta mudar as regras da Lina (detector de injeção, em código).", acessorio: "escudo", cor: "lilas", usa_ia: false },
+  { id: "calendario", nome: "Dora", papel: "a do calendário", faz: "Escolhe a versão de cada documento que vale na data da pergunta.", acessorio: "calendario", cor: "menta", usa_ia: false },
+  { id: "busca", nome: "Caco", papel: "o buscador", faz: "Procura os trechos dos documentos que falam do assunto (busca em português no Postgres).", acessorio: "lupa", cor: "manteiga", usa_ia: false },
+  { id: "redatora", nome: "Nina", papel: "a redatora", faz: "Escreve a resposta em português simples usando só os trechos encontrados (DeepSeek).", acessorio: "lapis", cor: "coral", usa_ia: true },
+  { id: "conferente", nome: "Zeca", papel: "o conferente", faz: "Confere, palavra por palavra, se cada citação existe no documento vigente (em código).", acessorio: "carimbo", cor: "petroleo", usa_ia: false },
+] as const;
+
+export interface PassoEquipe {
+  id: IdPassoEquipe;
+  ok: boolean;
+  /** Duração real medida no servidor, em ms (inteiro >= 0). */
+  duracao_ms: number;
+  /** Resultado curto do passo, ex.: "nada suspeito", "versão 2.0 do regulamento", "5 trechos", "2 de 2 citações conferidas". */
+  detalhe: string | null;
+}
+
+/**
+ * Progresso em tempo real de POST /api/perguntar quando o cliente envia
+ * `Accept: application/x-ndjson`: uma linha JSON por evento. O TEXTO da resposta só vem
+ * no evento "resposta", depois da conferência ("verifica e depois revela" continua valendo).
+ * Sem esse Accept, a rota responde JSON único (RespostaLina) como antes.
+ * Erros antes do início do fluxo (400, 429, 503) continuam como JSON com status HTTP.
+ */
+export type EventoPergunta =
+  | { tipo: "passo"; passo: IdPassoEquipe; estado: "comecou" }
+  | { tipo: "passo"; passo: IdPassoEquipe; estado: "terminou"; resultado: PassoEquipe }
+  | { tipo: "resposta"; resposta: RespostaLina }
+  | { tipo: "erro"; erro: string; codigo: string };
+
+export const TIPO_FLUXO_PERGUNTA = "application/x-ndjson";
+
 /** Pose enquanto a resposta não chega. */
 export const POSE_PROCESSANDO: PoseLina = "pensando";
 
@@ -495,6 +552,8 @@ export interface RespostaLina {
   aviso: string | null;
   /** Etapas para a UI animar (sempre as 2 de ETAPAS_RESPOSTA, nessa ordem). */
   etapas: EtapaResposta[];
+  /** Os 5 passos da equipe da Lina, na ordem de EQUIPE_LINA, com o tempo real de cada um. */
+  equipe: PassoEquipe[];
   verificacao: ResumoVerificacao;
   /** true se o detector (pergunta ou documentos) ou o modelo sinalizaram tentativa de manipulação. */
   manipulacao_detectada: boolean;
@@ -511,6 +570,8 @@ export interface ResultadoNucleo {
   motivo_encaminhamento: MotivoEncaminhamento | null;
   aviso: string | null;
   etapas: EtapaResposta[];
+  /** Os 5 passos da equipe, na ordem de EQUIPE_LINA. */
+  equipe: PassoEquipe[];
   verificacao: DetalheVerificacao;
   sinais: SinaisSeguranca;
   manipulacao_detectada: boolean;
