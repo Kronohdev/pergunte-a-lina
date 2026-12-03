@@ -62,7 +62,7 @@ Registro das escolhas feitas em conjunto. Atualizar a cada nova decisão.
 - A API devolve o tempo de cada passo, e a animação do "pensando" mostra a Lina passando a pergunta para a equipe.
 - **Aparência:** personagens originais de massinha em SVG/CSS, cada um com um acessório (lupa, calendário, escudo, lápis, carimbo, dicionário).
 - **Regra:** a avaliação é rodada de novo depois da mudança. Se o acerto cair, o Tradutor sai, e a equipe continua só com os passos que já existiam.
-- **Ordem:** começa depois do polimento de design em andamento.
+- **Atualização (03/12):** o Tradutor saiu. Ele acrescentaria uma chamada à DeepSeek, de 2 a 6 s, antes da busca, e a busca já acha a fonte em 33 de 34 perguntas. A equipe tem 5 passos reais, que chegam à tela ao vivo por NDJSON. Uma resposta leva agora de 1,7 a 3,1 s; antes levava de 11 a 15 s.
 
 ## Reta final (03/12)
 - **Repositório público:** Kronohdev/pergunte-a-lina.
