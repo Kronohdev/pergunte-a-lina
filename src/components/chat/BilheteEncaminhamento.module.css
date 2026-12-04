@@ -68,3 +68,19 @@
   outline-offset: 2px;
   border-radius: 4px;
 }
+
+.resposta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--cor-papel);
+}
+
+.virouFaq {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--lilas-tinta);
+}

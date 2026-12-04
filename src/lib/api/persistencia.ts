@@ -56,6 +56,18 @@ export async function verificarLimites(supabase: SupabaseClient, ipHash: string)
   return { permitido: true };
 }
 
+/** Rate limit de uma chave só (usado pelo painel do assessor). Sem Supabase de rate limit, deixa passar. */
+export async function verificarLimiteChave(
+  supabase: SupabaseClient,
+  chave: string,
+  limite: number,
+  janela: number,
+): Promise<ResultadoLimites> {
+  const r = await registrarRequisicao(supabase, chave, limite, janela);
+  if (r && r.permitido === false) return { permitido: false, escopo: "ip", reinicia_em: r.reinicia_em };
+  return { permitido: true };
+}
+
 export async function registrarPergunta(
   supabase: SupabaseClient,
   dados: {

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type Ref } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { MOLAS, formatarDataBR, type DataISO } from "@/lib/contratos";
+import { formatarDataBR, type DataISO } from "@/lib/contratos";
 import { Icone } from "@/components/ui/Icone";
 import estilos from "./ChipData.module.css";
 
@@ -50,7 +50,7 @@ export function ChipData({
           className={estilos.data}
           initial={primeira ? false : { scale: 1 }}
           animate={reduzir ? { scale: 1 } : { scale: [1, 1.08, 1] }}
-          transition={MOLAS.massa}
+          transition={{ duration: 0.45, ease: "easeOut" }}
         >
           {dataDoChip(data, hoje)}
         </motion.span>

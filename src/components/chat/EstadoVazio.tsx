@@ -41,7 +41,7 @@ export function EstadoVazio({ onEscolher, pose, pulso, inclinada }: EstadoVazioP
         <span className={["bloco", "cor-pessego", estilos.pedestal].join(" ")} aria-hidden="true" />
         <Lina
           pose={pose}
-          altura={190}
+          altura={150}
           animacao="respirar"
           decorativa={false}
           inclinada={inclinada}

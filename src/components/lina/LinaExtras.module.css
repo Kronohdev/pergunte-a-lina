@@ -1,12 +1,3 @@
-/* Adesivo */
-.adesivo {
-  position: absolute;
-  right: 12px;
-  top: -40px;
-  z-index: 2;
-  pointer-events: none;
-}
-
 /* Avatar */
 .avatar {
   display: inline-flex;

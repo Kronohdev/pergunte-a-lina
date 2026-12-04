@@ -660,6 +660,105 @@ export interface ResultadoRateLimit {
 }
 
 // ---------------------------------------------------------------------------
+// Fila humana que ensina (painel do assessor em modo demo)
+// ---------------------------------------------------------------------------
+//
+// Regra da demo: o painel abre sem login. Para ninguém envenenar a base
+// pública, tudo é isolado por um cookie anônimo httpOnly (COOKIE_SESSAO_DEMO),
+// gerado no servidor e compartilhado entre as abas do mesmo navegador.
+// - A "etiqueta" da sessão é um hash curto do cookie (nunca o cookie em si).
+// - FAQ promovida na demo: documento com id `${PREFIXO_DOC_FAQ_DEMO}${etiqueta}-<hex>`.
+//   A Lina só a enxerga quando a etiqueta da pergunta bate; o resto é a base oficial.
+// - Fila: cada entrada pertence à sessão via perguntas_log.sessao = etiqueta.
+//   O painel lista só as entradas da própria sessão (exemplos fictícios + as perguntas dela).
+
+/** Cookie anônimo da sessão de demonstração (32 hex; httpOnly; SameSite=Lax). */
+export const COOKIE_SESSAO_DEMO = "lina_demo";
+/** Prefixo do id dos documentos de FAQ promovida em modo demo (valem só para uma sessão). */
+export const PREFIXO_DOC_FAQ_DEMO = "faq-demo-";
+/** Valor de perguntas_log.modelo nas perguntas fictícias semeadas para a demo. */
+export const MODELO_SEMENTE_DEMO = "demo-ficticio";
+
+export const LIMITES_ASSESSOR = {
+  RESPOSTA_MIN_CARACTERES: 10,
+  RESPOSTA_MAX_CARACTERES: 1000,
+  TITULO_MIN_CARACTERES: 3,
+  TITULO_MAX_CARACTERES: 120,
+  CORPO_MAX_BYTES: 6000,
+  /** Ações (responder, promover, descartar, restaurar) por IP. */
+  RATE_ACAO_LIMITE: 20,
+  RATE_ACAO_JANELA_S: 60,
+  /** Leituras (lista da fila, resposta da equipe no bilhete) por IP. */
+  RATE_LEITURA_LIMITE: 90,
+  RATE_LEITURA_JANELA_S: 60,
+  /** Exemplos e FAQs de demonstração mais velhos que isto são apagados. */
+  DEMO_TTL_HORAS: 24,
+  /** Duração do cookie de sessão de demonstração. */
+  COOKIE_MAX_IDADE_S: 7 * 24 * 3600,
+} as const;
+
+/** FAQ criada a partir de uma entrada da fila. */
+export interface FaqPromovida {
+  item_id: number;
+  documento_id: string;
+  numero: string;
+  titulo: string;
+  texto: string;
+  versao: string;
+  vigencia_inicio: DataISO;
+}
+
+/** Entrada da fila como o painel mostra (GET /api/assessor/fila). */
+export interface EntradaFilaPainel extends EntradaFila {
+  /** O que a Lina respondeu ao investidor (do log ou, nos exemplos, a frase do motivo). */
+  resposta_lina: string;
+  /** Preenchido quando status = "promovida". */
+  faq: FaqPromovida | null;
+}
+
+export interface RespostaFilaAssessor {
+  entradas: EntradaFilaPainel[];
+}
+
+/** Corpo do POST /api/assessor/fila. */
+export type AcaoAssessor =
+  | {
+      acao: "responder";
+      id: string;
+      resposta: string;
+      /** Presente = "promover a FAQ". */
+      promover: { titulo: string; vigencia_inicio: DataISO } | null;
+    }
+  | { acao: "descartar"; id: string }
+  | { acao: "restaurar" };
+
+/** 200 do POST /api/assessor/fila. */
+export interface RespostaAcaoAssessor {
+  ok: true;
+  /** Lista atualizada da sessão. */
+  entradas: EntradaFilaPainel[];
+}
+
+/** 200 de GET /api/assessor/fila/[id] (usado pelo bilhete do chat). */
+export interface RespostaEquipe {
+  status: StatusFila;
+  resposta_assessor: string | null;
+  respondido_em: DataHoraISO | null;
+  faq: Pick<FaqPromovida, "documento_id" | "numero"> | null;
+}
+
+export const MENSAGENS_ASSESSOR = {
+  RESPOSTA_CURTA: "Escreva uma resposta com pelo menos 10 caracteres.",
+  RESPOSTA_LONGA: "A resposta passou de 1000 caracteres. Resuma um pouco.",
+  TITULO_INVALIDO: "O título do item precisa ter de 3 a 120 caracteres.",
+  DATA_INVALIDA: "A data de vigência precisa ser um dia válido entre 01/01/2026 e 31/12/2027.",
+  INJECAO: "Esse texto parece tentar mudar as regras da Lina. Reescreva só a resposta.",
+  NAO_ENCONTRADA: "Não achei essa pergunta na sua fila.",
+  JA_FECHADA: "Essa pergunta já foi fechada.",
+  CORPO_INVALIDO: "Pedido inválido.",
+} as const;
+
+// ---------------------------------------------------------------------------
 // Gabarito (eval/gabarito.json) e avaliação
 // ---------------------------------------------------------------------------
 

@@ -197,7 +197,7 @@ describe("criarFonteSupabase", () => {
 describe("cache e progresso da recuperação", () => {
   it("criarFonteSupabase lê documentos e itens fixos uma só vez dentro do TTL", async () => {
     const select = vi.fn(async () => ({ data: [], error: null }));
-    const from = vi.fn(() => ({ select: () => Object.assign(select(), { in: select }) }));
+    const from = vi.fn(() => ({ select: () => Object.assign(select(), { in: select, not: select }) }));
     const fonte = criarFonteSupabase({ from } as unknown as SupabaseClient);
     await fonte.listarDocumentos();
     await fonte.listarDocumentos();
@@ -208,9 +208,8 @@ describe("cache e progresso da recuperação", () => {
 
   it("falha na leitura não fica em cache", async () => {
     let n = 0;
-    const from = vi.fn(() => ({
-      select: async () => (++n === 1 ? { data: null, error: { message: "x" } } : { data: [], error: null }),
-    }));
+    const ler = async () => (++n === 1 ? { data: null, error: { message: "x" } } : { data: [], error: null });
+    const from = vi.fn(() => ({ select: () => ({ not: ler }) }));
     const fonte = criarFonteSupabase({ from } as unknown as SupabaseClient);
     await expect(fonte.listarDocumentos()).rejects.toThrow(ErroBusca);
     await expect(fonte.listarDocumentos()).resolves.toEqual([]);
@@ -228,5 +227,76 @@ describe("cache e progresso da recuperação", () => {
     });
     expect(ordem[0]).toMatch(/^vigencia:\d+:\d+$/);
     expect(ordem[1]).toBe("busca");
+  });
+});
+
+describe("criarFonteSupabase com sessão de demonstração", () => {
+  const doc = (id: string) => ({
+    id,
+    arquivo: null,
+    familia: id,
+    tipo: "faq",
+    titulo: "FAQ — FICTÍCIO",
+    versao: "1.0",
+    vigencia_inicio: "2026-01-01",
+    vigencia_fim: null,
+    substitui: null,
+    resumo_mudancas: null,
+  });
+
+  function clienteFalso() {
+    const filtros: string[] = [];
+    const from = vi.fn(() => ({
+      select: () => ({
+        // base oficial: exclui todas as FAQs de demo
+        not: async (_c: string, _op: string, padrao: string) => {
+          filtros.push("not:" + padrao);
+          return { data: [doc("regulamento-v2")], error: null };
+        },
+        // FAQs da sessão: sem cache
+        like: (_c: string, padrao: string) => ({
+          eq: async () => {
+            filtros.push("like:" + padrao);
+            return { data: [doc("faq-demo-0123456789abcdef-aa11bb22")], error: null };
+          },
+        }),
+      }),
+    }));
+    const rpc = vi.fn(async (_n: string, args: { p_documentos: string[]; p_limite: number }) => ({
+      data: args.p_documentos.includes("regulamento-v2")
+        ? [{ item_id: 1, documento_id: "regulamento-v2", numero: "7.2", titulo: "Resgate", texto: "x", relevancia: 0.9 }]
+        : [{ item_id: 99, documento_id: args.p_documentos[0], numero: "1", titulo: "Extrato", texto: "y", relevancia: 0.1 }],
+      error: null,
+    }));
+    return { cliente: { from, rpc } as unknown as SupabaseClient, filtros, rpc };
+  }
+
+  it("sem sessão: só a base oficial, sem as FAQs de demo de ninguém", async () => {
+    const { cliente, filtros } = clienteFalso();
+    const docs = await criarFonteSupabase(cliente).listarDocumentos();
+    expect(docs.map((d) => d.id)).toEqual(["regulamento-v2"]);
+    expect(filtros).toEqual(["not:faq-demo-%"]);
+  });
+
+  it("com sessão: inclui só as FAQs da sessão, lidas sem cache, e põe a FAQ primeiro na busca", async () => {
+    const { cliente, filtros, rpc } = clienteFalso();
+    const fonte = criarFonteSupabase(cliente, { sessaoDemo: "0123456789abcdef" });
+    const docs = await fonte.listarDocumentos();
+    await fonte.listarDocumentos();
+    expect(docs.map((d) => d.id)).toEqual(["regulamento-v2", "faq-demo-0123456789abcdef-aa11bb22"]);
+    expect(filtros.filter((f) => f.startsWith("like:"))).toEqual([
+      "like:faq-demo-0123456789abcdef-%",
+      "like:faq-demo-0123456789abcdef-%",
+    ]);
+    const linhas = await fonte.buscarTexto("extrato", docs.map((d) => d.id), 8);
+    expect(linhas?.[0]?.item_id).toBe(99);
+    expect(linhas?.map((l) => l.item_id)).toEqual([99, 1]);
+    expect(rpc).toHaveBeenCalledTimes(2);
+  });
+
+  it("etiqueta de sessão inválida é ignorada", async () => {
+    const { cliente, filtros } = clienteFalso();
+    await criarFonteSupabase(cliente, { sessaoDemo: "x%" }).listarDocumentos();
+    expect(filtros.some((f) => f.startsWith("like:"))).toBe(false);
   });
 });

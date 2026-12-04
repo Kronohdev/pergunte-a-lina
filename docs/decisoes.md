@@ -68,6 +68,7 @@ Registro das escolhas feitas em conjunto. Atualizar a cada nova decisão.
 - **Repositório público:** Kronohdev/pergunte-a-lina.
 - **Região da Vercel:** iad1, ao lado do Supabase (us-east-1).
 - **Ordem combinada:** primeiro a velocidade da resposta e a equipe de agentes, depois o deploy e o envio antecipado. Na sexta: fila do assessor básica; às 14h, congelar; depois README, declaração de IA, avaliação reservada e vídeo. O alerta com IA fica de fora.
+- **Fila que ensina na demo, por sessão:** o painel abre sem login, então a FAQ promovida vale só para o navegador que a promoveu (cookie anônimo httpOnly, por 24 h); a base oficial não muda. O painel mostra só os exemplos fictícios e as perguntas enviadas daquele navegador. "Restaurar demo" volta tudo ao início. A resposta passa pelo detector de injeção antes de virar item.
 
 ## Licenças (29/11)
 - **sharp** (opcional do Next, binários LGPL): remover do lockfile via `overrides`; as imagens já vão otimizadas (`images.unoptimized`).

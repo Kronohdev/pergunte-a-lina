@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import {
   ITENS_FIXOS_CONTEXTO,
   LIMITES,
+  PREFIXO_DOC_FAQ_DEMO,
   REGEX_DATA_ISO,
   type DocumentoManifesto,
   type EntradaRecuperacao,
@@ -45,48 +46,110 @@ function lembrar<T>(cliente: object, chave: string, carregar: () => Promise<T>):
   return valor;
 }
 
-export function criarFonteSupabase(supabase: SupabaseClient): FonteBusca {
+const CAMPOS_DOCUMENTO =
+  "id, arquivo, familia, tipo, titulo, versao, vigencia_inicio, vigencia_fim, substitui, resumo_mudancas";
+
+function paraDocumento(linha: Record<string, string | null>): DocumentoManifesto {
   return {
-    listarDocumentos: () =>
-      lembrar(supabase, "documentos", async () => {
-        const { data, error } = await supabase
-          .from("documentos")
-          .select("id, arquivo, familia, tipo, titulo, versao, vigencia_inicio, vigencia_fim, substitui, resumo_mudancas");
-        if (error) throw new ErroBusca("documentos: " + error.message);
-        return (data ?? []).map((linha): DocumentoManifesto => ({
-          id: linha.id,
-          arquivo: linha.arquivo ?? `${linha.id}.md`,
-          familia: linha.familia,
-          tipo: linha.tipo,
-          titulo: linha.titulo,
-          versao: linha.versao,
-          vigencia_inicio: linha.vigencia_inicio,
-          vigencia_fim: linha.vigencia_fim ?? null,
-          substitui: linha.substitui ?? null,
-          resumo_mudancas: linha.resumo_mudancas ?? null,
-        }));
-      }),
+    id: linha.id as string,
+    arquivo: linha.arquivo ?? `${linha.id}.md`,
+    familia: linha.familia as string,
+    tipo: linha.tipo as DocumentoManifesto["tipo"],
+    titulo: linha.titulo as string,
+    versao: linha.versao as string,
+    vigencia_inicio: linha.vigencia_inicio as string,
+    vigencia_fim: linha.vigencia_fim ?? null,
+    substitui: linha.substitui ?? null,
+    resumo_mudancas: linha.resumo_mudancas ?? null,
+  };
+}
+
+export interface OpcoesFonteSupabase {
+  /**
+   * Etiqueta da sessão de demonstração (hash do cookie). Quando presente, as FAQs
+   * promovidas por esta sessão entram na busca, sem cache, e têm prioridade.
+   * FAQs de demonstração de outras sessões nunca entram.
+   */
+  sessaoDemo?: string | null;
+}
+
+async function buscarRpc(
+  supabase: SupabaseClient,
+  consulta: string,
+  ids: string[],
+  limite: number,
+): Promise<LinhaBusca[] | null> {
+  const { data, error } = await supabase.rpc("buscar_itens", {
+    p_consulta: consulta,
+    p_documentos: ids,
+    p_limite: limite,
+  });
+  if (error) {
+    if (error.code === "PGRST202" || error.message.includes("Could not find the function")) {
+      return null;
+    }
+    throw new ErroBusca("buscar_itens: " + error.message);
+  }
+  return ((data ?? []) as LinhaBusca[]).map((l) => ({
+    item_id: Number(l.item_id),
+    documento_id: l.documento_id,
+    numero: l.numero,
+    titulo: l.titulo,
+    texto: l.texto,
+    relevancia: Number(l.relevancia),
+  }));
+}
+
+export function criarFonteSupabase(supabase: SupabaseClient, opcoes: OpcoesFonteSupabase = {}): FonteBusca {
+  const sessao = opcoes.sessaoDemo && /^[a-f0-9]{16}$/.test(opcoes.sessaoDemo) ? opcoes.sessaoDemo : null;
+  /** ids das FAQs desta sessão, lidos na última chamada de listarDocumentos. */
+  let idsSessao: string[] = [];
+
+  const oficiais = () =>
+    lembrar(supabase, "documentos", async () => {
+      const { data, error } = await supabase
+        .from("documentos")
+        .select(CAMPOS_DOCUMENTO)
+        .not("id", "like", `${PREFIXO_DOC_FAQ_DEMO}%`);
+      if (error) throw new ErroBusca("documentos: " + error.message);
+      return (data ?? []).map(paraDocumento);
+    });
+
+  // Sem cache: a FAQ recém-promovida precisa ser citável na hora.
+  const daSessao = async (): Promise<DocumentoManifesto[]> => {
+    if (!sessao) return [];
+    const { data, error } = await supabase
+      .from("documentos")
+      .select(CAMPOS_DOCUMENTO)
+      .like("id", `${PREFIXO_DOC_FAQ_DEMO}${sessao}-%`)
+      .eq("origem", "faq_promovida");
+    if (error) {
+      console.error("documentos da sessão: " + error.message);
+      return [];
+    }
+    return (data ?? []).map(paraDocumento);
+  };
+
+  return {
+    async listarDocumentos() {
+      const [base, extras] = await Promise.all([oficiais(), daSessao()]);
+      idsSessao = extras.map((d) => d.id);
+      return extras.length === 0 ? base : [...base, ...extras];
+    },
 
     async buscarTexto(consulta, ids, limite) {
-      const { data, error } = await supabase.rpc("buscar_itens", {
-        p_consulta: consulta,
-        p_documentos: ids,
-        p_limite: limite,
-      });
-      if (error) {
-        if (error.code === "PGRST202" || error.message.includes("Could not find the function")) {
-          return null;
-        }
-        throw new ErroBusca("buscar_itens: " + error.message);
-      }
-      return ((data ?? []) as LinhaBusca[]).map((l) => ({
-        item_id: Number(l.item_id),
-        documento_id: l.documento_id,
-        numero: l.numero,
-        titulo: l.titulo,
-        texto: l.texto,
-        relevancia: Number(l.relevancia),
-      }));
+      const prioritarios = idsSessao.filter((id) => ids.includes(id));
+      if (prioritarios.length === 0) return buscarRpc(supabase, consulta, ids, limite);
+      // A FAQ da sessão que casa com a pergunta vai primeiro; o resto vem da busca normal.
+      const [daFaq, geral] = await Promise.all([
+        buscarRpc(supabase, consulta, prioritarios, 3),
+        buscarRpc(supabase, consulta, ids, limite),
+      ]);
+      if (geral === null) return null;
+      const vistos = new Set<number>();
+      return [...(daFaq ?? []), ...geral]
+        .filter((l) => (vistos.has(l.item_id) ? false : (vistos.add(l.item_id), true)))
+        .slice(0, limite);
     },
 
     listarItens: (ids) => {

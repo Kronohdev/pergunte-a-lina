@@ -413,3 +413,32 @@
   font-size: 0.9375rem;
   color: var(--cor-tinta-2);
 }
+
+/* ---- Resultado das ações ---- */
+.sucesso {
+  display: flex;
+  flex-direction: column;
+  gap: var(--esp-3);
+  padding: 16px 18px;
+  background: var(--lavagem-menta);
+  border-radius: 14px 12px 16px 11px;
+}
+
+.sucesso p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.linkFonte {
+  font-weight: 700;
+  color: var(--petroleo);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.erro {
+  margin: 0;
+  font-weight: 600;
+  color: var(--tijolo);
+}

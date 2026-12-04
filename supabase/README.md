@@ -4,7 +4,7 @@ Banco do "Pergunte à Lina". Todos os dados são FICTÍCIOS.
 
 ## Passo a passo
 
-1. Crie um projeto no Supabase, região São Paulo (sa-east-1).
+1. Crie um projeto no Supabase, região us-east-1 (a mesma da função na Vercel, iad1).
 2. Em SQL Editor, cole o conteúdo de `supabase/migrations/20261129120000_esquema_inicial.sql` e clique em Run. Alternativa: `npx supabase db push` com a CLI vinculada ao projeto.
 3. Em Project Settings → API, copie a Project URL e a chave `service_role` para o `.env` (`SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY`). A chave `service_role` só pode ficar no servidor.
 4. Rode `npm run db:seed -- --dry-run` (só valida a base) e depois `npm run db:seed` (grava no banco).

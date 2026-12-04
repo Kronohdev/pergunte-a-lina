@@ -146,7 +146,7 @@
 
 .etiquetaEsquerda {
   left: auto;
-  right: calc(var(--seixo) / 2 + 6px);
+  right: calc(100% + var(--seixo) / 2 + 6px);
 }
 
 /* controle arrastável */

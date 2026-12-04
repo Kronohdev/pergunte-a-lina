@@ -45,8 +45,10 @@ export interface DependenciasNucleo {
 export function criarDependenciasPadrao(
   supabase: SupabaseClient,
   deepseek: ConfigDeepseek,
+  /** Etiqueta da sessão de demonstração: inclui as FAQs promovidas por ela (só para ela). */
+  sessaoDemo?: string | null,
 ): DependenciasNucleo {
-  return { fonte: criarFonteSupabase(supabase), gerar: (m) => gerarSaida(m, deepseek) };
+  return { fonte: criarFonteSupabase(supabase, { sessaoDemo }), gerar: (m) => gerarSaida(m, deepseek) };
 }
 
 export function escolherPose(acao: Acao, citacoes: Citacao[], itens: ItemRecuperado[]): PoseLina {

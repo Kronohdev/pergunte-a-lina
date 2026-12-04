@@ -20,6 +20,7 @@ import {
   registrarPergunta,
   verificarLimites,
 } from "../../../lib/api/persistencia";
+import { obterSessaoDemo } from "../../../lib/assessor/sessao-demo";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -67,13 +68,23 @@ export async function POST(req: Request) {
     }
 
     const supabaseCliente = supabase;
-    const dadosLog = { pergunta: v.pergunta, data_referencia: v.data_referencia, sessao: v.sessao, ip_hash: ipHash };
+    // Sessão de demo (cookie anônimo compartilhado entre abas): liga a pergunta à fila do
+    // painel deste navegador e inclui as FAQs que este navegador promoveu.
+    const sessaoDemo = obterSessaoDemo(req.headers);
+    const comCookie = (h: Record<string, string>): HeadersInit =>
+      sessaoDemo.setCookie ? { ...h, "Set-Cookie": sessaoDemo.setCookie } : h;
+    const dadosLog = {
+      pergunta: v.pergunta,
+      data_referencia: v.data_referencia,
+      sessao: sessaoDemo.etiqueta,
+      ip_hash: ipHash,
+    };
 
     // Roda o núcleo e monta a RespostaLina. `aoEvento` recebe o progresso dos passos (fluxo NDJSON).
     const responder = async (aoEvento?: (e: EventoPergunta) => void): Promise<RespostaLina> => {
       const resultado = await executarNucleo(
         { pergunta: v.pergunta, dataReferencia: v.data_referencia, aoEvento },
-        criarDependenciasPadrao(supabaseCliente, configDeepseek),
+        criarDependenciasPadrao(supabaseCliente, configDeepseek, sessaoDemo.etiqueta),
       );
 
       let perguntaId: string | null;
@@ -123,7 +134,7 @@ export async function POST(req: Request) {
 
     if (!(req.headers.get("accept") ?? "").includes(TIPO_FLUXO_PERGUNTA)) {
       const resposta = await responder();
-      return NextResponse.json(resposta, { headers: { "Cache-Control": "no-store" } });
+      return NextResponse.json(resposta, { headers: comCookie({ "Cache-Control": "no-store" }) });
     }
 
     // Fluxo NDJSON: uma linha JSON por evento; o texto só vem na linha final "resposta".
@@ -151,11 +162,11 @@ export async function POST(req: Request) {
       },
     });
     return new Response(fluxo, {
-      headers: {
+      headers: comCookie({
         "Content-Type": `${TIPO_FLUXO_PERGUNTA}; charset=utf-8`,
         "Cache-Control": "no-store",
         "X-Accel-Buffering": "no",
-      },
+      }),
     });
   } catch (e) {
     console.error("erro em /api/perguntar: " + (e instanceof Error ? e.message : "desconhecido"));
