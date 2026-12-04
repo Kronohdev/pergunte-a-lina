@@ -41,6 +41,7 @@ import {
   novoIdLocal,
   textoAnuncio,
 } from "./sessaoConversa";
+import { pararFala } from "./opcoes/voz";
 import estilos from "./Conversa.module.css";
 
 interface Pendente {
@@ -284,6 +285,7 @@ export function Conversa({ vigencias, dataUrl, hoje }: { vigencias: MapaVigencia
       const dataDaPergunta = dataEnvio ?? dataRef.current;
       const id = novoIdLocal();
 
+      pararFala();
       pendenteRef.current = true;
       setErroLocal(null);
       setPendente({ id, pergunta: t, data: dataDaPergunta, passos: passosIniciais(), demorando: false });
@@ -535,6 +537,7 @@ export function Conversa({ vigencias, dataUrl, hoje }: { vigencias: MapaVigencia
                           ultima={i === ultimaComResposta}
                           animar={animar}
                           destacar={destacar === t.id}
+                          onPerguntar={(p) => void enviar(p, dataRef.current)}
                         />
                       ) : t.erro ? (
                         <motion.div

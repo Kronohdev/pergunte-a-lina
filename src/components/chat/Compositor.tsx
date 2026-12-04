@@ -6,6 +6,8 @@ import { LIMITES, MOLAS } from "@/lib/contratos";
 import type { TemaDetectado } from "@/components/lina/temaDigitacao";
 import { Icone } from "@/components/ui/Icone";
 import { ReacaoLina } from "./ReacaoLina";
+import { IconeOpcao } from "./opcoes/IconesOpcoes";
+import { useDitado, useSuporteDitado } from "./opcoes/voz";
 import estilos from "./Compositor.module.css";
 
 export interface CompositorProps {
@@ -41,6 +43,8 @@ export function Compositor({
   const idErro = `${idCampo}-erro`;
   const restantes = LIMITES.PERGUNTA_MAX_CARACTERES - valor.length;
   const perto = valor.length >= 400;
+  const suportaVoz = useSuporteDitado();
+  const ditado = useDitado((t) => onMudar(t.slice(0, LIMITES.PERGUNTA_MAX_CARACTERES)));
 
   // Cresce de 1 a 5 linhas.
   useLayoutEffect(() => {
@@ -80,7 +84,7 @@ export function Compositor({
           className={estilos.texto}
           rows={1}
           maxLength={LIMITES.PERGUNTA_MAX_CARACTERES}
-          placeholder="Escreva sua dúvida sobre as regras…"
+          placeholder={ditado.ouvindo ? "Ouvindo… pode falar" : "Escreva sua dúvida sobre as regras…"}
           value={valor}
           onChange={(e) => onMudar(e.target.value)}
           onKeyDown={aoTeclar}
@@ -93,6 +97,19 @@ export function Compositor({
           {seletorData}
           {perto ? (
             <span className={[estilos.contador, estilos.contadorAlto].join(" ")}>faltam {restantes}</span>
+          ) : null}
+          {suportaVoz ? (
+            <button
+              type="button"
+              className={[estilos.mic, ditado.ouvindo ? estilos.micAtivo : ""].filter(Boolean).join(" ")}
+              onClick={() => (ditado.ouvindo ? ditado.parar() : ditado.iniciar(valor))}
+              disabled={desabilitado}
+              aria-pressed={ditado.ouvindo}
+              aria-label={ditado.ouvindo ? "Parar de ouvir" : "Falar a pergunta"}
+              title={ditado.ouvindo ? "Parar de ouvir" : "Falar a pergunta"}
+            >
+              <IconeOpcao nome={ditado.ouvindo ? "parar" : "microfone"} tamanho={22} />
+            </button>
           ) : null}
           <motion.button
             type="submit"
@@ -107,6 +124,17 @@ export function Compositor({
         </div>
       </form>
 
+      {ditado.ouvindo ? (
+        <p className={estilos.ouvindo} role="status">
+          <span className={estilos.onda} aria-hidden="true" />
+          Ouvindo… pode falar. Depois, toque em Perguntar.
+        </p>
+      ) : null}
+      {ditado.erro ? (
+        <p role="alert" className={estilos.erro}>
+          {ditado.erro}
+        </p>
+      ) : null}
       {erroLocal ? (
         <p id={idErro} role="alert" className={estilos.erro}>
           {erroLocal}

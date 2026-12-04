@@ -7,6 +7,7 @@ import {
 import { executarAcao, listarComExemplos } from "../../../../lib/assessor/fila";
 import { erroApi, json, prepararContexto, tratarErro } from "../../../../lib/assessor/http";
 import { validarAcao } from "../../../../lib/assessor/validar";
+import { resumirFeedback } from "../../../../lib/opcoes/feedback";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -20,7 +21,11 @@ export async function GET(req: Request) {
   });
   if (!ctx.ok) return ctx.resposta;
   try {
-    const corpo: RespostaFilaAssessor = { entradas: await listarComExemplos(ctx.sb, ctx.sessao.etiqueta) };
+    const [entradas, feedback] = await Promise.all([
+      listarComExemplos(ctx.sb, ctx.sessao.etiqueta),
+      resumirFeedback(ctx.sb),
+    ]);
+    const corpo: RespostaFilaAssessor = { entradas, ...(feedback ? { feedback } : {}) };
     return json(corpo, ctx.sessao);
   } catch (e) {
     return tratarErro(e, ctx.sessao, "GET /api/assessor/fila");

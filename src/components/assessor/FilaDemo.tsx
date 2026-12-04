@@ -22,6 +22,7 @@ import {
   type ErroApi,
   type RespostaAcaoAssessor,
   type RespostaFilaAssessor,
+  type ResumoFeedback,
   type StatusFila,
 } from "@/lib/contratos";
 import { ROTA_FILA_DEMO } from "./rotas";
@@ -361,6 +362,8 @@ export function PainelFila({ itemInicial }: { itemInicial: string | null }) {
     descartadas: null,
   });
 
+  const [feedback, setFeedback] = useState<ResumoFeedback | null>(null);
+
   const carregar = useCallback(async () => {
     try {
       const r = await fetch(API_FILA, { cache: "no-store", credentials: "same-origin" });
@@ -371,6 +374,7 @@ export function PainelFila({ itemInicial }: { itemInicial: string | null }) {
       const corpo = (await r.json()) as RespostaFilaAssessor;
       setErroCarga(null);
       setEntradas(corpo.entradas);
+      setFeedback(corpo.feedback ?? null);
     } catch {
       setErroCarga("Sem conexão. Tente de novo.");
     }
@@ -464,6 +468,11 @@ export function PainelFila({ itemInicial }: { itemInicial: string | null }) {
       <div className={`bento ${escondeNaBase}`}>
         <Kpis entradas={lista} />
       </div>
+      {feedback && feedback.ajudou + feedback.nao_ajudou > 0 ? (
+        <p className={estilos.ajudou}>
+          <b>Ajudou:</b> {feedback.ajudou} de {feedback.ajudou + feedback.nao_ajudou} respostas avaliadas
+        </p>
+      ) : null}
 
       {erroCarga ? (
         <div className={`papel ${estilos.detalheVazio}`} role="alert">

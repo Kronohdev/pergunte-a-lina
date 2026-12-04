@@ -33,6 +33,14 @@ A Lina é um chat web com uma equipe de cinco passos. Só um deles usa IA. Os ou
 - **Sabe dizer "não sei".** Sem evidência na base, ela explica a lacuna e encaminha a pergunta a um assessor humano.
 - **Resiste a manipulação**, tanto na pergunta quanto dentro de um documento.
 - **Aprende com o humano.** O assessor responde a pergunta encaminhada e pode promover a resposta a um item novo da FAQ, que a Lina passa a citar.
+- **Do jeito de cada pessoa.** Embaixo de cada resposta:
+  - **Mais simples / Mais detalhado:** reescreve só o texto e mantém as mesmas citações, que o servidor confere de novo.
+  - **Ouvir** a resposta e **perguntar por voz**, com o recurso do próprio navegador.
+  - **Outra data:** o mesmo item em todas as versões da regra, lado a lado.
+  - **Glossário:** toque num termo difícil para ver a explicação e a fonte.
+  - **Comprovante:** baixe ou copie a pergunta, a resposta, as fontes, a versão e a data, como registro para o compliance.
+  - **Ajudou? 👍 👎:** o 👎 manda a pergunta para o assessor.
+  - **Perguntas relacionadas:** sugestões para continuar perguntando.
 - **Mostra a própria nota.** O painel público de avaliação mostra cada pergunta do gabarito, com acerto, fonte e erros às claras.
 
 Público: o investidor, que pergunta, e o assessor ou time de compliance, que cuida do que a Lina encaminha.

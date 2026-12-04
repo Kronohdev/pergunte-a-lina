@@ -70,6 +70,16 @@ Registro das escolhas feitas em conjunto. Atualizar a cada nova decisão.
 - **Ordem combinada:** primeiro a velocidade da resposta e a equipe de agentes, depois o deploy e o envio antecipado. Na sexta: fila do assessor básica; às 14h, congelar; depois README, declaração de IA, avaliação reservada e vídeo. O alerta com IA fica de fora.
 - **Fila que ensina na demo, por sessão:** o painel abre sem login, então a FAQ promovida vale só para o navegador que a promoveu (cookie anônimo httpOnly, por 24 h); a base oficial não muda. O painel mostra só os exemplos fictícios e as perguntas enviadas daquele navegador. "Restaurar demo" volta tudo ao início. A resposta passa pelo detector de injeção antes de virar item.
 
+## Opções da resposta (03/12, noite)
+Aprovadas pelo usuário, para entrar antes do congelamento de sex 14h. Tipos em `src/lib/contratos.ts`, seção "Opções da resposta".
+- **Explicar mais simples / mais detalhado:** a DeepSeek reescreve só o texto e mantém as mesmas citações, que o servidor reconfere na base.
+- **Falar e ouvir:** perguntar por voz e ouvir a resposta, com a Web Speech API do navegador em pt-BR. Sem servidor; o botão some se o navegador não tiver suporte.
+- **E se fosse em outra data?:** o mesmo item em todas as versões, lado a lado, montado sem LLM.
+- **Glossário embutido:** termos destacados na resposta, com a explicação vinda da base fictícia.
+- **Comprovante da resposta:** pergunta, resposta, fontes, versão, data e protocolo, para baixar ou copiar.
+- **Ajudou? 👍 👎:** a avaliação fica nos sinais do log, porque não podemos rodar migração. O 👎 encaminha a pergunta à fila (motivo `pedido_usuario`), e o painel do assessor mostra a contagem.
+- **Perguntas relacionadas:** 2 ou 3 perguntas que a base sabe responder, escolhidas pelo documento citado, sem LLM.
+
 ## Licenças (29/11)
 - **sharp** (opcional do Next, binários LGPL): remover do lockfile via `overrides`; as imagens já vão otimizadas (`images.unoptimized`).
 - **Fontes Google (OFL):** permitidas e declaradas na documentação (nome, licença, uso sem modificação).

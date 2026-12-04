@@ -21,6 +21,7 @@ import {
   verificarLimites,
 } from "../../../lib/api/persistencia";
 import { obterSessaoDemo } from "../../../lib/assessor/sessao-demo";
+import { perguntasRelacionadas } from "../../../lib/opcoes/relacionadas";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -129,6 +130,8 @@ export async function POST(req: Request) {
           bloqueadas: resultado.verificacao.invalidas,
         },
         manipulacao_detectada: resultado.manipulacao_detectada,
+        relacionadas:
+          resultado.acao === "responder" ? perguntasRelacionadas(v.pergunta, resultado.citacoes) : [],
       };
     };
 

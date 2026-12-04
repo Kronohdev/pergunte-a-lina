@@ -442,3 +442,13 @@
   font-weight: 600;
   color: var(--tijolo);
 }
+
+.ajudou {
+  margin: 12px 0 0;
+  font-size: 0.9375rem;
+  color: var(--cor-tinta-2);
+}
+
+.ajudou b {
+  color: var(--cor-tinta);
+}

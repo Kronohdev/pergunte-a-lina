@@ -175,11 +175,13 @@ describe("POST /api/perguntar", () => {
         "manipulacao_detectada",
         "pergunta_id",
         "pose",
+        "relacionadas",
         "texto",
         "verificacao",
       ].sort(),
     );
     expect(corpo.acao).toBe("responder");
+    expect(corpo.relacionadas.length).toBeLessThanOrEqual(3);
     expect(corpo.encaminhamento).toBeNull();
     // Sem encaminhamento, o id é gerado na rota e o log é gravado depois, com esse id.
     expect(corpo.pergunta_id).toMatch(/^[0-9a-f-]{36}$/);

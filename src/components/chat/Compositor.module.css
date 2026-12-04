@@ -131,3 +131,98 @@
     font-size: 1rem;
   }
 }
+
+/* Microfone (só aparece se o navegador entende voz). */
+.mic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  margin-left: auto;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lavagem-ceu);
+  box-shadow: inset 0 0 0 2px var(--petroleo);
+  color: var(--petroleo-lo);
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.mic + .botao,
+.contador + .mic {
+  margin-left: 0;
+}
+
+.contador + .mic {
+  margin-left: 0;
+}
+
+.mic:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.mic:focus-visible {
+  outline: 3px solid var(--cor-tinta);
+  outline-offset: 3px;
+}
+
+.mic:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.micAtivo {
+  background: var(--coral);
+  color: var(--cor-tinta);
+  animation: pulsa 1.2s ease-in-out infinite;
+}
+
+@keyframes pulsa {
+  50% {
+    box-shadow:
+      inset 0 0 0 2px var(--petroleo),
+      0 0 0 6px rgb(255 122 77 / 0.3);
+  }
+}
+
+.ouvindo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 6px 0;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--cor-tinta);
+}
+
+.onda {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--coral-lo);
+  animation: piscar 1s ease-in-out infinite;
+}
+
+@keyframes piscar {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (min-width: 640px) {
+  .mic {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mic,
+  .micAtivo,
+  .onda {
+    animation: none;
+    transition: none;
+  }
+}

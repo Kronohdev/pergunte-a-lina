@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ViewTransition } from "react";
+import { ViewTransition, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import {
   DURACOES,
@@ -22,6 +22,8 @@ import { rotaFonte } from "@/lib/ui/navegacao";
 import { BilheteEncaminhamento } from "./BilheteEncaminhamento";
 import { TextoResposta } from "./TextoResposta";
 import { chaveCitacao } from "./sessaoConversa";
+import { BarraOpcoes } from "./opcoes/BarraOpcoes";
+import { Relacionadas } from "./opcoes/Relacionadas";
 import estilos from "./CartaoResposta.module.css";
 
 export interface CartaoRespostaProps {
@@ -31,6 +33,8 @@ export interface CartaoRespostaProps {
   ultima: boolean;
   animar: boolean;
   destacar: boolean;
+  /** Envia uma pergunta nova (mesmo fluxo das sugestões). */
+  onPerguntar: (pergunta: string) => void;
 }
 
 const POR_ACAO = {
@@ -95,8 +99,9 @@ function LinhaFonte({
 }
 
 /** Resposta da Lina: um único cartão claro (texto, fonte compacta, aviso e encaminhamento). */
-export function CartaoResposta({ troca, vigencias, nomes, ultima, animar, destacar }: CartaoRespostaProps) {
+export function CartaoResposta({ troca, vigencias, nomes, ultima, animar, destacar, onPerguntar }: CartaoRespostaProps) {
   const reduzir = useReducedMotion();
+  const [reescrito, setReescrito] = useState<string | null>(null);
   const r = troca.resposta;
   if (!r) return null;
 
@@ -105,6 +110,7 @@ export function CartaoResposta({ troca, vigencias, nomes, ultima, animar, destac
   const final = reduzir ? { opacity: 1 } : { opacity: 1, y: 0, scaleX: 1, scaleY: 1 };
 
   return (
+    <>
     <motion.article
       id={"resposta-" + troca.id}
       className={["papel", estilos.cartao, info.tom, ultima ? estilos.ultima : ""].filter(Boolean).join(" ")}
@@ -139,7 +145,14 @@ export function CartaoResposta({ troca, vigencias, nomes, ultima, animar, destac
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: DURACOES.media, delay: animar ? 0.12 : 0 }}
       >
-        <TextoResposta texto={r.texto} />
+        <motion.div
+          key={reescrito ?? "original"}
+          initial={reescrito !== null ? { opacity: 0, y: reduzir ? 0 : 4 } : false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: DURACOES.media }}
+        >
+          <TextoResposta texto={reescrito ?? r.texto} />
+        </motion.div>
       </motion.div>
 
       {r.aviso ? (
@@ -178,5 +191,10 @@ export function CartaoResposta({ troca, vigencias, nomes, ultima, animar, destac
 
       <ComoAEquipeTrabalhou equipe={r.equipe} />
     </motion.article>
+    <BarraOpcoes troca={troca} resposta={r} texto={reescrito ?? r.texto} onTexto={setReescrito} />
+    {ultima && r.relacionadas && r.relacionadas.length > 0 ? (
+      <Relacionadas perguntas={r.relacionadas} onPerguntar={onPerguntar} />
+    ) : null}
+    </>
   );
 }

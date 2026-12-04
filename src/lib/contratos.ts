@@ -557,6 +557,8 @@ export interface RespostaLina {
   verificacao: ResumoVerificacao;
   /** true se o detector (pergunta ou documentos) ou o modelo sinalizaram tentativa de manipulação. */
   manipulacao_detectada: boolean;
+  /** 0 a 3 próximas perguntas que a base sabe responder (sem LLM). Ausente em respostas antigas. */
+  relacionadas?: string[];
 }
 
 /** Resultado interno do núcleo (src/lib/nucleo/nucleo.ts). A rota o transforma em RespostaLina. */
@@ -718,6 +720,8 @@ export interface EntradaFilaPainel extends EntradaFila {
 
 export interface RespostaFilaAssessor {
   entradas: EntradaFilaPainel[];
+  /** Contagem de "ajudou?" das respostas (todas as sessões, só números). Ausente se a leitura falhar. */
+  feedback?: ResumoFeedback;
 }
 
 /** Corpo do POST /api/assessor/fila. */
@@ -1393,4 +1397,93 @@ export interface AvaliacaoPublica {
   resultados: PerguntaAvaliacaoPublica[];
   /** De onde veio: tabela avaliacoes ou arquivo em eval/resultados/. */
   fonte: "banco" | "arquivo";
+}
+
+
+// ===================================================================
+// Opções da resposta (03/12): reescrever, comparar versões, feedback,
+// relacionadas e glossário. Voz e comprovante são só do navegador.
+// ===================================================================
+
+/** "Explicar mais simples" / "mais detalhado": reescreve o texto com AS MESMAS citações. */
+export const ESTILOS_REESCRITA = ["simples", "detalhado"] as const;
+export type EstiloReescrita = (typeof ESTILOS_REESCRITA)[number];
+export const ROTA_REESCREVER = "/api/perguntar/reescrever";
+
+/** Corpo do POST /api/perguntar/reescrever. O servidor reconfere TODAS as citações na base antes de usar. */
+export interface PedidoReescrita {
+  pergunta: string;
+  data_referencia: DataISO;
+  /** Texto atual da resposta (o que será reescrito). */
+  texto: string;
+  /** Citações da resposta original (1 a 5). Qualquer uma que não confira na base = 400. */
+  citacoes: Citacao[];
+  estilo: EstiloReescrita;
+}
+
+export interface RespostaReescrita {
+  estilo: EstiloReescrita;
+  texto: string;
+  /** As mesmas citações, reconferidas. */
+  citacoes: Citacao[];
+}
+
+/** "E se fosse em outra data?": o mesmo item em todas as versões da família do documento. Sem LLM. */
+export const ROTA_COMPARAR = "/api/comparar"; // GET ?documento_id=...&item=7.2&data=2026-12-03
+
+export interface VersaoItemComparada {
+  documento_id: string;
+  versao: string;
+  titulo_documento: string;
+  vigencia_inicio: DataISO;
+  vigencia_fim: DataISO | null;
+  numero_item: string;
+  /** null quando o item não existe nessa versão. */
+  titulo_item: string | null;
+  texto: string | null;
+  /** true na versão que vale na data pedida. */
+  vigente_na_data: boolean;
+}
+
+export interface RespostaComparacao {
+  familia: string;
+  numero_item: string;
+  data_referencia: DataISO;
+  /** Em ordem cronológica de vigência. Só 1 versão = documento sem histórico. */
+  versoes: VersaoItemComparada[];
+  /** Frase curta e determinística, ex.: "Antes de 01/09/2026 o prazo era outro: veja a versão 1.0." ou null. */
+  resumo: string | null;
+}
+
+/** "Ajudou?": só quem fez a pergunta (mesma sessão de demo) pode avaliar. "nao_ajudou" encaminha ao assessor. */
+export const VALORES_FEEDBACK = ["ajudou", "nao_ajudou"] as const;
+export type ValorFeedback = (typeof VALORES_FEEDBACK)[number];
+export const ROTA_FEEDBACK = "/api/feedback";
+
+export interface PedidoFeedback {
+  pergunta_id: string;
+  valor: ValorFeedback;
+}
+
+export interface RespostaFeedback {
+  ok: true;
+  /** Preenchido quando valor = "nao_ajudou" e a pergunta entrou na fila (motivo "pedido_usuario"). */
+  encaminhamento: { fila_id: string; protocolo: string } | null;
+}
+
+export interface ResumoFeedback {
+  ajudou: number;
+  nao_ajudou: number;
+}
+
+/** Glossário embutido: termos destacados no texto da resposta. Dados em src/lib/glossario.ts (FICTÍCIO). */
+export interface TermoGlossario {
+  /** Forma exibida, ex.: "cotista". */
+  termo: string;
+  /** Formas que casam no texto (minúsculas, com acento), ex.: ["cotista", "cotistas"]. */
+  variantes: string[];
+  /** Explicação curta (até ~160 caracteres), em português simples, sem recomendar nada. */
+  explicacao: string;
+  /** Item da base de onde a explicação vem, se houver. */
+  fonte: { documento_id: string; numero_item: string } | null;
 }
