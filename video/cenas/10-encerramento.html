@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 10 · Encerramento</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="tokens-massa.css">
+<link rel="stylesheet" href="comum.css">
+<style>
+  .cena { background: radial-gradient(70% 60% at 50% 100%, #ffe3b0 0%, rgb(255 227 176 / 0) 70%), var(--cor-creme); }
+  #painel { left: 60px; top: 56px; width: 1800px; height: 850px; border-radius: 52px 46px 56px 44px / 48px 56px 44px 52px; transform-origin: 50% 100%; overflow: hidden; }
+  #painel .mancha1 { position: absolute; left: 980px; top: -280px; width: 900px; height: 900px; border-radius: 50%; background: radial-gradient(closest-side, rgb(43 118 129 / .75), rgb(43 118 129 / 0)); }
+  #painel .mancha2 { position: absolute; left: -200px; top: 520px; width: 800px; height: 600px; border-radius: 50%; background: radial-gradient(closest-side, rgb(7 58 67 / .55), rgb(7 58 67 / 0)); }
+
+  #sobre { left: 150px; top: 112px; font-size: 24px; color: var(--manteiga); }
+  #tit { left: 140px; top: 150px; font-size: 208px; line-height: .96; color: #fff; }
+  #tit .l2 { display: block; margin-left: 120px; }
+  #tit em { color: var(--manteiga); }
+  #tit .ponto { color: var(--coral); font-style: normal; }
+
+  .url { left: 150px; padding: 14px 40px 18px 28px; display: flex; align-items: center; gap: 24px; font-weight: 700; transform-origin: 0 50%; }
+  .url svg { width: 56px; height: 56px; flex: none; }
+  .url .rot { display: block; font-family: var(--fonte-mono); font-size: 17px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; opacity: .8; margin-bottom: 2px; }
+  .url .txt { font-size: 46px; line-height: 1.05; letter-spacing: -.01em; }
+  #u1 { top: 590px; }
+  #u2 { top: 740px; }
+  #u2 .txt { font-size: 40px; }
+
+  #chao { left: 1260px; top: 880px; width: 560px; height: 70px; }
+  #lina { left: 1200px; top: -20px; width: 640px; height: 960px; transform-origin: 50% 100%; }
+  #lina img { width: 640px; height: 960px; }
+
+  #bolha { isolation: isolate; left: 960px; top: 140px; padding: 20px 36px; font-size: 46px; font-weight: 700; border-radius: 40px 40px 14px 40px / 38px 36px 14px 38px; transform-origin: 100% 100%; }
+  #bolha::after { content: ""; position: absolute; right: 40px; bottom: -20px; width: 40px; height: 40px; background: var(--cor-papel); transform: rotate(45deg) skew(10deg,10deg); border-radius: 0 0 14px 0; z-index: -1; }
+
+  #rodape { left: 60px; top: 936px; width: 1800px; height: 88px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; font-size: 25px; transform-origin: 50% 100%; }
+  #rodape .fic { background: var(--cor-tinta); color: var(--manteiga); padding: 8px 20px; border-radius: 12px; font-size: 21px; }
+  #rodape .tx { color: var(--cor-tinta-2); font-size: 27px; font-weight: 700; }
+  #rodape .ev { font-size: 20px; color: var(--cor-tinta-2); }
+
+  .conf { left: 0; top: 0; position: absolute; z-index: 30; }
+</style>
+</head>
+<body>
+<div class="cena">
+  <div id="painel" class="abs bloco cor-petroleo"><div class="mancha1"></div><div class="mancha2"></div></div>
+
+  <div id="sobre" class="abs mono">Teste agora · sem cadastro, sem login</div>
+  <h1 id="tit" class="abs disp"><span id="l1">Pergunte</span><span class="l2" id="l2">à <em>Lina</em><span class="ponto">.</span></span></h1>
+
+  <div id="u1" class="abs peca cor-coral url">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1c2a30" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c3 3 3 16.500 0 19M12 2.5c-3 3-3 16.500 0 19"/></svg>
+    <div><span class="rot">Demo pública</span><span class="txt">pergunte-a-lina.vercel.app</span></div>
+  </div>
+  <div id="u2" class="abs peca cor-creme url">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#1c2a30" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>
+    <div><span class="rot">Código no GitHub</span><span class="txt">github.com/Kronohdev/pergunte-a-lina</span></div>
+  </div>
+
+  <div id="chao" class="abs chao"></div>
+  <div id="lina" class="abs"><img class="lina" src="../../public/lina/lina-ola.webp" alt=""></div>
+  <div id="bolha" class="abs papel">Obrigada por assistir!</div>
+
+  <div id="rodape" class="abs papel mono">
+    <span class="fic">Dados fictícios</span>
+    <span class="tx" style="font-family:var(--fonte-texto);letter-spacing:0;text-transform:none">a Lina explica, não recomenda investimentos</span>
+    <span class="ev">Hacklab Glina 2026 · Desafio D-7</span>
+  </div>
+  <div id="confete"></div>
+  <div class="grao"></div>
+</div>
+
+<script src="motor.js"></script>
+<script>
+  const { T, S, F, I, flutua, dividir, osc } = M;
+  const $ = (s) => document.querySelector(s);
+
+  T("#painel", { y: [260, 0], s: [0.9, 1], o: [0, 1] }, 0.1, 1.3, "mola");
+  T("#painel", { o: [0, 1] }, 0.1, 0.3, "out");
+
+  T("#chao", { o: [0, 1] }, 1.0, 0.8, "out");
+  T("#lina", { x: [520, 0], s: [0.85, 1], o: [0, 1], r: [6, 0] }, 0.7, 1.4, "boing");
+  T("#lina", { o: [0, 1] }, 0.7, 0.3, "out");
+  I("#lina", (t) => ({ r: t > 2.2 ? 2.2 * Math.sin((t - 2.2) * 3.4) * Math.min(1, (t - 2.2) / 0.8) : 0, s: 0.007 * Math.sin(t * 2) }));
+  osc("#lina", 5.3, 1.1, { y: 26, freq: 1.5 });
+
+  T("#sobre", { x: [-40, 0], o: [0, 1] }, 1.1, 0.7, "suave");
+  const L1 = dividir("#l1", { letras: true }), L2 = dividir("#l2", { letras: true });
+  const sorteio = (i) => ((i * 53) % 29) / 29 - 0.5;
+  L1.forEach((el, i) => { el.style.transformOrigin = "50% 100%"; T(el, { y: [200, 0], r: [sorteio(i) * 40, 0], s: [0.5, 1] }, 1.4 + i * 0.055, 0.95, "mola"); T(el, { o: [0, 1] }, 1.4 + i * 0.055, 0.2, "out"); });
+  L2.forEach((el, i) => {
+    el.style.transformOrigin = "50% 100%";
+    const ponto = i === L2.length - 1;
+    const a = ponto ? 2.9 : 1.9 + i * 0.07;
+    T(el, { y: [ponto ? -420 : 200, 0], r: [ponto ? 0 : sorteio(i + 3) * 40, 0], s: [ponto ? 0.2 : 0.5, 1] }, a, ponto ? 1.1 : 0.95, ponto ? "quica" : "mola");
+    T(el, { o: [0, 1] }, a, 0.2, "out");
+  });
+
+  T("#u1", { x: [-260, 0], s: [0.6, 1], o: [0, 1] }, 3.5, 0.9, "boing");
+  T("#u1", { o: [0, 1] }, 3.5, 0.2, "out");
+  T("#u2", { x: [-260, 0], s: [0.6, 1], o: [0, 1] }, 4.3, 0.9, "boing");
+  T("#u2", { o: [0, 1] }, 4.3, 0.2, "out");
+  flutua("#u1", 3, 4, 0); flutua("#u2", 3, 4.4, 1.5);
+
+  T("#bolha", { s: [0, 1], r: [8, 3], o: [0, 1] }, 5.6, 0.8, "boing");
+  T("#bolha", { o: [0, 1] }, 5.6, 0.15, "out");
+  I("#bolha", (t) => (t > 5.6 ? { y: 5 * Math.sin(t * 2.4) } : null));
+
+  T("#rodape", { y: [140, 0], o: [0, 1] }, 6.2, 0.9, "mola");
+  T("#rodape", { o: [0, 1] }, 6.2, 0.25, "out");
+
+  // confete de massinha (determinístico)
+  const cores = ["#ffd45c", "#ff7a4d", "#7edbb8", "#b8a1f5", "#a9dcdd", "#ffb08f"];
+  const cf = $("#confete");
+  const N = 34;
+  const parts = [];
+  for (let i = 0; i < N; i++) {
+    const d = document.createElement("i");
+    const tam = 16 + ((i * 7) % 5) * 5;
+    const forma = i % 3;
+    d.className = "conf";
+    d.style.cssText = `width:${tam}px;height:${forma === 1 ? tam * 0.6 : tam}px;border-radius:${forma === 0 ? "50%" : forma === 1 ? "999px" : "6px"};background:radial-gradient(circle at 35% 30%, #fff8, ${cores[i % cores.length]} 55%);box-shadow:0 3px 0 rgb(0 0 0 / .18)`;
+    cf.appendChild(d);
+    const ang = -Math.PI / 2 + (((i * 37) % 100) / 100 - 0.5) * 2.5;
+    const v = 520 + ((i * 53) % 100) * 6.5;
+    parts.push({ d, vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, w: (((i * 29) % 100) / 100 - 0.5) * 900 });
+  }
+  const T0 = 3.9, G = 1500;
+  F(T0, 2.6, "lin", (p, raw, t) => {
+    const tt = (t - T0);
+    parts.forEach((q) => {
+      if (tt < 0) { q.d.style.opacity = 0; return; }
+      const x = 840 + q.vx * tt, y = 560 + q.vy * tt + 0.5 * G * tt * tt;
+      q.d.style.opacity = String(Math.max(0, Math.min(1, (1 - raw) * 3)));
+      q.d.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(q.w * tt).toFixed(1)}deg)`;
+    });
+  });
+
+  M.iniciar(10, 9.0);
+</script>
+</body>
+</html>

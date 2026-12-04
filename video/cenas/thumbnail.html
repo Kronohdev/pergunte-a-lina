@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Thumbnail do YouTube (1280x720)</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="tokens-massa.css">
+<link rel="stylesheet" href="comum.css">
+<style>
+  html, body { width: 1280px; height: 720px; }
+  .cena { width: 1280px; height: 720px; background: radial-gradient(55% 70% at 78% 48%, #fff3c4 0%, rgb(255 243 196 / 0) 70%), radial-gradient(80% 80% at 0% 100%, #f7b634 0%, rgb(247 182 52 / 0) 60%), linear-gradient(180deg, #ffd866, #ffcb45); }
+  h1 { left: 62px; top: 84px; font-size: 178px; line-height: .96; color: var(--cor-tinta); }
+  h1 .l2 { display: block; margin-left: 76px; }
+  h1 em { color: var(--petroleo); }
+  h1 .ponto { color: var(--coral-tinta); font-style: normal; }
+  #fio { left: 68px; top: 438px; width: 500px; height: 7px; border-radius: 4px; background: var(--cor-tinta); }
+  #sub { left: 66px; top: 478px; padding: 18px 36px 22px; font-size: 44px; font-weight: 700; line-height: 1.08; transform: rotate(-2deg); transform-origin: 0 50%; }
+  #sub small { display: block; font-family: var(--fonte-mono); font-size: 17px; letter-spacing: .12em; text-transform: uppercase; color: var(--manteiga); margin-bottom: 4px; font-weight: 600; }
+  #selo { left: 70px; top: 636px; font-size: 20px; color: var(--manteiga-tinta); }
+  #ped1 { left: 786px; top: 588px; width: 440px; height: 100px; border-radius: 50%; }
+  #ped2 { left: 814px; top: 570px; width: 384px; height: 80px; border-radius: 50%; }
+  #lina { left: 786px; top: 20px; width: 460px; height: 690px; }
+  #lina img { width: 460px; height: 690px; }
+  #ped1::after, #ped2::after { display: none; }
+  #bolha { left: 770px; top: 28px; padding: 14px 26px 16px; font-size: 34px; font-weight: 700; line-height: 1.1; transform: rotate(-4deg); }
+  #bolha small { display: block; font-family: var(--fonte-mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; opacity: .85; margin-bottom: 2px; font-weight: 600; }
+  #fonte { left: 1098px; top: 40px; white-space: nowrap; padding: 12px 22px 14px; font-size: 22px; color: var(--menta-tinta); transform: rotate(4deg); display: flex; gap: 10px; align-items: center; }
+  #fonte svg { width: 28px; height: 28px; }
+</style>
+</head>
+<body>
+<div class="cena">
+  <div class="abs bola cor-coral" style="left:560px;top:520px;width:130px;height:130px"></div>
+  <div class="abs anel cor-menta" style="left:1130px;top:420px;width:150px;height:150px"></div>
+  <div class="abs bola cor-lilas" style="left:1180px;top:290px;width:60px;height:60px"></div>
+
+  <h1 class="abs disp"><span>Pergunte</span><span class="l2">à <em>Lina</em><span class="ponto">.</span></span></h1>
+  <div id="fio" class="abs"></div>
+  <div id="sub" class="abs peca cor-petroleo"><small>Hacklab Glina · Desafio D-7</small>Compliance que fala português</div>
+
+  <div id="ped1" class="abs peca cor-petroleo"></div>
+  <div id="ped2" class="abs peca cor-petroleo" style="filter:brightness(1.12)"></div>
+  <div class="abs chao" style="left:820px;top:588px;width:380px;height:60px"></div>
+  <div id="lina" class="abs"><img class="lina" src="../../public/lina/lina-ola.webp" alt=""></div>
+  <div id="bolha" class="abs peca cor-coral"><small>Você</small>Posso resgatar<br>antes de 30 dias?</div>
+  <div id="selo" class="abs mono">dados fictícios · a Lina explica, não recomenda</div>
+  <div class="grao"></div>
+</div>
+<script>
+  window.irPara = () => {};
+  Promise.all([document.fonts.ready, ...[...document.images].map((im) => im.decode().catch(() => {}))]).then(() => { window.__pronto = true; });
+</script>
+</body>
+</html>

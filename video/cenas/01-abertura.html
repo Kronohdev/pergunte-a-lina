@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 01 · Abertura</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="tokens-massa.css">
+<link rel="stylesheet" href="comum.css">
+<style>
+  .cena { background: radial-gradient(70% 90% at 0% 100%, #ffe9c4 0%, rgb(255 233 196 / 0) 70%), var(--cor-creme); }
+  #palco { left: 900px; top: -80px; width: 1240px; height: 1240px; border-radius: 50%;
+    background: radial-gradient(60% 60% at 40% 34%, #fff3c4 0%, #ffd866 48%, #f7b634 100%);
+    box-shadow: inset -40px -60px 90px -40px rgb(227 165 34 / .7), inset 30px 40px 80px -30px rgb(255 255 255 / .6); }
+  #onda { left: 1500px; top: 60px; width: 560px; height: 560px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / .55), rgb(255 255 255 / 0)); }
+
+  #ped1 { left: 1100px; top: 905px; width: 640px; height: 150px; border-radius: 50%; }
+  #ped2 { left: 1140px; top: 878px; width: 560px; height: 118px; border-radius: 50%; }
+  #chao { left: 1160px; top: 905px; width: 520px; height: 80px; }
+  #linaBox { left: 1128px; top: 118px; width: 556px; height: 834px; transform-origin: 50% 100%; }
+  #linaBox img { width: 556px; height: 834px; }
+
+  h1 { position: absolute; left: 104px; top: 128px; font-size: 236px; line-height: .99; color: var(--cor-tinta); }
+  h1 .l2 { display: block; margin-left: 150px; }
+  h1 em { color: var(--petroleo); padding-right: 6px; }
+  h1 .ponto { color: var(--coral-tinta); font-style: normal; }
+
+  #fio { left: 112px; top: 650px; width: 700px; height: 8px; background: var(--cor-tinta); border-radius: 4px; transform-origin: 0 50%; }
+  #sub { left: 108px; top: 700px; font-size: 66px; font-weight: 700; line-height: 1.12; letter-spacing: -.01em; width: 900px; }
+  #sub .marca { position: relative; isolation: isolate; white-space: nowrap; }
+  #sub .mk { position: absolute; left: -12px; right: -12px; top: 22%; bottom: -2%; background: var(--manteiga); border-radius: 18px 12px 20px 10px; z-index: -1; transform-origin: 0 50%; box-shadow: 0 6px 0 var(--manteiga-lo); }
+
+  #selo { left: 112px; top: 905px; padding: 20px 34px 20px 26px; font-size: 25px; transform-origin: 0 50%; display: flex; align-items: center; gap: 16px; }
+  #selo .est { width: 40px; height: 40px; }
+
+  #bolha { isolation: isolate; left: 1100px; top: 62px; padding: 20px 34px; font-size: 44px; font-weight: 700; transform-origin: 10% 100%; border-radius: 36px 40px 38px 14px / 36px 32px 38px 14px; }
+  #bolha::after { content: ""; position: absolute; left: 34px; bottom: -22px; width: 44px; height: 44px; background: var(--cor-papel); transform: rotate(45deg) skew(10deg,10deg); border-radius: 0 0 14px 0; z-index: -1; }
+
+  #ped1::after, #ped2::after { display: none; }
+</style>
+</head>
+<body>
+<div class="cena" id="cena">
+  <div id="palco" class="abs"></div>
+  <div id="onda" class="abs"></div>
+
+  <div id="bolaCoral" class="abs bola cor-coral" style="left:940px;top:786px;width:210px;height:210px"></div>
+  <div id="anelMenta" class="abs anel cor-menta" style="left:1620px;top:520px;width:250px;height:250px"></div>
+  <div id="bolaLilas" class="abs bola cor-lilas" style="left:1560px;top:150px;width:120px;height:120px"></div>
+  <div id="bolaCeu" class="abs bola cor-ceu" style="left:1028px;top:300px;width:78px;height:78px"></div>
+  <div id="bolaPeso" class="abs bola cor-pessego" style="left:1790px;top:880px;width:96px;height:96px"></div>
+
+  <div id="ped1" class="abs peca cor-petroleo"></div>
+  <div id="ped2" class="abs peca cor-petroleo" style="filter:brightness(1.12)"></div>
+  <div id="chao" class="abs chao"></div>
+  <div id="linaBox" class="abs"><img class="lina" src="../../public/lina/lina-ola.webp" alt=""></div>
+
+  <h1 class="disp"><span class="l1" id="l1">Pergunte</span><span class="l2" id="l2">à <em>Lina</em><span class="ponto">.</span></span></h1>
+  <div id="fio" class="abs"></div>
+  <div id="sub" class="abs">Compliance que <span class="marca"><i class="mk" id="mk"></i>fala português</span></div>
+
+  <div id="selo" class="abs peca cor-petroleo mono">
+    <svg class="est" viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="#ffd45c" stroke="#e3a522" stroke-width="1.2" stroke-linejoin="round"/></svg>
+    <span>Hacklab Glina 2026 · Desafio D-7</span>
+  </div>
+
+  <div id="bolha" class="abs papel">Oi! Eu sou a Lina.</div>
+  <div class="grao"></div>
+</div>
+
+<script src="motor.js"></script>
+<script>
+  const { T, S, F, I, flutua, dividir } = M;
+  const $ = (s) => document.querySelector(s);
+
+  // Palco e formas de massinha
+  T("#palco", { s: [0, 1], o: [0, 1] }, 0.1, 1.6, "suaveMola");
+  T("#onda", { s: [0.3, 1], o: [0, 1] }, 0.5, 1.6, "suave");
+  T("#bolaCoral", { y: [-1100, 0], o: [1, 1] }, 0.55, 1.15, "quica");
+  T("#bolaCoral", { sx: [1, 1] }, 0.55, 0.1);
+  T("#anelMenta", { s: [0, 1], r: [-120, 0] }, 1.0, 1.2, "mola");
+  T("#bolaLilas", { s: [0, 1] }, 1.25, 0.9, "boing");
+  T("#bolaCeu", { s: [0, 1] }, 1.5, 0.9, "boing");
+  T("#bolaPeso", { y: [-900, 0] }, 1.35, 1.0, "quica");
+  flutua("#anelMenta", 12, 5, 0.4, 5);
+  flutua("#bolaLilas", 16, 4.2, 1.1);
+  flutua("#bolaCeu", 10, 3.6, 2.2);
+  flutua("#bolaPeso", 8, 4.8, 0.2);
+
+  // Pedestal e Lina
+  T("#ped1", { sx: [0, 1], o: [0, 1] }, 0.75, 1.0, "mola");
+  T("#ped2", { sx: [0, 1], o: [0, 1] }, 0.95, 1.0, "mola");
+  T("#chao", { o: [0, 1] }, 1.3, 0.8, "out");
+  T("#linaBox", { s: [0.25, 1], y: [160, 0], o: [0, 1] }, 1.25, 1.25, "boing");
+  T("#linaBox", { o: [0, 1] }, 1.25, 0.25, "out");
+  I("#linaBox", (t) => ({ r: t > 2.4 ? 1.8 * Math.sin((t - 2.4) * 3.6) * Math.min(1, (t - 2.4) / 0.8) : 0, s: 0.008 * Math.sin(t * 2.1) }));
+
+  // Balão de saudação
+  T("#bolha", { s: [0, 1], r: [-8, -3] }, 2.4, 0.8, "boing");
+  T("#bolha", { s: 0, o: [1, 0] }, 5.4, 0.45, "in");
+  I("#bolha", (t) => (t > 2.4 && t < 5.5 ? { y: 6 * Math.sin(t * 3) } : null));
+
+  // Título cinético
+  const L1 = dividir("#l1", { letras: true });
+  const L2 = dividir("#l2", { letras: true });
+  const sorteio = (i) => ((i * 53) % 29) / 29 - 0.5; // determinístico
+  L1.forEach((el, i) => {
+    el.style.transformOrigin = "50% 100%";
+    T(el, { y: [190, 0], r: [sorteio(i) * 40, 0], s: [0.5, 1], o: [0, 1] }, 1.55 + i * 0.055, 0.95, "mola");
+    T(el, { o: [0, 1] }, 1.55 + i * 0.055, 0.2, "out");
+  });
+  L2.forEach((el, i) => {
+    el.style.transformOrigin = "50% 100%";
+    const ponto = i === L2.length - 1;
+    T(el, { y: [ponto ? -380 : 190, 0], r: [ponto ? 0 : sorteio(i + 3) * 40, 0], s: [ponto ? 0.2 : 0.5, 1], o: [0, 1] }, (ponto ? 3.15 : 2.0) + i * 0.07, ponto ? 1.1 : 0.95, ponto ? "quica" : "mola");
+    T(el, { o: [0, 1] }, (ponto ? 3.15 : 2.0) + i * 0.07, 0.2, "out");
+  });
+
+  // Fio, subtítulo e selo
+  T("#fio", { sx: [0, 1] }, 3.5, 0.9, "suave");
+  const sub = dividir("#sub");
+  S(sub, { y: [60, 0], o: [0, 1], r: [4, 0] }, 4.0, 0.7, "mola", 0.12);
+  S(sub, { o: [0, 1] }, 4.0, 0.25, "out", 0.12);
+  T("#mk", { sx: [0, 1] }, 5.3, 0.7, "suave");
+  T("#selo", { s: [2.6, 1], r: [14, -3], o: [0, 1] }, 6.6, 0.7, "mola");
+  T("#selo", { o: [0, 1] }, 6.6, 0.15, "out");
+  T("#selo", { y: 0 }, 6.6, 0.1);
+
+  M.iniciar(12, 10);
+</script>
+</body>
+</html>

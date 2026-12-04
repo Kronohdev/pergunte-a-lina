@@ -22,3 +22,9 @@ next-env.d.ts
 coverage/
 npm-debug.log*
 __pycache__/
+
+# vídeo: saídas pesadas
+video/render/
+video/frames/
+video/audio/
+video/capturas-brutas/

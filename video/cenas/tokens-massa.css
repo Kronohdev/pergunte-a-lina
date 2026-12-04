@@ -1,0 +1,114 @@
+/* Cenas do vídeo: tokens e massinha copiados de src/styles/tokens.css e massa.css (v2). */
+:root {
+  /* Neutros */
+  --cor-tinta: #1c2a30;
+  --cor-tinta-2: #3d4a50;
+  --cor-creme: #fff6e3;
+  --cor-papel: #fffcf5;
+  --cor-papel-borda: #e9dcc0;
+  --cor-papel-linha: #efe4cc;
+
+  /* Massinha: c (corpo), hi (luz), fim (parada mais escura com texto), lo (espessura e sombra) */
+  --petroleo: #0f5f6b; --petroleo-hi: #2b7681; --petroleo-fim: #0b4e58; --petroleo-lo: #073a43;
+  --coral: #ff7a4d; --coral-hi: #ffb08f; --coral-fim: #f26b41; --coral-lo: #d9502a;
+  --manteiga: #ffd45c; --manteiga-hi: #ffefb0; --manteiga-fim: #f1bd3f; --manteiga-lo: #e3a522;
+  --lilas: #b8a1f5; --lilas-hi: #e1d7ff; --lilas-fim: #a68aea; --lilas-lo: #8466db;
+  --menta: #7edbb8; --menta-hi: #c2f5e1; --menta-fim: #5bc59f; --menta-lo: #38ae85;
+  --ceu: #a9dcdd; --ceu-hi: #ddf3f2; --ceu-fim: #93d0d2; --ceu-lo: #5ea9ac;
+  --pessego: #ffcfb6; --pessego-hi: #ffeadf; --pessego-fim: #ffc2a3; --pessego-lo: #e9967a;
+  --creme-massa: #fff3d1; --creme-massa-hi: #fffdf6; --creme-massa-fim: #fff3d1; --creme-massa-lo: #ebcb8a;
+  --framboesa-claro: #ffe3ec; --framboesa-claro-hi: #fff4f7; --framboesa-claro-fim: #ffd6e3; --framboesa-claro-lo: #e9a3bb;
+  --framboesa: #c7245b; --framboesa-hi: #ff8fb1; --framboesa-lo: #8f1640;
+
+  /* Tintas de destaque sobre claro */
+  --coral-tinta: #b23a16;
+  --manteiga-tinta: #5a3510;
+  --tijolo: #962a0c;
+  --lilas-tinta: #4b3b7a;
+  --menta-tinta: #0b4a53;
+
+  /* Lavagens de capítulo */
+  --lavagem-manteiga: #fff0c2;
+  --lavagem-pessego: #ffe9dc;
+  --lavagem-ceu: #dcefef;
+  --lavagem-menta: #ddf7ec;
+  --lavagem-lilas: #eee8ff;
+  --lavagem-framboesa: #ffe3ec;
+
+  /* Console de segurança */
+  --noite: #0e2229;
+  --noite-2: #16323a;
+  --noite-texto: #e8f1ef;
+  --noite-texto-2: #a9c3c0;
+
+
+  /* Tipos */
+
+  /* Raios (celular: variante menor do bloco) */
+
+  /* Espaços */
+
+  /* Grid */
+
+  /* Grão de massinha (um único body::before) */
+
+  /* Camadas */
+}
+/* ---- Cores de massinha ---- */
+.cor-petroleo { --c: var(--petroleo); --hi: var(--petroleo-hi); --fim: var(--petroleo-fim); --lo: var(--petroleo-lo); color: #fff; }
+.cor-coral { --c: var(--coral); --hi: var(--coral-hi); --fim: var(--coral-fim); --lo: var(--coral-lo); color: var(--cor-tinta); }
+.cor-manteiga { --c: var(--manteiga); --hi: var(--manteiga-hi); --fim: var(--manteiga-fim); --lo: var(--manteiga-lo); color: var(--cor-tinta); }
+.cor-lilas { --c: var(--lilas); --hi: var(--lilas-hi); --fim: var(--lilas-fim); --lo: var(--lilas-lo); color: var(--cor-tinta); }
+.cor-menta { --c: var(--menta); --hi: var(--menta-hi); --fim: var(--menta-fim); --lo: var(--menta-lo); color: var(--cor-tinta); }
+.cor-ceu { --c: var(--ceu); --hi: var(--ceu-hi); --fim: var(--ceu-fim); --lo: var(--ceu-lo); color: var(--cor-tinta); }
+.cor-pessego { --c: var(--pessego); --hi: var(--pessego-hi); --fim: var(--pessego-fim); --lo: var(--pessego-lo); color: var(--cor-tinta); }
+.cor-creme { --c: var(--creme-massa); --hi: var(--creme-massa-hi); --fim: var(--creme-massa-fim); --lo: var(--creme-massa-lo); color: var(--cor-tinta); }
+.cor-framboesa-claro { --c: var(--framboesa-claro); --hi: var(--framboesa-claro-hi); --fim: var(--framboesa-claro-fim); --lo: var(--framboesa-claro-lo); color: var(--cor-tinta); }
+.cor-papel { --c: var(--cor-papel); --hi: var(--cor-papel); --fim: var(--cor-papel); --lo: var(--cor-papel-borda); color: var(--cor-tinta); }
+.cor-noite { --c: #16323a; --hi: #21454e; --fim: #16323a; --lo: #08161b; color: var(--noite-texto); }
+
+/* ---- Nível 0 · papel ---- */
+.papel {
+  background: var(--cor-papel);
+  color: var(--cor-tinta);
+  border-radius: var(--raio-bloco);
+  box-shadow: inset 0 0 0 1.5px rgb(28 42 48 / 0.1), 0 4px 0 var(--cor-papel-borda),
+    0 18px 28px -22px rgb(90 53 16 / 0.35);
+}
+
+/* ---- Nível 1 · bloco ---- */
+.bloco {
+  position: relative;
+  border-radius: var(--raio-bloco);
+  background: radial-gradient(140% 130% at 22% 12%, var(--hi) 0%, var(--c) 46%, var(--fim) 100%);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.45),
+    inset 0 -5px 0 color-mix(in srgb, var(--lo) 45%, transparent),
+    0 6px 0 -1px var(--lo),
+    0 22px 30px -18px color-mix(in srgb, var(--lo) 80%, transparent);
+}
+
+/* ---- Nível 2 · peça ---- */
+.peca {
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--raio-peca);
+  background: radial-gradient(130% 120% at 28% 18%, var(--hi) 0%, var(--c) 42%, var(--fim) 100%);
+  box-shadow: inset 0 2px 1px rgb(255 255 255 / 0.6),
+    inset 8px 10px 18px -10px rgb(255 255 255 / 0.55),
+    inset -10px -14px 22px -12px var(--lo),
+    0 6px 0 -1px color-mix(in srgb, var(--lo) 85%, #000),
+    0 24px 30px -16px color-mix(in srgb, var(--lo) 85%, transparent);
+}
+
+.peca::after {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 6px;
+  width: min(30%, 80px);
+  height: min(30%, 12px);
+  border-radius: 50%;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.8), rgb(255 255 255 / 0));
+}

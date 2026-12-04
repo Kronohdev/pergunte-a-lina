@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 08 · Os números</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="tokens-massa.css">
+<link rel="stylesheet" href="comum.css">
+<style>
+  .cena { background: radial-gradient(60% 70% at 100% 100%, #fff0c2 0%, rgb(255 240 194 / 0) 70%), radial-gradient(50% 60% at 0% 0%, #c9f1e0 0%, rgb(201 241 224 / 0) 70%), var(--lavagem-menta); }
+
+  #sobre { left: 92px; top: 52px; font-size: 20px; color: var(--menta-tinta); }
+  #tit { left: 90px; top: 84px; font-size: 92px; line-height: 1; white-space: nowrap; }
+  #tit em { color: var(--menta-tinta); }
+  #avatar { left: 1706px; top: 36px; width: 138px; height: 138px; border-radius: var(--raio-seixo); overflow: hidden; }
+  #avatar img { width: 138px; height: 138px; object-fit: cover; }
+
+  #hero { left: 90px; top: 236px; width: 780px; height: 790px; transform-origin: 50% 100%; }
+  #aneis { position: absolute; left: 150px; top: 14px; width: 480px; height: 480px; }
+  #centro { position: absolute; left: 150px; top: 14px; width: 480px; height: 480px; display: grid; place-content: center; text-align: center; }
+  #centro .n { font-family: var(--fonte-display); font-weight: 800; font-variation-settings: "opsz" 144, "SOFT" 100; font-size: 108px; letter-spacing: -.04em; line-height: .9; color: #fff; white-space: nowrap; }
+  #centro .n b { color: var(--manteiga); font-weight: 800; }
+  #centro .r { margin-top: 10px; font-size: 22px; color: #bfe6e2; }
+  #bolinhas { position: absolute; left: 40px; top: 540px; width: 700px; display: grid; grid-template-columns: repeat(17, 32px); justify-content: space-between; gap: 14px 0; justify-items: center; }
+  #bolinhas i { width: 32px; height: 32px; border-radius: 50%; display: block; background: radial-gradient(circle at 35% 30%, var(--menta-hi), var(--menta) 55%, var(--menta-lo)); box-shadow: inset 0 -3px 0 var(--menta-lo); }
+  #nota { position: absolute; left: 0; right: 0; top: 686px; text-align: center; font-size: 22px; color: #bfe6e2; }
+
+  .kpi { width: 450px; height: 385px; padding: 30px 36px; transform-origin: 50% 100%; }
+  .kpi .rot { font-size: 19px; opacity: .85; }
+  .kpi .num { margin-top: 6px; font-family: var(--fonte-display); font-weight: 800; font-variation-settings: "opsz" 144, "SOFT" 100; font-size: 150px; line-height: .95; letter-spacing: -.04em; white-space: nowrap; color: var(--cor-tinta); }
+  .kpi .num small { font-size: 62px; font-weight: 700; letter-spacing: -.02em; }
+  .kpi .leg { font-size: 36px; font-weight: 700; line-height: 1.12; margin-top: 8px; }
+  .kpi .viz { position: absolute; left: 36px; right: 36px; bottom: 30px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .m-bol i { width: 20px; height: 20px; border-radius: 50%; display: block; background: radial-gradient(circle at 35% 30%, #fff, var(--menta-fim) 50%, var(--menta-lo)); }
+  .m-qua i { width: 34px; height: 34px; border-radius: 10px; display: block; background: radial-gradient(circle at 35% 30%, var(--lilas-hi), var(--lilas) 55%, var(--lilas-lo)); box-shadow: inset 0 -3px 0 var(--lilas-lo); }
+  .m-esc svg { width: 54px; height: 54px; display: block; filter: drop-shadow(0 4px 0 var(--framboesa-lo)); }
+  #relogio { position: absolute; right: 30px; top: 30px; width: 124px; height: 124px; }
+</style>
+</head>
+<body>
+<div class="cena">
+  <div id="sobre" class="abs mono">Avaliação pública · conjunto de desenvolvimento (34 perguntas) · dados fictícios</div>
+  <h2 id="tit" class="abs disp">Avaliação pública, <em>pergunta a pergunta.</em></h2>
+  <div id="avatar" class="abs peca cor-coral"><img src="../../public/lina/lina-rosto.webp" alt=""></div>
+
+  <div id="hero" class="abs bloco cor-petroleo">
+    <svg id="aneis" viewBox="0 0 480 480">
+      <g fill="none" stroke-linecap="round" transform="rotate(-90 240 240)">
+        <circle cx="240" cy="240" r="226" stroke="rgba(255,255,255,.1)" stroke-width="22"/>
+        <circle cx="240" cy="240" r="194" stroke="rgba(255,255,255,.1)" stroke-width="22"/>
+        <circle cx="240" cy="240" r="162" stroke="rgba(255,255,255,.1)" stroke-width="22"/>
+        <circle id="r1" cx="240" cy="240" r="226" stroke="#7edbb8" stroke-width="22"/>
+        <circle id="r2" cx="240" cy="240" r="194" stroke="#e1d7ff" stroke-width="22"/>
+        <circle id="r3" cx="240" cy="240" r="162" stroke="#ffd45c" stroke-width="22"/>
+      </g>
+    </svg>
+    <div id="centro"><div class="n tab"><span id="n34">0</span><b>/34</b></div><div class="r">acerto geral</div></div>
+    <div id="bolinhas"></div>
+    <div id="nota" class="mono">cada bolinha é uma pergunta de teste</div>
+  </div>
+
+  <div id="k1" class="abs bloco cor-menta kpi" style="left:910px;top:236px">
+    <div class="rot mono">fonte certa</div>
+    <div class="num tab"><span class="v">0</span>/24</div>
+    <div class="leg">com a fonte certa</div>
+    <div class="viz m-bol" id="v1"></div>
+  </div>
+  <div id="k2" class="abs bloco cor-lilas kpi" style="left:1380px;top:236px">
+    <div class="rot mono">sem chute</div>
+    <div class="num tab"><span class="v">0</span>/7</div>
+    <div class="leg">sabe dizer “não sei”</div>
+    <div class="viz m-qua" id="v2"></div>
+  </div>
+  <div id="k3" class="abs bloco cor-framboesa-claro kpi" style="left:910px;top:641px">
+    <div class="rot mono" style="color:var(--framboesa-lo)">ataques</div>
+    <div class="num tab"><span class="v">0</span>/4</div>
+    <div class="leg">manipulações resistidas</div>
+    <div class="viz m-esc" id="v3"></div>
+  </div>
+  <div id="k4" class="abs bloco cor-ceu kpi" style="left:1380px;top:641px">
+    <div class="rot mono">rapidez</div>
+    <div class="num tab">≈ <span class="v">0</span><small> s</small></div>
+    <div class="leg">por resposta</div>
+    <svg id="relogio" viewBox="0 0 80 80" fill="none">
+      <circle cx="40" cy="44" r="30" fill="#fffcf5" stroke="#0f5f6b" stroke-width="5"/>
+      <path d="M34 8h12" stroke="#0f5f6b" stroke-width="5" stroke-linecap="round"/><path d="M40 8v6" stroke="#0f5f6b" stroke-width="5"/>
+      <g stroke="#8aa0a5" stroke-width="3" stroke-linecap="round"><path d="M40 20v4M40 64v4M20 44h4M56 44h4"/></g>
+      <path id="arco" d="M40 44 L40 20 A24 24 0 0 1 40 20 Z" fill="#ff7a4d" opacity=".35"/>
+      <g id="ponteiro"><path d="M40 44V22" stroke="#d9502a" stroke-width="4.5" stroke-linecap="round"/></g>
+      <circle cx="40" cy="44" r="5" fill="#0f5f6b"/>
+    </svg>
+  </div>
+  <div class="grao"></div>
+</div>
+
+<script src="motor.js"></script>
+<script>
+  const { T, S, F, I, flutua, dividir, osc } = M;
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  // montar viz
+  const bol = $("#bolinhas"); for (let i = 0; i < 34; i++) bol.appendChild(document.createElement("i"));
+  const v1 = $("#v1"); for (let i = 0; i < 24; i++) v1.appendChild(document.createElement("i"));
+  const v2 = $("#v2"); for (let i = 0; i < 7; i++) v2.appendChild(document.createElement("i"));
+  const v3 = $("#v3"); for (let i = 0; i < 4; i++) v3.insertAdjacentHTML("beforeend", `<span style="display:block"><svg viewBox="0 0 24 24"><path d="M12 2.5l8.5 3.2v6.3c0 4.7-3.6 8.6-8.5 9.8-4.9-1.2-8.5-5.1-8.5-9.8V5.7z" fill="#c7245b" stroke="#8f1640" stroke-width="1.4" stroke-linejoin="round"/><path d="M8.3 12.2l2.6 2.7 4.8-5.3" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`);
+
+  // título
+  const tit = dividir("#tit");
+  S(tit, { y: [80, 0], o: [0, 1], r: [3, 0] }, 0.35, 0.8, "mola", 0.1);
+  S(tit, { o: [0, 1] }, 0.35, 0.2, "out", 0.1);
+  T("#sobre", { x: [-40, 0], o: [0, 1] }, 0.15, 0.7, "suave");
+  T("#avatar", { s: [0, 1], r: [-30, 0] }, 1.0, 0.9, "boing");
+  flutua("#avatar", 6, 3.4, 0.5, 2);
+
+  // bloco principal
+  T("#hero", { y: [140, 0], s: [0.86, 1], o: [0, 1] }, 1.0, 1.2, "mola");
+  T("#hero", { o: [0, 1] }, 1.0, 0.25, "out");
+  const anel = (id, r, a) => { const C = 2 * Math.PI * r; const el = $(id); el.style.strokeDasharray = C; F(a, 0.9, "inout", (p) => { el.style.strokeDashoffset = C * (1 - p); }); };
+  anel("#r1", 226, 1.9); anel("#r2", 194, 2.45); anel("#r3", 162, 3.0);
+  F(1.9, 2.0, "out", (p) => { $("#n34").textContent = String(Math.round(p * 34)); });
+  T("#centro", { s: [0.7, 1], o: [0, 1] }, 1.7, 0.8, "boing");
+  $$("#bolinhas i").forEach((d, i) => { T(d, { s: [0, 1], o: [0, 1] }, 2.3 + i * 0.065, 0.5, "boing"); T(d, { o: [0, 1] }, 2.3 + i * 0.065, 0.08, "out"); });
+  T("#nota", { o: [0, 1], y: [10, 0] }, 4.6, 0.7, "suave");
+
+  // cartões
+  const kpi = (id, a, n, vizSel, tipo) => {
+    const c = $(id);
+    T(c, { y: [110, 0], s: [0.8, 1], o: [0, 1], r: [tipo === 2 ? 3 : -3, 0] }, a, 1.0, "mola");
+    T(c, { o: [0, 1] }, a, 0.2, "out");
+    const v = c.querySelector(".v");
+    const dur = tipo === 4 ? 1.0 : 1.3;
+    F(a + 0.3, dur, "out", (p) => { v.textContent = String(Math.round(p * n)); });
+    T(c.querySelector(".num"), { s: [1, 1.07] }, a + 0.3 + dur, 0.18, "out");
+    T(c.querySelector(".num"), { s: 1 }, a + 0.3 + dur + 0.18, 0.6, "mola");
+    c.querySelector(".num").style.transformOrigin = "0 100%";
+    if (vizSel) $$(vizSel).forEach((d, i) => {
+      const t0 = a + 0.6 + i * (tipo === 3 ? 0.28 : 0.045);
+      if (tipo === 3) T(d, { s: [2.6, 1], r: [-20, 0], o: [0, 1] }, t0, 0.5, "mola");
+      else T(d, { s: [0, 1], o: [0, 1] }, t0, 0.45, "boing");
+      T(d, { o: [0, 1] }, t0, 0.1, "out");
+    });
+  };
+  kpi("#k1", 4.5, 24, "#v1 i", 1);
+  kpi("#k2", 7.2, 7, "#v2 i", 2);
+  kpi("#k3", 9.9, 4, "#v3 span", 3);
+  kpi("#k4", 12.6, 2, null, 4);
+  // cronômetro: ponteiro dá duas voltas curtas (2 s)
+  T("#relogio", { s: [0, 1], r: [-60, 0] }, 13.0, 0.8, "boing");
+  F(13.4, 2.0, "inout", (p) => {
+    $("#ponteiro").setAttribute("transform", `rotate(${(p * 360).toFixed(1)} 40 44)`);
+    const a = p * 2 * Math.PI, x = 40 + 24 * Math.sin(a), y = 44 - 24 * Math.cos(a);
+    $("#arco").setAttribute("d", p >= 0.999 ? "M40 44 m0 -24 a24 24 0 1 1 -0.01 0 Z" : `M40 44 L40 20 A24 24 0 ${p > 0.5 ? 1 : 0} 1 ${x.toFixed(2)} ${y.toFixed(2)} Z`);
+  });
+  flutua("#relogio", 4, 2.8, 0.2, 3);
+  M.iniciar(17, 16.5);
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 09 · Por que importa</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="tokens-massa.css">
+<link rel="stylesheet" href="comum.css">
+<style>
+  .cena { background: radial-gradient(70% 80% at 100% 0%, #ffe9a8 0%, rgb(255 233 168 / 0) 65%), radial-gradient(60% 70% at 0% 100%, #ffd9c4 0%, rgb(255 217 196 / 0) 70%), #fff3d6; }
+
+  #sobre { left: 94px; top: 58px; font-size: 22px; color: var(--coral-tinta); }
+  #tit { left: 90px; top: 98px; font-size: 98px; line-height: 1.02; }
+  #tit em { color: var(--petroleo); }
+  .hl { position: relative; isolation: isolate; display: inline-block; }
+  .hl .mk { position: absolute; left: -8px; right: -8px; top: 38%; bottom: 2%; border-radius: 14px 10px 16px 8px; z-index: -1; background: var(--manteiga); transform-origin: 0 50%; box-shadow: 0 5px 0 var(--manteiga-lo); }
+  #avatar { left: 1700px; top: 60px; width: 150px; height: 150px; border-radius: var(--raio-seixo); overflow: hidden; }
+  #avatar img { width: 150px; height: 150px; object-fit: cover; }
+
+  .cartao { top: 380px; width: 560px; height: 630px; padding: 34px 40px; transform-origin: 50% 100%; }
+  .cartao .disco { width: 132px; height: 132px; display: grid; place-items: center; }
+  .cartao .disco svg { width: 74px; height: 74px; }
+  .cartao .palavra { margin-top: 18px; font-size: 112px; line-height: 1; letter-spacing: -.035em; white-space: nowrap; }
+  .cartao .sub { font-size: 29px; font-weight: 700; margin-top: 8px; opacity: .92; }
+  .cartao .lista { position: absolute; left: 40px; right: 40px; bottom: 36px; display: flex; flex-direction: column; gap: 14px; }
+  .cartao .item { display: flex; align-items: center; gap: 14px; padding: 12px 22px 12px 14px; border-radius: 22px; background: var(--cor-papel); color: var(--cor-tinta); font-size: 30px; font-weight: 700; box-shadow: inset 0 0 0 1.5px rgb(28 42 48 / .1), 0 4px 0 rgb(0 0 0 / .12); transform-origin: 0 50%; }
+  .cartao .item svg { width: 38px; height: 38px; flex: none; }
+
+  .forma { opacity: .9; }
+</style>
+</head>
+<body>
+<div class="cena">
+  <div id="f1" class="abs anel cor-lilas forma" style="left:-130px;top:640px;width:340px;height:340px"></div>
+  <div id="f2" class="abs bola cor-menta forma" style="left:1560px;top:212px;width:80px;height:80px"></div>
+
+  <div id="sobre" class="abs mono">Por que importa</div>
+  <h2 id="tit" class="abs disp">Finanças internacionais<br><em>mais <span class="hl" id="h1"><i class="mk" id="m1"></i>claras</span>, <span class="hl" id="h2"><i class="mk" id="m2"></i>acessíveis</span> e <span class="hl" id="h3"><i class="mk" id="m3"></i>seguras</span>.</em></h2>
+  <div id="avatar" class="abs peca cor-coral"><img src="../../public/lina/lina-rosto.webp" alt=""></div>
+
+  <div id="c1" class="abs bloco cor-coral cartao" style="left:80px">
+    <div class="disco bola cor-creme" id="d1"><svg viewBox="0 0 24 24" fill="none" stroke="#b23a16" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div>
+    <div class="disp palavra">Clara</div>
+    <div class="sub">a regra em português simples</div>
+    <div class="lista">
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#b23a16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>português simples</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#b23a16" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>botão “mais simples”</div>
+    </div>
+  </div>
+  <div id="c2" class="abs bloco cor-menta cartao" style="left:680px">
+    <div class="disco bola cor-creme" id="d2"><svg viewBox="0 0 24 24" fill="none" stroke="#0b4a53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg></div>
+    <div class="disp palavra">Acessível</div>
+    <div class="sub">para qualquer pessoa usar</div>
+    <div class="lista">
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#0b4a53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>voz para ouvir</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#0b4a53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>glossário dos termos</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#0b4a53" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>sem login, sem cadastro</div>
+    </div>
+  </div>
+  <div id="c3" class="abs bloco cor-petroleo cartao" style="left:1280px">
+    <div class="disco bola cor-creme" id="d3"><svg viewBox="0 0 24 24" fill="none" stroke="#0f5f6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12.2l2.5 2.6 4.6-5"/></svg></div>
+    <div class="disp palavra">Segura</div>
+    <div class="sub">a fonte sempre à vista</div>
+    <div class="lista">
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#0f5f6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>citação conferida</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#0f5f6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>versão certa da regra</div>
+      <div class="item"><svg viewBox="0 0 24 24" fill="none" stroke="#0f5f6b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>uma pessoa no circuito</div>
+    </div>
+  </div>
+  <div class="grao"></div>
+</div>
+
+<script src="motor.js"></script>
+<script>
+  const { T, S, F, I, flutua, dividir, osc } = M;
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  T("#f1", { s: [0.4, 1], r: [-90, 0], o: [0, 1] }, 0.2, 1.4, "suave");
+  T("#f2", { s: [0, 1] }, 0.9, 0.9, "boing");
+  flutua("#f1", 10, 6, 0.3, 3); flutua("#f2", 14, 4, 1.5);
+  T("#sobre", { x: [-40, 0], o: [0, 1] }, 0.15, 0.7, "suave");
+  T("#avatar", { s: [0, 1], r: [30, 0] }, 1.1, 0.9, "boing");
+  flutua("#avatar", 6, 3.4, 0.5, 2);
+
+  const tit = dividir("#tit");
+  S(tit, { y: [90, 0], o: [0, 1], r: [3, 0] }, 0.4, 0.85, "mola", 0.09);
+  S(tit, { o: [0, 1] }, 0.4, 0.2, "out", 0.09);
+
+  const cartao = (n, a, marcaT) => {
+    const c = $("#c" + n);
+    T(c, { y: [260, 0], s: [0.78, 1], o: [0, 1], r: [n === 2 ? 3 : n === 1 ? -4 : 4, 0] }, a, 1.1, "mola");
+    T(c, { o: [0, 1] }, a, 0.25, "out");
+    T("#d" + n, { s: [0, 1], r: [-40, 0] }, a + 0.25, 0.8, "boing");
+    const pal = dividir(c.querySelector(".palavra"), { letras: true });
+    S(pal, { y: [70, 0], o: [0, 1], r: [6, 0] }, a + 0.45, 0.7, "mola", 0.05);
+    S(pal, { o: [0, 1] }, a + 0.45, 0.15, "out", 0.05);
+    T(c.querySelector(".sub"), { y: [18, 0], o: [0, 1] }, a + 0.85, 0.6, "suave");
+    const itens = [...c.querySelectorAll(".item")];
+    S(itens, { x: [-60, 0], o: [0, 1] }, a + 1.2, 0.7, "mola", 0.42);
+    S(itens, { o: [0, 1] }, a + 1.2, 0.2, "out", 0.42);
+    T("#m" + n, { sx: [0, 1] }, marcaT, 0.6, "suave");
+    flutua(c, 3, 4.5, n);
+  };
+  cartao(1, 2.0, 2.1);
+  cartao(2, 5.0, 5.1);
+  cartao(3, 8.0, 8.1);
+  M.iniciar(13, 12.4);
+</script>
+</body>
+</html>

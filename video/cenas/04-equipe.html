@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Cena 04 · A equipe da Lina</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<link rel="stylesheet" href="tokens-massa.css">
+<link rel="stylesheet" href="comum.css">
+<style>
+  .cena { background: radial-gradient(60% 80% at 0% 100%, #ffe3d2 0%, rgb(255 227 210 / 0) 70%), radial-gradient(60% 70% at 100% 0%, #e3f4f1 0%, rgb(227 244 241 / 0) 70%), var(--cor-creme); }
+
+  h2 { left: 650px; top: 60px; font-size: 100px; line-height: 1; color: var(--cor-tinta); }
+  h2 em { color: var(--coral-tinta); }
+
+  #bolhaQ { left: 56px; top: 56px; width: 520px; padding: 18px 32px 24px; font-size: 40px; font-weight: 700; line-height: 1.12; transform-origin: 20% 100%; border-radius: 34px 38px 36px 14px / 34px 30px 36px 14px; }
+  #bolhaQ small { display: block; font-family: var(--fonte-mono); font-size: 16px; letter-spacing: .1em; text-transform: uppercase; opacity: .8; margin-bottom: 4px; font-weight: 600; }
+
+  .linaP { left: 36px; top: 262px; width: 540px; height: 810px; transform-origin: 50% 100%; }
+  .linaP img { width: 540px; height: 810px; }
+  #chao { left: 60px; top: 1010px; width: 500px; height: 70px; }
+
+  .cartao { top: 372px; width: 224px; height: 500px; padding: 20px 18px 18px; text-align: center; transform-origin: 50% 100%; border-radius: 34px 30px 36px 28px / 32px 36px 28px 34px; }
+  .cartao .halo { position: absolute; left: 50%; top: 4px; width: 232px; height: 232px; margin-left: -116px; border-radius: 50%; background: radial-gradient(closest-side, var(--hi), color-mix(in srgb, var(--c) 40%, transparent) 62%, transparent 100%); }
+  .cartao .palco { position: relative; width: 190px; height: 190px; margin: 0 auto; }
+  .cartao .palco svg { position: absolute; left: 0; top: 0; }
+  .cartao .nome { margin-top: 16px; font-family: var(--fonte-display); font-weight: 800; font-variation-settings: "opsz" 144, "SOFT" 100; font-size: 58px; letter-spacing: -.02em; line-height: 1; }
+  .cartao .papelzinho { font-size: 22px; color: var(--cor-tinta-2); margin-top: 6px; }
+  .cartao hr { border: 0; height: 4px; border-radius: 2px; width: 64px; margin: 16px auto 14px; background: var(--lo); opacity: .55; }
+  .cartao .faz { font-size: 28px; font-weight: 700; line-height: 1.22; }
+  .cartao .vel { position: absolute; inset: 0; border-radius: inherit; background: var(--cor-creme); opacity: .6; }
+  .cartao .ok { position: absolute; left: 50%; top: 6px; margin-left: 52px; width: 56px; height: 56px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--petroleo-hi), var(--petroleo) 55%, var(--petroleo-lo)); box-shadow: 0 0 0 5px var(--cor-papel), 0 8px 14px -6px rgb(7 58 67 / .6); display: grid; place-items: center; }
+  .cartao .ok svg { width: 32px; height: 32px; }
+  .cartao .lombada { position: absolute; left: 22px; right: 22px; bottom: -2px; height: 10px; border-radius: 6px 6px 0 0; background: var(--c); }
+
+  #selIA { left: 0; top: 0; padding: 8px 16px 10px; font-size: 18px; transform-origin: 100% 100%; }
+  #stamp { left: 0; top: 0; padding: 8px 20px 10px; font-size: 22px; color: var(--menta-tinta); border: 5px solid var(--menta-tinta); border-radius: 14px; background: rgb(194 245 225 / .92); transform-origin: 50% 50%; }
+
+  .orb { left: 0; top: 0; width: 76px; height: 76px; display: grid; place-items: center; font-family: var(--fonte-display); font-weight: 800; font-size: 48px; z-index: 20; }
+  .orb svg { width: 40px; height: 40px; }
+  #pens { left: 0; top: 0; padding: 12px 22px; display: flex; gap: 10px; border-radius: 40px; z-index: 15; transform-origin: 50% 100%; }
+  #pens i { width: 16px; height: 16px; border-radius: 50%; background: var(--coral-lo); display: block; }
+
+  #tempo { left: 1210px; top: 916px; width: 630px; height: 128px; padding: 0 36px; display: flex; align-items: center; gap: 24px; transform-origin: 100% 50%; border-radius: 40px 36px 42px 34px / 40px 42px 34px 36px; }
+  #tempo svg { width: 64px; height: 64px; flex: none; }
+  #tempo .rot { font-size: 22px; line-height: 1.25; color: var(--petroleo-fim); color: #d9f0ee; }
+  #tempo .gr { font-family: var(--fonte-display); font-weight: 800; font-variation-settings: "opsz" 144, "SOFT" 100; font-size: 88px; letter-spacing: -.03em; color: var(--manteiga); margin-left: auto; line-height: 1; white-space: nowrap; }
+  #tempo .gr small { font-size: 52px; font-weight: 700; margin-left: 6px; }
+</style>
+</head>
+<body>
+<div class="cena">
+  <h2 class="abs disp" id="tit">Cinco ajudantes,<br><em>uma resposta.</em></h2>
+
+  <div id="bolhaQ" class="abs peca cor-coral"><small>Você</small>Posso pedir resgate antes de 30 dias?</div>
+
+  <div id="chao" class="abs chao"></div>
+  <div id="lExp" class="abs linaP"><img class="lina" src="../../public/lina/lina-explicando.webp" alt=""></div>
+  <div id="lPen" class="abs linaP"><img class="lina" src="../../public/lina/lina-pensando.webp" alt=""></div>
+  <div id="lCom" class="abs linaP"><img class="lina" src="../../public/lina/lina-comemorando.webp" alt=""></div>
+
+  <div id="cartoes"></div>
+
+  <div id="pens" class="abs papel"><i></i><i></i><i></i></div>
+  <div id="stamp" class="abs mono">Conferido ✓</div>
+
+  <div id="oQ" class="abs bola cor-coral orb"><span style="color:#fff;text-shadow:0 3px 0 var(--coral-lo)">?</span></div>
+  <div id="oQ2" class="abs bola cor-coral orb"><span style="color:#fff;text-shadow:0 3px 0 var(--coral-lo)">?</span></div>
+  <div id="oR" class="abs bola cor-manteiga orb"><svg viewBox="0 0 24 24" fill="none" stroke="#5a3510" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h14M5 12h14M5 17h8"/></svg></div>
+  <div id="oOk" class="abs bola cor-menta orb"><svg viewBox="0 0 24 24" fill="none" stroke="#0b4a53" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+
+  <div id="tempo" class="abs bloco cor-petroleo">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#ffd45c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4.5l3 1.8M9.5 2.5h5M12 2.5V5"/></svg>
+    <div class="rot mono">tempo<br>total</div>
+    <div class="gr tab">≈ <span id="num">0</span><small>s</small></div>
+  </div>
+  <div class="grao"></div>
+</div>
+
+<script src="motor.js"></script>
+<script src="bichinhos.js"></script>
+<script>
+  const { T, S, F, I, flutua, dividir, osc } = M;
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  const EQUIPE = [
+    { id: "tito", nome: "Tito", papel: "o guarda", faz: "vê se tentam enganar a Lina", ac: "escudo", cor: "lilas" },
+    { id: "dora", nome: "Dora", papel: "a do calendário", faz: "escolhe a versão que vale na data", ac: "calendario", cor: "menta" },
+    { id: "caco", nome: "Caco", papel: "o buscador", faz: "acha os trechos certos", ac: "lupa", cor: "manteiga" },
+    { id: "nina", nome: "Nina", papel: "a redatora", faz: "escreve em português simples", ac: "lapis", cor: "coral" },
+    { id: "zeca", nome: "Zeca", papel: "o conferente", faz: "confere palavra por palavra", ac: "carimbo", cor: "petroleo" },
+  ];
+  const X0 = 640, LARG = 224, GAP = 20;
+  const cx = (i) => X0 + LARG / 2 + i * (LARG + GAP);
+  const raiz = $("#cartoes");
+  EQUIPE.forEach((m, i) => {
+    const d = document.createElement("div");
+    d.className = `abs papel cartao cor-${m.cor}`;
+    d.id = "c-" + m.id;
+    d.style.left = X0 + i * (LARG + GAP) + "px";
+    d.innerHTML = `<div class="halo"></div><div class="palco">${bichinho(m.ac, m.cor, 190)}</div>
+      <div class="nome">${m.nome}</div><div class="papelzinho">${m.papel}</div><hr><div class="faz">${m.faz}</div>
+      <div class="lombada"></div><div class="vel"></div>
+      <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>`;
+    raiz.appendChild(d);
+  });
+  // etiqueta "única com IA" (Nina)
+  const nina = $("#c-nina");
+  nina.insertAdjacentHTML("beforeend", `<div id="selIA" class="abs peca cor-coral mono" style="left:-18px;top:-30px;font-weight:700;letter-spacing:.03em">única com IA</div>`);
+
+  // ---- textos e entrada ----
+  const tit = dividir("#tit");
+  S(tit, { y: [90, 0], o: [0, 1], r: [4, 0] }, 0.3, 0.8, "mola", 0.1);
+  S(tit, { o: [0, 1] }, 0.3, 0.2, "out", 0.1);
+
+  T("#bolhaQ", { s: [0, 1], r: [-6, -2], o: [0, 1] }, 0.9, 0.9, "boing");
+  T("#bolhaQ", { o: [0, 1] }, 0.9, 0.15, "out");
+  I("#bolhaQ", (t) => ({ y: 4 * Math.sin(t * 2.2) }));
+
+  T("#chao", { o: [0, 1] }, 0.6, 0.8, "out");
+  T("#lExp", { x: [-700, 0], o: [0, 1], r: [-5, 0] }, 0.4, 1.3, "lenta");
+  T("#lExp", { o: [0, 1] }, 0.4, 0.25, "out");
+  T("#lExp", { o: 0 }, 3.2, 0.5, "out");
+  T("#lPen", { o: [0, 1] }, 3.2, 0.5, "out");
+  T("#lPen", { o: 0 }, 12.8, 0.35, "out");
+  T("#lCom", { o: [0, 1], y: [0, 0], s: [0.96, 1] }, 12.8, 0.7, "suaveMola");
+  ["#lExp", "#lPen", "#lCom"].forEach((id, k) => I(id, (t) => ({ s: 0.009 * Math.sin(t * 2 + k), r: 1 * Math.sin(t * 1.4 + k) })));
+
+  const cartoes = $$(".cartao");
+  cartoes.forEach((c, i) => {
+    T(c, { y: [160, 0], s: [0.8, 1], o: [0, 1] }, 1.9 + i * 0.13, 1.0, "mola");
+    T(c, { o: [0, 1] }, 1.9 + i * 0.13, 0.25, "out");
+    flutua(c.querySelector(".palco"), 3, 3.4, i * 0.9);
+  });
+
+  // ---- ativação de cada ajudante ----
+  const ac = {};
+  const ativar = (i, a, dur, estilo) => {
+    const c = cartoes[i];
+    const q = (s) => c.querySelector(s);
+    T(c, { s: [1, 1.06], y: [0, -18] }, a, 0.18, "out");
+    T(c, { s: 1, y: 0 }, a + 0.18, 0.7, "mola");
+    T(q(".vel"), { o: [0.6, 0] }, a, 0.4, "out");
+    T(q(".halo"), { o: [0, 1], s: [0.6, 1] }, a, 0.5, "mola");
+    T(q(".o-boca-n"), { o: [1, 0] }, a, 0.12, "out");
+    T(q(".o-boca-s"), { o: [0, 1] }, a, 0.12, "out");
+    const todo = q(".o-todo");
+    T(todo, { sy: [0.88, 1], sx: [1.1, 1] }, a, 0.7, "boing");
+    osc(todo, a + 0.4, dur, { r: 2.4, freq: 1.8 });
+    const acess = q(".o-acess");
+    if (estilo === "pulsa") osc(acess, a + 0.1, dur, { s: 0.16, freq: 2.2 });
+    if (estilo === "varre") osc(acess, a + 0.1, dur, { r: 16, x: 5, freq: 1.4 });
+    if (estilo === "escreve") osc(acess, a + 0.1, dur, { r: 9, x: 3, y: 2, freq: 4.2 });
+    if (estilo === "bate") I(acess, (t) => { if (t < a + 0.1 || t > a + 0.1 + dur) return null; const ph = ((t - a) * 1.3) % 1; return { y: ph < 0.55 ? -7 * Math.sin(Math.PI * ph / 0.55) : 0, s: ph > 0.55 && ph < 0.7 ? -0.1 : 0 }; });
+    if (estilo === "folha") T(q(".o-folha"), { sy: [1, 1] }, a, 0.01), I(q(".o-folha"), (t) => { if (t < a + 0.1 || t > a + 0.1 + dur) return null; const ph = ((t - a) * 1.1) % 1; return { s: ph > 0.45 && ph < 0.8 ? -0.9 * Math.sin(Math.PI * (ph - 0.45) / 0.35) : 0 }; });
+    const ok = q(".ok");
+    T(ok, { s: [0, 1], r: [-90, 0], o: [0, 1] }, a + dur, 0.6, "boing");
+    T(ok, { o: [0, 1] }, a + dur, 0.1, "out");
+  };
+
+  // bastão (laranja "?") voa em arco
+  const voo = (el, a, d, [x0, y0], [x1, y1], altura, absorve = true) => {
+    T(el, { x: [x0 - 38, x1 - 38], r: [0, 300] }, a, d, "inout");
+    const ym = Math.min(y0, y1) - altura;
+    T(el, { y: [y0 - 38, ym - 38] }, a, d * 0.45, "out");
+    T(el, { y: [ym - 38, y1 - 38] }, a + d * 0.45, d * 0.55, "in");
+    T(el, { s: [0, 1] }, a, 0.3, "boing");
+    T(el, { o: [0, 1] }, a, 0.08, "out");
+    if (absorve) { T(el, { s: 0, o: [1, 0] }, a + d, 0.22, "in"); }
+  };
+  const TOPO = 404; // altura onde o bastão "entra" no ajudante
+  const ini = [545, 238];
+
+  // passo 1: Tito e Dora (juntos)
+  voo("#oQ", 3.0, 0.95, ini, [cx(0), TOPO], 150);
+  voo("#oQ2", 3.1, 0.95, ini, [cx(1), TOPO], 230);
+  ativar(0, 3.95, 1.05, "pulsa");
+  ativar(1, 4.05, 1.05, "folha");
+  // passo 2: Caco (os dois "?" se juntam)
+  voo("#oQ", 5.15, 0.8, [cx(0), TOPO - 10], [cx(2), TOPO], 170, true);
+  // oQ já tem tweens anteriores; os de baixo recomeçam do ponto certo (from explícito)
+  voo("#oQ2", 5.2, 0.8, [cx(1), TOPO - 10], [cx(2), TOPO], 120, true);
+  ativar(2, 5.98, 1.05, "varre");
+  // passo 3: Nina (única com IA) demora um pouco mais
+  voo("#oQ", 7.15, 0.8, [cx(2), TOPO - 10], [cx(3), TOPO], 150, true);
+  ativar(3, 7.98, 2.0, "escreve");
+  // balão de pensamento da Nina
+  const pens = $("#pens");
+  const px = cx(3) - 70, py = TOPO - 120;
+  T(pens, { x: [px, px], y: [py + 20, py], s: [0, 1], o: [0, 1] }, 8.1, 0.6, "boing");
+  T(pens, { s: 0, y: py - 20, o: [1, 0] }, 9.9, 0.4, "in");
+  $$("#pens i").forEach((d, k) => I(d, (t) => (t > 8.1 && t < 10 ? { y: -10 * Math.abs(Math.sin(t * 5 - k * 0.7)) } : null)));
+  T("#selIA", { s: [0, 1], r: [-12, 5] }, 2.9, 0.8, "boing");
+  osc("#selIA", 8.0, 2.0, { r: 3, freq: 2 });
+  // passo 4: Zeca confere
+  voo("#oR", 10.0, 0.8, [cx(3), TOPO - 10], [cx(4), TOPO], 150, true);
+  ativar(4, 10.8, 1.1, "bate");
+  const st = $("#stamp");
+  const sx = cx(4) - 112, sy = 846;
+  T(st, { x: [sx, sx], y: [sy, sy], s: [2.8, 1], r: [18, -6], o: [0, 1] }, 11.55, 0.45, "mola");
+  T(st, { o: [0, 1] }, 11.55, 0.1, "out");
+  // resposta volta para a Lina
+  voo("#oOk", 11.95, 1.0, [cx(4), TOPO], [440, 640], 150, false);
+  T("#oOk", { s: 0, o: [1, 0] }, 12.95, 0.25, "in");
+
+  // tempo total
+  T("#tempo", { s: [0.4, 1], x: [60, 0], o: [0, 1] }, 12.9, 0.9, "boing");
+  T("#tempo", { o: [0, 1] }, 12.9, 0.2, "out");
+  F(13.1, 0.9, "out", (p) => { $("#num").textContent = String(Math.round(p * 2)); });
+  M.iniciar(15, 14.2);
+</script>
+</body>
+</html>
