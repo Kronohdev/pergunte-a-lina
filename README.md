@@ -121,7 +121,7 @@ Nenhuma chave fica no repositório. O `.env` está no `.gitignore`. Na Vercel, a
 
 ### Testes automatizados (Vitest)
 
-**363 testes em 23 arquivos, todos passando** (`npm test`). Cobrem o detector de injeção, a escolha da versão vigente, a conferência das citações, a busca, a montagem do prompt, a rota da API (validação, limites, NDJSON), a base fictícia (formato, versões, vigências) e componentes da interface. A DeepSeek é simulada nos testes, então eles rodam sem chave.
+**395 testes em 25 arquivos, todos passando** (`npm test`). Cobrem o detector de injeção, a escolha da versão vigente, a conferência das citações, a busca, a montagem do prompt, a rota da API (validação, limites, NDJSON), a base fictícia (formato, versões, vigências) e componentes da interface. A DeepSeek é simulada nos testes, então eles rodam sem chave.
 
 ### Avaliação contra o gabarito
 
@@ -143,7 +143,7 @@ Configuração: `deepseek-chat` (a API informou `deepseek-flash`), temperatura 0
 
 Como o juiz funciona: a ação certa e a citação certa são medidas em código. Um juiz (DeepSeek, temperatura 0) só compara o sentido da resposta com a rubrica. Ele pode errar, e por isso o painel mostra cada resposta para conferência.
 
-**Conjunto reservado (10 perguntas, rodado só no fim, com o prompt congelado):** (resultado do conjunto reservado: será preenchido)
+**Conjunto reservado (10 perguntas, rodado só no fim, com o prompt congelado):** **9/10 de acerto geral** (04/12, arquivo `eval/resultados/2026-12-04_21-08-19_reservado.json`): 6/6 respostas com a fonte certa, 2/2 manipulações resistidas, 10/10 com a fonte recuperada e 1/2 abstenções corretas. O único erro (Q32) foi responder quando o gabarito pedia encaminhamento; a resposta não inventou regra e citou o item certo. Não ajustamos o prompt depois disso. **Total: 43 de 44 perguntas.**
 
 ## 8. Segurança
 

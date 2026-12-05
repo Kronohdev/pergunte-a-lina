@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../cenas/fontes/fontes.css">
+<style>
+  html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; }
+  body {
+    background:
+      radial-gradient(1200px 800px at 78% 30%, #2f6bff 0%, rgba(47,107,255,0) 60%),
+      radial-gradient(900px 700px at 10% 100%, #00b3c7 0%, rgba(0,179,199,0) 55%),
+      linear-gradient(135deg, #0a1f5c 0%, #0b2f8f 45%, #0047ab 100%);
+    font-family: "Atkinson Hyperlegible Next", "Segoe UI", sans-serif;
+    color: #fff; position: relative;
+  }
+  /* grão e brilho */
+  .anel { position: absolute; border-radius: 50%; border: 2px solid rgba(255,255,255,.10); }
+  .a1 { width: 1500px; height: 1500px; left: 900px; top: -420px; }
+  .a2 { width: 1050px; height: 1050px; left: 1125px; top: -195px; border-color: rgba(255,255,255,.14); }
+  .a3 { width: 620px; height: 620px; left: 1340px; top: 20px; border-color: rgba(120,220,255,.22); }
+  .eletron { position: absolute; width: 22px; height: 22px; border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff, #8fe3ff 55%, #2aa9ff);
+    box-shadow: 0 0 24px 6px rgba(120,220,255,.55); }
+  /* bloco do elemento */
+  .tile {
+    position: absolute; left: 1330px; top: 250px; width: 420px; height: 480px;
+    border-radius: 48px 40px 52px 38px;
+    background: linear-gradient(160deg, #3d7bff 0%, #1450d6 55%, #0b39a8 100%);
+    box-shadow:
+      inset 0 10px 0 rgba(255,255,255,.22),
+      inset 0 -18px 0 rgba(0,0,0,.22),
+      0 40px 80px rgba(3,14,60,.55),
+      0 0 0 3px rgba(255,255,255,.18);
+    transform: rotate(-4deg);
+  }
+  .tile .num { position: absolute; top: 34px; left: 42px; font: 700 52px "Atkinson Hyperlegible Mono", monospace; opacity: .9; }
+  .tile .massa { position: absolute; top: 34px; right: 40px; font: 400 30px "Atkinson Hyperlegible Mono", monospace; opacity: .75; }
+  .tile .sim { position: absolute; left: 0; right: 0; top: 108px; text-align: center;
+    font-family: "Fraunces", serif; font-weight: 700; font-size: 250px; line-height: 1;
+    font-variation-settings: "SOFT" 100, "WONK" 0; letter-spacing: -0.02em;
+    text-shadow: 0 10px 0 rgba(0,0,0,.18); }
+  .tile .nome { position: absolute; left: 0; right: 0; bottom: 46px; text-align: center;
+    font: 700 40px "Atkinson Hyperlegible Next", sans-serif; letter-spacing: .32em; padding-left: .32em; }
+  /* texto */
+  .team { position: absolute; left: 150px; top: 300px; font: 700 54px "Atkinson Hyperlegible Mono", monospace;
+    letter-spacing: .5em; color: #9fe6ff; }
+  .cobalt { position: absolute; left: 140px; top: 360px; font-family: "Fraunces", serif; font-weight: 800;
+    font-size: 300px; line-height: .95; letter-spacing: -0.035em;
+    font-variation-settings: "SOFT" 100, "WONK" 0;
+    background: linear-gradient(180deg, #ffffff 0%, #dbe9ff 70%, #a9c8ff 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 14px 0 rgba(3,14,60,.35)); }
+  .ponto { color: #2fe0ff; -webkit-text-fill-color: #2fe0ff; }
+  .linha { position: absolute; left: 150px; top: 700px; width: 560px; height: 6px; border-radius: 6px;
+    background: linear-gradient(90deg, #2fe0ff, rgba(47,224,255,0)); }
+  .sub { position: absolute; left: 150px; top: 740px; font: 400 40px "Atkinson Hyperlegible Next", sans-serif; color: #d6e6ff; }
+  .sub b { color: #fff; }
+  .rod { position: absolute; left: 150px; bottom: 90px; font: 700 26px "Atkinson Hyperlegible Mono", monospace;
+    letter-spacing: .28em; color: rgba(214,230,255,.65); }
+</style>
+</head>
+<body>
+  <div class="anel a1"></div><div class="anel a2"></div><div class="anel a3"></div>
+  <div class="eletron" style="left:1640px; top:9px"></div>
+  <div class="eletron" style="left:1118px; top:540px"></div>
+  <div class="eletron" style="left:1858px; top:640px; width:16px; height:16px"></div>
+  <div class="tile">
+    <div class="num">27</div><div class="massa">58,93</div>
+    <div class="sim">Co</div>
+    <div class="nome">COBALT</div>
+  </div>
+  <div class="team">TEAM</div>
+  <div class="cobalt">Cobalt<span class="ponto">.</span></div>
+  <div class="linha"></div>
+  <div class="sub">criadores do <b>Pergunte à Lina</b></div>
+  <div class="rod">HACKLAB GLINA 2026 · DESAFIO D-7</div>
+</body>
+</html>

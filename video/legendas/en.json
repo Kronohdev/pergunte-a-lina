@@ -1,0 +1,78 @@
+{
+  "_sobre": "Legenda em inglês do vídeo pitch. t0/t1 = segundos na gravação original (video/audio/original/audio.wav); corte = início do trecho de cada cena nessa gravação. Falas da Lina (voz sintetizada) entram com lina: true e são posicionadas pela montagem.",
+  "cenas": {
+    "01": { "corte": 0, "falas": [
+      [0.0, 5.06, "This is Lina. She explains investment rules in Portuguese, and always shows the source."],
+      [5.72, 8.24, "A powerful tool for anyone who wants to learn."],
+      [8.76, 12.12, "Ask Lina. This is my take on challenge D-7 of Hacklab Glina."]
+    ]},
+    "02": { "corte": 15.28, "falas": [
+      [15.43, 17.52, "Can I redeem? Which rule applies?"],
+      [18.02, 18.6, "Did it change?"],
+      [19.24, 22.16, "Investors abroad run into rulebooks full of jargon,"],
+      [22.58, 23.64, "with versions that change."],
+      [23.94, 27.58, "In compliance, a confident but wrong answer is costly."],
+      [27.58, 31.32, "The rule exists. What's missing is someone to explain it, with the source."]
+    ]},
+    "03": { "corte": 32.77, "falas": [
+      [32.9, 33.52, "I ask:"],
+      [34.08, 36.26, "\"Can I request a redemption before 30 days?\""],
+      [36.92, 40.42, "In about 2 seconds, Lina answers and shows where it came from."],
+      [42.94, 45.86, "Regulation version 2, item 7.2."],
+      [46.34, 49.2, "The excerpt was checked word by word, in code."],
+      [49.72, 51.88, "If the citation doesn't match, the text never appears."],
+      [52.44, 55.04, "One click, and the document opens with the item highlighted."]
+    ]},
+    "04": { "corte": 56.1, "falas": [
+      [56.25, 57.84, "Behind her, a team of five."],
+      [58.36, 59.74, "Tito blocks manipulation."],
+      [60.04, 61.5, "Dora picks the rule version for the date."],
+      [61.86, 62.54, "Caco searches."],
+      [63.0, 65.12, "Nina, the only AI, writes."],
+      [65.44, 67.16, "And Zeca checks every citation."]
+    ]},
+    "05": { "corte": 68.3, "falas": [
+      [68.45, 70.04, "And everyone understands it their own way."],
+      [70.32, 71.62, "Too hard? Simpler."],
+      [71.96, 74.46, "The text changes; the citations are checked again."],
+      [75.04, 76.8, "Tap a term to see the glossary."],
+      [77.26, 79.08, "You can listen, ask by voice,"],
+      [79.54, 82.02, "see the rule on another date and download a receipt."]
+    ], "lina": "Lina: \"See? Same source, explained your way!\"" },
+    "06": { "corte": 83.19, "falas": [
+      [83.34, 84.6, "And when the knowledge base has no answer?"],
+      [85.28, 87.16, "Lina says she doesn't know"],
+      [87.16, 89.1, "and calls a human, with a ticket number."],
+      [89.42, 91.34, "The advisor answers and, with one click,"],
+      [91.34, 93.88, "turns the answer into a new FAQ item."],
+      [95.3, 97.64, "Next time, Lina already cites that item."],
+      [98.02, 100.88, "It's the queue that teaches, and the human stays in control."]
+    ], "lina": "Lina: \"Yay! I learned a new answer, with a source.\"" },
+    "07": { "corte": 101.57, "falas": [
+      [101.94, 104.2, "What if someone tries to boss Lina around through the question?"],
+      [104.74, 106.04, "She doesn't obey."],
+      [106.4, 108.56, "She crosses her arms and shows what the documents say."],
+      [108.92, 110.48, "And she doesn't make up a source."]
+    ], "lina": "Lina: \"I don't change the rules.\"" },
+    "08": { "corte": 112.29, "falas": [
+      [112.44, 114.12, "I measure everything against a public answer key."],
+      [114.48, 115.6, "34 out of 34."],
+      [116.04, 117.66, "24 with the right source."],
+      [118.06, 119.76, "7 out of 7 saying \"I don't know\"."],
+      [120.14, 122.0, "4 out of 4 attacks resisted."],
+      [122.88, 124.96, "Question by question, on an open dashboard."]
+    ]},
+    "09": { "corte": 125.4, "falas": [
+      [125.58, 126.38, "Why does it matter?"],
+      [126.98, 130.8, "International finance made clearer, in plain Portuguese."],
+      [131.36, 134.9, "More accessible: voice, a glossary, and no login needed."],
+      [135.42, 139.86, "And safer: checked sources, the right version, and a human always nearby."]
+    ]},
+    "10": { "corte": 140.81, "falas": [
+      [140.96, 142.16, "Try it now. No login."],
+      [142.64, 144.68, "pergunte-a-lina.vercel.app"],
+      [144.68, 146.52, "All fictional, all open."],
+      [146.76, 148.7, "Lina explains. You decide."]
+    ], "lina": "Lina: \"Bye! Ask Lina!\"" }
+  }
+}

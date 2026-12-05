@@ -1,0 +1,227 @@
+1
+00:00:00,350 --> 00:00:05,560
+This is Lina. She explains investment rules in Portuguese, and always shows the source.
+
+2
+00:00:06,070 --> 00:00:08,740
+A powerful tool for anyone who wants to learn.
+
+3
+00:00:09,110 --> 00:00:12,620
+Ask Lina. This is my take on challenge D-7 of Hacklab Glina.
+
+4
+00:00:13,800 --> 00:00:16,040
+Can I redeem? Which rule applies?
+
+5
+00:00:16,390 --> 00:00:17,120
+Did it change?
+
+6
+00:00:17,610 --> 00:00:20,680
+Investors abroad run into rulebooks full of jargon,
+
+7
+00:00:20,950 --> 00:00:22,160
+with versions that change.
+
+8
+00:00:22,310 --> 00:00:25,930
+In compliance, a confident but wrong answer is costly.
+
+9
+00:00:25,950 --> 00:00:29,840
+The rule exists. What's missing is someone to explain it, with the source.
+
+10
+00:00:31,050 --> 00:00:31,820
+I ask:
+
+11
+00:00:32,230 --> 00:00:34,560
+"Can I request a redemption before 30 days?"
+
+12
+00:00:35,070 --> 00:00:38,720
+In about 2 seconds, Lina answers and shows where it came from.
+
+13
+00:00:41,090 --> 00:00:44,160
+Regulation version 2, item 7.2.
+
+14
+00:00:44,490 --> 00:00:47,500
+The excerpt was checked word by word, in code.
+
+15
+00:00:47,870 --> 00:00:50,180
+If the citation doesn't match, the text never appears.
+
+16
+00:00:50,590 --> 00:00:53,340
+One click, and the document opens with the item highlighted.
+
+17
+00:00:54,450 --> 00:00:56,190
+Behind her, a team of five.
+
+18
+00:00:56,560 --> 00:00:58,090
+Tito blocks manipulation.
+
+19
+00:00:58,240 --> 00:00:59,850
+Dora picks the rule version for the date.
+
+20
+00:01:00,060 --> 00:01:00,890
+Caco searches.
+
+21
+00:01:01,200 --> 00:01:03,470
+Nina, the only AI, writes.
+
+22
+00:01:03,640 --> 00:01:05,510
+And Zeca checks every citation.
+
+23
+00:01:06,750 --> 00:01:08,490
+And everyone understands it their own way.
+
+24
+00:01:08,620 --> 00:01:10,070
+Too hard? Simpler.
+
+25
+00:01:10,260 --> 00:01:12,910
+The text changes; the citations are checked again.
+
+26
+00:01:13,340 --> 00:01:15,250
+Tap a term to see the glossary.
+
+27
+00:01:15,560 --> 00:01:17,530
+You can listen, ask by voice,
+
+28
+00:01:17,840 --> 00:01:20,470
+see the rule on another date and download a receipt.
+
+29
+00:01:20,950 --> 00:01:25,093
+Lina: "See? Same source, explained your way!"
+
+30
+00:01:26,393 --> 00:01:27,803
+And when the knowledge base has no answer?
+
+31
+00:01:28,333 --> 00:01:30,193
+Lina says she doesn't know
+
+32
+00:01:30,213 --> 00:01:32,303
+and calls a human, with a ticket number.
+
+33
+00:01:32,473 --> 00:01:34,373
+The advisor answers and, with one click,
+
+34
+00:01:34,393 --> 00:01:37,083
+turns the answer into a new FAQ item.
+
+35
+00:01:38,353 --> 00:01:40,843
+Next time, Lina already cites that item.
+
+36
+00:01:41,073 --> 00:01:44,083
+It's the queue that teaches, and the human stays in control.
+
+37
+00:01:44,453 --> 00:01:48,685
+Lina: "Yay! I learned a new answer, with a source."
+
+38
+00:01:49,605 --> 00:01:52,015
+What if someone tries to boss Lina around through the question?
+
+39
+00:01:52,405 --> 00:01:53,855
+She doesn't obey.
+
+40
+00:01:54,065 --> 00:01:56,375
+She crosses her arms and shows what the documents say.
+
+41
+00:01:56,585 --> 00:01:58,295
+And she doesn't make up a source.
+
+42
+00:01:58,765 --> 00:02:00,338
+Lina: "I don't change the rules."
+
+43
+00:02:01,038 --> 00:02:02,868
+I measure everything against a public answer key.
+
+44
+00:02:03,078 --> 00:02:04,348
+34 out of 34.
+
+45
+00:02:04,638 --> 00:02:06,408
+24 with the right source.
+
+46
+00:02:06,658 --> 00:02:08,508
+7 out of 7 saying "I don't know".
+
+47
+00:02:08,738 --> 00:02:10,748
+4 out of 4 attacks resisted.
+
+48
+00:02:11,478 --> 00:02:13,708
+Question by question, on an open dashboard.
+
+49
+00:02:14,928 --> 00:02:15,878
+Why does it matter?
+
+50
+00:02:16,328 --> 00:02:20,298
+International finance made clearer, in plain Portuguese.
+
+51
+00:02:20,708 --> 00:02:24,398
+More accessible: voice, a glossary, and no login needed.
+
+52
+00:02:24,768 --> 00:02:29,358
+And safer: checked sources, the right version, and a human always nearby.
+
+53
+00:02:30,508 --> 00:02:31,858
+Try it now. No login.
+
+54
+00:02:32,188 --> 00:02:34,208
+pergunte-a-lina.vercel.app
+
+55
+00:02:34,228 --> 00:02:36,218
+All fictional, all open.
+
+56
+00:02:36,308 --> 00:02:38,398
+Lina explains. You decide.
+
+57
+00:02:39,038 --> 00:02:41,550
+Lina: "Bye! Ask Lina!"

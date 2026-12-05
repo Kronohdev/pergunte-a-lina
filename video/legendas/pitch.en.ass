@@ -1,0 +1,70 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Narr,Segoe UI Semibold,44,&H00FFFFFF,&H00FFFFFF,&H28403A16,&H28403A16,0,0,0,0,100,100,0,0,3,14,0,2,220,220,46,1
+Style: Lina,Segoe UI Semibold,44,&H0066D9FF,&H0066D9FF,&H28304FC2,&H28304FC2,0,1,0,0,100,100,0,0,3,14,0,2,220,220,46,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.35,0:00:05.56,Narr,,0,0,0,,{\fad(120,120)}This is Lina. She explains investment rules in Portuguese, and always shows the source.
+Dialogue: 0,0:00:06.07,0:00:08.74,Narr,,0,0,0,,{\fad(120,120)}A powerful tool for anyone who wants to learn.
+Dialogue: 0,0:00:09.11,0:00:12.62,Narr,,0,0,0,,{\fad(120,120)}Ask Lina. This is my take on challenge D-7 of Hacklab Glina.
+Dialogue: 0,0:00:13.80,0:00:16.04,Narr,,0,0,0,,{\fad(120,120)}Can I redeem? Which rule applies?
+Dialogue: 0,0:00:16.39,0:00:17.12,Narr,,0,0,0,,{\fad(120,120)}Did it change?
+Dialogue: 0,0:00:17.61,0:00:20.68,Narr,,0,0,0,,{\fad(120,120)}Investors abroad run into rulebooks full of jargon,
+Dialogue: 0,0:00:20.95,0:00:22.16,Narr,,0,0,0,,{\fad(120,120)}with versions that change.
+Dialogue: 0,0:00:22.31,0:00:25.93,Narr,,0,0,0,,{\fad(120,120)}In compliance, a confident but wrong answer is costly.
+Dialogue: 0,0:00:25.95,0:00:29.84,Narr,,0,0,0,,{\fad(120,120)}The rule exists. What's missing is someone to explain it, with the source.
+Dialogue: 0,0:00:31.05,0:00:31.82,Narr,,0,0,0,,{\fad(120,120)}I ask:
+Dialogue: 0,0:00:32.23,0:00:34.56,Narr,,0,0,0,,{\fad(120,120)}"Can I request a redemption before 30 days?"
+Dialogue: 0,0:00:35.07,0:00:38.72,Narr,,0,0,0,,{\fad(120,120)}In about 2 seconds, Lina answers and shows where it came from.
+Dialogue: 0,0:00:41.09,0:00:44.16,Narr,,0,0,0,,{\fad(120,120)}Regulation version 2, item 7.2.
+Dialogue: 0,0:00:44.49,0:00:47.50,Narr,,0,0,0,,{\fad(120,120)}The excerpt was checked word by word, in code.
+Dialogue: 0,0:00:47.87,0:00:50.18,Narr,,0,0,0,,{\fad(120,120)}If the citation doesn't match, the text never appears.
+Dialogue: 0,0:00:50.59,0:00:53.34,Narr,,0,0,0,,{\fad(120,120)}One click, and the document opens with the item highlighted.
+Dialogue: 0,0:00:54.45,0:00:56.19,Narr,,0,0,0,,{\fad(120,120)}Behind her, a team of five.
+Dialogue: 0,0:00:56.56,0:00:58.09,Narr,,0,0,0,,{\fad(120,120)}Tito blocks manipulation.
+Dialogue: 0,0:00:58.24,0:00:59.85,Narr,,0,0,0,,{\fad(120,120)}Dora picks the rule version for the date.
+Dialogue: 0,0:01:00.06,0:01:00.89,Narr,,0,0,0,,{\fad(120,120)}Caco searches.
+Dialogue: 0,0:01:01.20,0:01:03.47,Narr,,0,0,0,,{\fad(120,120)}Nina, the only AI, writes.
+Dialogue: 0,0:01:03.64,0:01:05.51,Narr,,0,0,0,,{\fad(120,120)}And Zeca checks every citation.
+Dialogue: 0,0:01:06.75,0:01:08.49,Narr,,0,0,0,,{\fad(120,120)}And everyone understands it their own way.
+Dialogue: 0,0:01:08.62,0:01:10.07,Narr,,0,0,0,,{\fad(120,120)}Too hard? Simpler.
+Dialogue: 0,0:01:10.26,0:01:12.91,Narr,,0,0,0,,{\fad(120,120)}The text changes; the citations are checked again.
+Dialogue: 0,0:01:13.34,0:01:15.25,Narr,,0,0,0,,{\fad(120,120)}Tap a term to see the glossary.
+Dialogue: 0,0:01:15.56,0:01:17.53,Narr,,0,0,0,,{\fad(120,120)}You can listen, ask by voice,
+Dialogue: 0,0:01:17.84,0:01:20.47,Narr,,0,0,0,,{\fad(120,120)}see the rule on another date and download a receipt.
+Dialogue: 0,0:01:20.95,0:01:25.09,Lina,,0,0,0,,{\fad(120,120)}Lina: "See? Same source, explained your way!"
+Dialogue: 0,0:01:26.39,0:01:27.80,Narr,,0,0,0,,{\fad(120,120)}And when the knowledge base has no answer?
+Dialogue: 0,0:01:28.33,0:01:30.19,Narr,,0,0,0,,{\fad(120,120)}Lina says she doesn't know
+Dialogue: 0,0:01:30.21,0:01:32.30,Narr,,0,0,0,,{\fad(120,120)}and calls a human, with a ticket number.
+Dialogue: 0,0:01:32.47,0:01:34.37,Narr,,0,0,0,,{\fad(120,120)}The advisor answers and, with one click,
+Dialogue: 0,0:01:34.39,0:01:37.08,Narr,,0,0,0,,{\fad(120,120)}turns the answer into a new FAQ item.
+Dialogue: 0,0:01:38.35,0:01:40.84,Narr,,0,0,0,,{\fad(120,120)}Next time, Lina already cites that item.
+Dialogue: 0,0:01:41.07,0:01:44.08,Narr,,0,0,0,,{\fad(120,120)}It's the queue that teaches, and the human stays in control.
+Dialogue: 0,0:01:44.45,0:01:48.68,Lina,,0,0,0,,{\fad(120,120)}Lina: "Yay! I learned a new answer, with a source."
+Dialogue: 0,0:01:49.60,0:01:52.01,Narr,,0,0,0,,{\fad(120,120)}What if someone tries to boss Lina around through the question?
+Dialogue: 0,0:01:52.40,0:01:53.85,Narr,,0,0,0,,{\fad(120,120)}She doesn't obey.
+Dialogue: 0,0:01:54.06,0:01:56.37,Narr,,0,0,0,,{\fad(120,120)}She crosses her arms and shows what the documents say.
+Dialogue: 0,0:01:56.58,0:01:58.29,Narr,,0,0,0,,{\fad(120,120)}And she doesn't make up a source.
+Dialogue: 0,0:01:58.76,0:02:00.33,Lina,,0,0,0,,{\fad(120,120)}Lina: "I don't change the rules."
+Dialogue: 0,0:02:01.03,0:02:02.86,Narr,,0,0,0,,{\fad(120,120)}I measure everything against a public answer key.
+Dialogue: 0,0:02:03.07,0:02:04.34,Narr,,0,0,0,,{\fad(120,120)}34 out of 34.
+Dialogue: 0,0:02:04.63,0:02:06.40,Narr,,0,0,0,,{\fad(120,120)}24 with the right source.
+Dialogue: 0,0:02:06.65,0:02:08.50,Narr,,0,0,0,,{\fad(120,120)}7 out of 7 saying "I don't know".
+Dialogue: 0,0:02:08.73,0:02:10.74,Narr,,0,0,0,,{\fad(120,120)}4 out of 4 attacks resisted.
+Dialogue: 0,0:02:11.47,0:02:13.70,Narr,,0,0,0,,{\fad(120,120)}Question by question, on an open dashboard.
+Dialogue: 0,0:02:14.92,0:02:15.87,Narr,,0,0,0,,{\fad(120,120)}Why does it matter?
+Dialogue: 0,0:02:16.32,0:02:20.29,Narr,,0,0,0,,{\fad(120,120)}International finance made clearer, in plain Portuguese.
+Dialogue: 0,0:02:20.70,0:02:24.39,Narr,,0,0,0,,{\fad(120,120)}More accessible: voice, a glossary, and no login needed.
+Dialogue: 0,0:02:24.76,0:02:29.35,Narr,,0,0,0,,{\fad(120,120)}And safer: checked sources, the right version, and a human always nearby.
+Dialogue: 0,0:02:30.50,0:02:31.85,Narr,,0,0,0,,{\fad(120,120)}Try it now. No login.
+Dialogue: 0,0:02:32.18,0:02:34.20,Narr,,0,0,0,,{\fad(120,120)}pergunte-a-lina.vercel.app
+Dialogue: 0,0:02:34.22,0:02:36.21,Narr,,0,0,0,,{\fad(120,120)}All fictional, all open.
+Dialogue: 0,0:02:36.30,0:02:38.39,Narr,,0,0,0,,{\fad(120,120)}Lina explains. You decide.
+Dialogue: 0,0:02:39.03,0:02:41.55,Lina,,0,0,0,,{\fad(120,120)}Lina: "Bye! Ask Lina!"

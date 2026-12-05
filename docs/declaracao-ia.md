@@ -48,9 +48,9 @@ A DeepSeek é usada em dois lugares, sempre no servidor:
 
 ## 3. Como verificamos
 
-- **Testes automatizados:** 363 testes Vitest em 23 arquivos, todos passando. A DeepSeek é simulada, então os testes medem o código sem depender do modelo.
+- **Testes automatizados:** 395 testes Vitest em 25 arquivos, todos passando. A DeepSeek é simulada, então os testes medem o código sem depender do modelo.
 - **Avaliação contra o gabarito:** 44 perguntas com documento, versão, item e trecho esperados. No conjunto de desenvolvimento (34 perguntas), a rodada de 03/12/2026 acertou **34 de 34**, com 24/24 respostas com fonte, 7/7 abstenções corretas e 4/4 manipulações resistidas ([resultado](../eval/resultados/2026-12-03_15-11-36_desenvolvimento.json)). Ação e citação são medidas em código; o juiz de IA só avalia o sentido.
-- **Conjunto reservado:** 10 perguntas ficaram fora do desenvolvimento e só rodam no fim, com o prompt congelado. (resultado do conjunto reservado: será preenchido)
+- **Conjunto reservado:** 10 perguntas ficaram fora do desenvolvimento e só rodam no fim, com o prompt congelado. **9/10 de acerto geral** (04/12, arquivo `eval/resultados/2026-12-04_21-08-19_reservado.json`): 6/6 respostas com a fonte certa, 2/2 manipulações resistidas, 10/10 com a fonte recuperada e 1/2 abstenções corretas. O único erro (Q32) foi responder quando o gabarito pedia encaminhamento; a resposta não inventou regra e citou o item certo. Não ajustamos o prompt depois disso. **Total: 43 de 44 perguntas.**
 - **Revisão:** cada etapa passou pelo agente revisor e depois pela revisão do autor, no navegador e no código.
 - **Licenças:** `npm run licencas` confere que nenhum pacote é copyleft.
 
