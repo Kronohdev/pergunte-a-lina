@@ -28,3 +28,6 @@ video/render/
 video/frames/
 video/audio/
 video/capturas-brutas/
+
+# configuração local do assistente
+.claude/
