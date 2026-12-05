@@ -122,17 +122,10 @@ Nada aqui é recomendação de investimento. A Lina explica, quem decide é voc�
 ## Uso de IA (limite: 3.000)
 
 =====
-Usamos IA em dois papéis, sempre com revisão e testes do autor.
+Usei IA como ferramenta de apoio, sempre com revisão e testes meus.
 
-1. Para construir: Claude Code (Anthropic). Foi o par de programação durante todo o hackathon, com um sistema de agentes definido no repositório (.claude/agents): arquiteto e revisor (specs, contratos de tipos e revisão de código), dev-backend e dev-frontend (implementação), redator-base (base documental FICTÍCIA e gabarito), qa (testes e avaliação) e mecanico (tarefas repetitivas). Também ajudou a produzir o roteiro, as animações e a montagem do vídeo pitch, e a documentação. As decisões de produto, de escopo e de design foram do autor e estão registradas em docs/decisoes.md. Todo código foi lido, testado e integrado pelo autor.
+- Claude Code (Anthropic): me ajudou a escrever código, testes, a base de documentos fictícios, a documentação e o vídeo. Eu defini o produto, o escopo e o design, e revisei, testei e integrei tudo.
+- DeepSeek: está dentro do produto. Ela escreve a resposta da Lina usando só os trechos da base fictícia. A citação é conferida em código, então a IA não consegue inventar fonte.
 
-2. Dentro do produto: DeepSeek (modelo deepseek-chat), só no servidor. Ela é a "Nina", a redatora: escreve a resposta usando apenas os trechos que a busca encontrou na base fictícia. Também é usada para reescrever uma resposta em versão "mais simples" ou "mais detalhada", e como juiz da avaliação. A IA não decide sozinha: a citação é conferida palavra por palavra em código, a versão vigente é escolhida em código e o detector de injeção roda antes. Se a citação não bate, o texto não aparece, então a IA não consegue inventar fonte.
-
-Como verificamos:
-- 395 testes automatizados, com a DeepSeek simulada.
-- Avaliação contra um gabarito público de 44 perguntas: 34/34 no conjunto de desenvolvimento e 9/10 no conjunto reservado, rodado só no fim com o prompt congelado.
-- Revisões de código por agentes revisores e pelo autor.
-- Testes manuais e capturas de tela de todas as páginas, no desktop e no celular.
-
-A voz da Lina no vídeo foi gerada com a voz "Maria" do próprio Windows. Os efeitos sonoros e a trilha foram sintetizados por nós. Os detalhes estão em docs/declaracao-ia.md.
+Para verificar, usei 395 testes automatizados e uma avaliação pública com 44 perguntas, que deu 43 certas. Detalhes em docs/declaracao-ia.md.
 =====
