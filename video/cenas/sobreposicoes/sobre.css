@@ -1,0 +1,39 @@
+/* Sobreposições: fundo transparente por cima das capturas. */
+html, body, .cena { background: transparent !important; }
+#palco { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+
+.chip {
+  padding: 16px 24px 18px;
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.12;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.chip .txt { display: block; position: relative; z-index: 1; }
+.chip .sobre {
+  display: block; position: relative; z-index: 1;
+  font-size: 18px; letter-spacing: 0.1em; margin-bottom: 6px; opacity: 0.85;
+}
+.chip.cor-petroleo .sobre, .chip.cor-petroleo .txt { color: #fff; }
+.chip.carimbo {
+  font-family: var(--fonte-display);
+  font-weight: 800;
+  font-variation-settings: "opsz" 144, "SOFT" 100, "WONK" 0;
+  font-size: 40px; letter-spacing: -0.02em; line-height: 1;
+  color: var(--framboesa);
+  outline: 4px dashed color-mix(in srgb, var(--framboesa) 70%, transparent);
+  outline-offset: -12px;
+  padding: 24px 28px 26px;
+}
+.chip.carimbo .sobre { color: var(--framboesa-lo); font-family: var(--fonte-mono); }
+
+.anelr { transform-origin: 50% 50%; }
+.anelr svg { position: absolute; left: -10px; top: -10px; overflow: visible; }
+.anelr rect { fill: none; stroke-width: 7; stroke-linecap: round; }
+.anelr rect.sombra { stroke-opacity: 0.45; }
+.anelr .tag {
+  position: absolute; right: 26px; top: -30px;
+  padding: 8px 18px 10px; font-size: 26px; font-weight: 700; white-space: nowrap;
+  transform-origin: 50% 100%;
+}

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Sobreposição 03</title>
+<link rel="stylesheet" href="../fontes/fontes.css">
+<link rel="stylesheet" href="../tokens-massa.css">
+<link rel="stylesheet" href="../comum.css">
+<link rel="stylesheet" href="sobre.css">
+</head>
+<body>
+<div id="palco"></div>
+<script src="../motor.js"></script>
+<script>
+window.SOBRE = { duracao: 26.5, itens: [
+  { tipo: "chip", t0: 1.0, t1: 6.6, x: 40, y: 620, w: 330, cor: "manteiga", sobre: "Passo 1", texto: "Pergunta em português" },
+  { tipo: "anel", t0: 7.0, t1: 8.5, x: 395, y: 330, w: 770, h: 300, cor: "lilas", rotulo: "equipe" },
+  { tipo: "chip", t0: 7.0, t1: 8.6, x: 1540, y: 360, w: 360, cor: "lilas", sobre: "Passo 2", texto: "Equipe trabalhando<br>≈ 2 s", som: "whoosh" },
+  { tipo: "anel", t0: 11.6, t1: 14.6, x: 412, y: 82, w: 258, h: 76, cor: "menta", rotulo: "com fonte" },
+  { tipo: "chip", t0: 11.7, t1: 14.8, x: 1712, y: 140, w: 192, cor: "menta", texto: "Fonte conferida ✓", som: "brilho" },
+  { tipo: "anel", t0: 12.4, t1: 14.6, x: 255, y: 640, w: 1262, h: 106, cor: "coral", rotulo: "citação" },
+  { tipo: "chip", t0: 12.5, t1: 14.8, x: 1712, y: 470, w: 192, cor: "manteiga", sobre: "Fonte", texto: "Regulamento v2.0 · item 7.2", som: "carimbo" },
+  { tipo: "anel", t0: 15.4, t1: 16.9, x: 1255, y: 700, w: 250, h: 60, cor: "coral", rotulo: "abrir documento" },
+  { tipo: "chip", t0: 15.5, t1: 17.0, x: 40, y: 600, w: 330, cor: "coral", sobre: "Passo 3", texto: "Abrir o documento" },
+  { tipo: "anel", t0: 17.3, t1: 20.0, x: 550, y: 262, w: 1275, h: 275, cor: "coral", tag: "item 7.2" },
+  { tipo: "chip", t0: 17.5, t1: 20.1, x: 50, y: 560, w: 430, cor: "manteiga", sobre: "Na fonte", texto: "Regulamento v2.0 · item 7.2", som: "carimbo" },
+  { tipo: "chip", t0: 24.0, t1: 27.5, x: 50, y: 560, w: 430, cor: "menta", texto: "Veja de onde veio ✓", som: "brilho" }
+] };
+</script>
+<script src="base.js"></script>
+</body>
+</html>
